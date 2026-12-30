@@ -1,6 +1,6 @@
 # 南臺資工系學會官網
 
-純靜態網站，不用安裝或編譯。改完檔案推上 `main`，GitHub Pages 就會更新。
+純靜態網站，不用安裝或編譯。改完檔案推上 `main`，Vercel 就會自動更新正式網址 https://csiesa-website.vercel.app/ 。
 
 ## 平常要改的都在 `data/`
 
