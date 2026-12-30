@@ -113,3 +113,19 @@ dialog .acts{justify-content:flex-end}
 }
 @media (prefers-reduced-motion:reduce){.toast,dialog{animation:none!important}.spin{animation-duration:3s}}
 html:has(.adm){scroll-padding-block:92px 110px}
+
+/* 會費對帳 */
+.fsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.fsum li{padding:16px 20px;border-radius:18px;background:var(--peach)}.fsum small{display:block;font-size:14px;color:var(--ink2)}.fsum b{font-weight:250;font-size:30px;line-height:1.25;font-variant-numeric:tabular-nums}
+.ftools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.ftools input{flex:1 1 220px;width:auto!important}
+.ftools select,dialog select{min-height:50px;padding:0 14px;border:1.5px solid var(--hair);border-radius:14px;background:var(--paper)}
+.ord{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 20px;align-items:center;padding:14px 16px 14px 20px;border-radius:18px;background:var(--paper)}
+.ord b{line-height:1.5}.ord .m{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;color:var(--ink2)}
+.ord .amt2{font-weight:250;font-size:27px;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums}.ord .amt2 small{display:block;font-size:13px;font-weight:400;color:var(--ink2)}
+.ord .do{display:flex;gap:4px;align-items:center;justify-content:flex-end}.ord .btn{min-height:44px;padding:6px 18px}
+.ord .nt{grid-column:1/-1;font-size:14px;color:var(--ink2)}
+.warn{font-weight:700;color:#A03620}
+.fset{max-width:720px;display:grid;gap:20px;padding-bottom:90px}
+dialog .f{margin-bottom:16px}dialog .apin{margin-bottom:14px}dialog .err{margin-bottom:14px}
+dialog .menu{display:grid;gap:2px;margin:6px -10px 0}dialog .menu button{justify-content:flex-start;min-height:48px;width:100%}
+@media (max-width:760px){.fsum{grid-template-columns:repeat(2,minmax(0,1fr))}.fsum li{padding:12px 16px}.fsum b{font-size:25px}.ord{grid-template-columns:minmax(0,1fr) auto}.ord .do{grid-column:1/-1;justify-content:space-between}.ord .do .btn{flex:1}}

@@ -78,7 +78,7 @@ async function start(why) {
   if (s.missing) { gate('後台還沒開通', '還差這幾項設定，在 Vercel 填好並重新部署後就能用。', `<p><b>${s.missing.map(esc).join('<br>')}</b></p>`); return; }
   if (s.client) return signIn(s.client, why);
   D = s; await loadDrafts();
-  $('tools').innerHTML = `<a class="ib" href="/" target="_blank" rel="noopener" aria-label="看官網">${ic('open_in_new')}<span>看官網</span></a><button class="ib" type="button" id="out" aria-label="登出">${ic('logout')}<span>登出</span></button>`;
+  $('tools').innerHTML = `<a class="ib" href="/admin-fee" aria-label="會費對帳">${ic('payments')}<span>會費對帳</span></a><a class="ib" href="/" target="_blank" rel="noopener" aria-label="看官網">${ic('open_in_new')}<span>看官網</span></a><button class="ib" type="button" id="out" aria-label="登出">${ic('logout')}<span>登出</span></button>`;
   $('out').onclick = async () => { try { await flush(); await api({ op: 'logout' }); location.reload(); } catch (e) { toast(esc(e.message), 5000); } };
   list();
 }

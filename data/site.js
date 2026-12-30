@@ -21,8 +21,8 @@ window.SITE = {
       ["社團系統", "看社團學分", "https://portal.stust.edu.tw/studclub", "groups"],
     ] },
     { group: "繳費", items: [
-      ["系學會會費", "選方案、登記繳費", "https://csie.zipos.org", "payments"],
-      ["會費繳費狀態", "查自己繳了沒", "https://csie.zipos.org/query", "receipt_long"],
+      ["系學會會費", "選方案、登記繳費", "fee.html", "payments"],
+      ["會費繳費狀態", "查自己繳了沒", "fee.html#status", "receipt_long"],
       ["學雜費", "彰化銀行繳費單", "https://ebill.chb.com.tw/eBill/cs/student_login", "account_balance"],
     ] },
     { group: "住宿", items: [
@@ -35,16 +35,6 @@ window.SITE = {
       ["系學會展示館", "一年辦了什麼、怎麼運作", "https://stust-csiesa.github.io/csiesa-showcase/", "photo_library"],
     ] },
   ],
-
-  /* 會費（元）。[個人, 雙人, 團購] */
-  fee: {
-    pay: "https://csie.zipos.org",
-    query: "https://csie.zipos.org/query",
-    price: {
-      uni:  { term: [300, 500, 1000], year: [500, 800, 1500], life: [2000, 3000, 5000] },
-      five: { term: [300, 500, 1000], year: [500, 800, 2000], life: [1500, 2500, 4000] },
-    },
-  },
 
   /* 畢業門檻 */
   grad: {

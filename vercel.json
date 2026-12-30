@@ -19,7 +19,7 @@
       ]
     },
     {
-      "source": "/admin(.html)?",
+      "source": "/admin(-fee)?(.html)?",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -61,6 +61,10 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/admin-fee",
+      "destination": "/admin-fee.html"
     }
   ]
 }

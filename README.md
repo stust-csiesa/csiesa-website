@@ -21,13 +21,24 @@ https://csiesa-website.vercel.app/admin 用系學會的 Google 帳號登入，�
 
 換掉 `GITHUB_TOKEN`，所有已登入的裝置都會被登出。
 
+## 會費
+
+學生在 `fee.html` 選身分和方案、線上登記，拿現金到 C103 繳。財務部在 https://csiesa-website.vercel.app/admin-fee 收款、核對減免、退費、匯出 CSV，用同一個後台帳號登入。
+
+- 開學日、最後一天、團購人數、收款時間在 `/admin-fee` 的「設定」改，每學期開學前要更新一次。沒設定或不在期間內，學生不能登記。
+- 金額和減免比例在 `data/fee.js`，網頁和伺服器讀同一份。
+- 登記資料存在 Neon Postgres，不會進這個公開的 repo。在 Vercel 的 Storage 開一個 Neon 並連到這個專案，會自動有 `DATABASE_URL`，再 Redeploy 一次。資料表第一次使用時自動建立。
+- 減免證明現場看，不上傳；資料庫只記減多少，不記原因。
+- 伺服器程式：`api/fee.mjs` 給學生，`api/fee-admin.mjs` 給財務部，`api/_fee.mjs` 是資料庫，`api/_auth.mjs` 是登入（和公告後台共用）。
+
 ## 平常要改的都在 `data/`
 
 | 想做的事 | 改哪個檔 |
 | --- | --- |
 | 發公告 | 用後台，或改 `data/news.js`，在最上面加一則 |
 | 新增活動、放報名表單 | 用後台，或改 `data/events.js`，海報放 `img/` |
-| 改會費、社群、地址、常用連結、畢業門檻連結 | `data/site.js` |
+| 改會費金額、減免比例 | `data/fee.js` |
+| 改社群、地址、常用連結、畢業門檻連結 | `data/site.js` |
 | 新增比賽 | `data/contests.js`，過了截止日會自動移到「已截止」 |
 | 系上改證照清單 | `data/certs.js` |
 | 老師或實驗室異動 | `data/labs.js` |
