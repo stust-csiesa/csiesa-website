@@ -11,28 +11,28 @@ window.SITE = {
     { name: "Discord", icon: "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z", note: "選課、作業互相問", handle: "資工學生社群", url: "https://discord.gg/Rh7gyw5EEn" },
   ],
 
-  /* 常用連結。kw 是搜尋用的關鍵字 */
+  /* 常用連結：[名稱, 說明, 網址, 圖示]，圖示名稱見 assets/icons.js */
   links: [
     { group: "課業", items: [
-      ["選課系統", "選課、查成績", "https://course.stust.edu.tw/CourSel/Pages/NextCourse.aspx"],
-      ["請假系統", "請假，消除缺曠課", "https://portal.stust.edu.tw/abs_stu/checkin.asp"],
-      ["缺曠查詢", "家長也看得到這一頁", "https://portal.stust.edu.tw/family"],
-      ["證書一覽表", "查看已登錄的證照", "https://portal.stust.edu.tw/ecert"],
-      ["社團系統", "看社團學分", "https://portal.stust.edu.tw/studclub"],
+      ["選課系統", "選課、查成績", "https://course.stust.edu.tw/CourSel/Pages/NextCourse.aspx", "edit_calendar"],
+      ["請假系統", "請假，消除缺曠課", "https://portal.stust.edu.tw/abs_stu/checkin.asp", "event_busy"],
+      ["缺曠查詢", "家長也看得到這一頁", "https://portal.stust.edu.tw/family", "person_search"],
+      ["證書一覽表", "查看已登錄的證照", "https://portal.stust.edu.tw/ecert", "workspace_premium"],
+      ["社團系統", "看社團學分", "https://portal.stust.edu.tw/studclub", "groups"],
     ] },
     { group: "繳費", items: [
-      ["系學會會費", "選方案、登記繳費", "https://csie.zipos.org"],
-      ["會費繳費狀態", "查自己繳了沒", "https://csie.zipos.org/query"],
-      ["學雜費", "彰化銀行繳費單", "https://ebill.chb.com.tw/eBill/cs/student_login"],
+      ["系學會會費", "選方案、登記繳費", "https://csie.zipos.org", "payments"],
+      ["會費繳費狀態", "查自己繳了沒", "https://csie.zipos.org/query", "receipt_long"],
+      ["學雜費", "彰化銀行繳費單", "https://ebill.chb.com.tw/eBill/cs/student_login", "account_balance"],
     ] },
     { group: "住宿", items: [
-      ["宿舍報修", "燈壞、水管、冷氣", "https://aura.stust.edu.tw/dorm_fix/Login.aspx"],
-      ["宿網設定", "宿舍網路怎麼接", "https://dorm-osa.stust.edu.tw/tc/node/NetworkSettings"],
+      ["宿舍報修", "燈壞、水管、冷氣", "https://aura.stust.edu.tw/dorm_fix/Login.aspx", "build"],
+      ["宿網設定", "宿舍網路怎麼接", "https://dorm-osa.stust.edu.tw/tc/node/NetworkSettings", "wifi"],
     ] },
     { group: "系上與系學會", items: [
-      ["資工系網站", "系辦公告、師資、課程", "https://csie.stust.edu.tw"],
-      ["新生開學懶人導航", "時程、校園地圖、開學清單", "https://petertsai67.github.io/freshman-guide/"],
-      ["系學會展示館", "一年辦了什麼、怎麼運作", "https://stust-csiesa.github.io/csiesa-showcase/"],
+      ["資工系網站", "系辦公告、師資、課程", "https://csie.stust.edu.tw", "language"],
+      ["新生開學懶人導航", "時程、校園地圖、開學清單", "https://petertsai67.github.io/freshman-guide/", "explore"],
+      ["系學會展示館", "一年辦了什麼、怎麼運作", "https://stust-csiesa.github.io/csiesa-showcase/", "photo_library"],
     ] },
   ],
 

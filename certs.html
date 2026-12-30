@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>證照｜南臺資工系學會</title>
 <meta name="description" content="南臺資工系認可的專業證照清單，可搜尋、試算點數。">
@@ -11,10 +12,13 @@
 <meta property="og:image" content="https://csiesa-website.vercel.app/img/og.png">
 <meta property="og:locale" content="zh_TW">
 <meta name="theme-color" content="#FBF4F1">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/icon-black.png" sizes="32x32" media="(prefers-color-scheme:light)">
+<link rel="icon" href="img/icon-white.png" sizes="32x32" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/i18n.js"></script>
+<script src="assets/icons.js"></script>
 <script src="data/site.js"></script>
 <script src="assets/logo.js"></script>
 <script src="assets/glass.js"></script>
@@ -24,7 +28,7 @@
 <main id="main">
 <div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>證照</h1><p class="lead">考之前先查系上認不認。勾選證照，馬上算出點數夠不夠畢業。</p>
 <div><div id="who" role="group" aria-label="學制"></div></div>
-<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="找 Java、Linux、TQC" aria-label="搜尋證照" autocomplete="off"></label></div></div>
+<label class="find"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg><input id="q" type="search" placeholder="找 Java、Linux、TQC" aria-label="搜尋證照" autocomplete="off"></label></div></div>
 <section class="sec"><div class="wrap certs">
   <div class="tally" id="tally" aria-live="polite"><p id="tl"></p><div class="pt" id="pt"></div><p id="tm"></p><button type="button" id="clr" hidden>清除勾選</button></div>
   <div><p class="cnt" id="cnt"></p><ul class="cl" id="list"></ul><p id="no" hidden>清單裡沒有這張。換個字試試，或直接問系辦公室。</p>
@@ -41,15 +45,17 @@
   const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   function sum() {
     const mine = CERTS[w].list.filter(c => on[w].has(key(c))), n = mine.reduce((a, c) => a + c[3], 0), uni = w === "uni", ok = uni ? n >= 2 : mine.length > 0;
-    $("tl").textContent = uni ? "我的點數" : "我勾選的證照";
+    App.say($("tl"), uni ? "我的點數" : "我勾選的證照");
+    const was = $("pt").querySelector("b")?.textContent;
     $("pt").innerHTML = uni ? `<b>${n}</b><i class="${n > 0 ? "f" : ""}"></i><i class="${n > 1 ? "f" : ""}"></i>` : `<b>${mine.length}</b><i class="${ok ? "f" : ""}"></i>`;
-    $("tm").textContent = uni ? (ok ? "點數夠了。記得在發證日起一個月內向系上登記。" : n ? "還差 1 點。" : "畢業要 2 點。在清單上勾選你有的證照。") : ok ? "有一張認可的證照就可以。記得在發證日起一個月內向系上登記。" : "五專要一張認可的證照。在清單上勾選你有的證照。";
+    if (was !== undefined && was !== $("pt").firstElementChild.textContent) $("pt").firstElementChild.animate([{ opacity: 0, transform: App.still ? "none" : `translateY(${+was < +$("pt").firstElementChild.textContent ? 18 : -18}px)` }, { opacity: 1, transform: "none" }], { duration: 450, easing: "cubic-bezier(.16,1,.3,1)" });
+    App.say($("tm"), uni ? (ok ? "點數夠了。記得在發證日起一個月內向系上登記。" : n ? "還差 1 點。" : "畢業要 2 點。在清單上勾選你有的證照。") : ok ? "有一張認可的證照就可以。記得在發證日起一個月內向系上登記。" : "五專要一張認可的證照。在清單上勾選你有的證照。");
     $("tally").classList.toggle("ok", ok);
     $("clr").hidden = !mine.length;
   }
   function draw() {
     const L = CERTS[w].list.filter(c => !q || c.join(" ").toLowerCase().includes(q) || c.some(x => typeof x === "string" && I18n.t(x).toLowerCase().includes(q)));
-    $("list").innerHTML = L.map(c => `<li><button type="button" aria-pressed="${on[w].has(key(c))}" data-k="${esc(key(c))}"><i>${tick}</i><span><b>${esc(c[0])}</b><small>${c[1] ? `<span>${esc(c[1])}</span>` : ""}<span>${esc(c[2])}</span>${c[4] ? "<em>可抵免程式設計能力檢定</em>" : ""}</small></span>${c[3] ? `<strong>${c[3]}<small>點</small></strong>` : ""}</button></li>`).join("");
+    App.swap($("list"), () => $("list").innerHTML = L.map(c => `<li data-k="${esc(key(c))}"><button type="button" aria-pressed="${on[w].has(key(c))}" data-k="${esc(key(c))}"><i>${tick}</i><span><b>${esc(c[0])}</b><small>${c[1] ? `<span>${esc(c[1])}</span>` : ""}<span>${esc(c[2])}</span>${c[4] ? "<em>可抵免程式設計能力檢定</em>" : ""}</small></span>${c[3] ? `<strong>${c[3]}<small>點</small></strong>` : ""}</button></li>`).join(""));
     $("no").hidden = L.length > 0;
     $("cnt").textContent = `${L.length} 張，${CERTS[w].date} 修訂`;
     $("src").innerHTML = App.btn("認可證照清單", SITE.grad[w].list, "soft") + App.btn("專業證照規定", SITE.grad[w].rule, "soft");
@@ -57,7 +63,7 @@
   }
   const save = () => { try { localStorage.setItem("csiesa-certs", JSON.stringify({ uni: [...on.uni], five: [...on.five] })); } catch {} };
   $("list").onclick = e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k, s = on[w]; s.has(k) ? s.delete(k) : s.add(k); b.setAttribute("aria-pressed", s.has(k)); save(); sum(); };
-  $("clr").onclick = () => { on[w].clear(); save(); draw(); };
+  $("clr").onclick = () => { on[w].clear(); save(); $("list").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", false)); sum(); };
   $("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); draw(); });
   App.seg($("who"), App.WHO, w, v => { w = v; App.who.set(v); draw(); });
   draw();

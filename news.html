@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>公告｜南臺資工系學會</title>
 <meta name="description" content="南臺資工系學會的最新公告：活動、會費、畢業、法規與系務。">
@@ -11,10 +12,13 @@
 <meta property="og:image" content="https://csiesa-website.vercel.app/img/og.png">
 <meta property="og:locale" content="zh_TW">
 <meta name="theme-color" content="#FBF4F1">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/icon-black.png" sizes="32x32" media="(prefers-color-scheme:light)">
+<link rel="icon" href="img/icon-white.png" sizes="32x32" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/i18n.js"></script>
+<script src="assets/icons.js"></script>
 <script src="data/site.js"></script>
 <script src="assets/logo.js"></script>
 <script src="assets/glass.js"></script>
@@ -34,13 +38,13 @@
     $("top").hidden = !!n;
     if (n) {
       document.title = n.title + "｜南臺資工系學會";
-      $("view").innerHTML = `<article class="art"><a class="back" href="#">${App.ar}全部公告</a><p class="m"><time datetime="${n.date}">${App.dot(n.date)}</time>　<span class="cat">${esc(n.cat)}</span></p><h1>${esc(n.title)}</h1>${n.body.map(p => `<p>${esc(p)}</p>`).join("")}<div class="acts">${(n.links || []).map(([t, u], i) => App.btn(t, u, i ? "soft" : "")).join("")}</div></article>`;
+      $("view").innerHTML = `<article class="art"><a class="back" href="#">${App.ar}全部公告</a><p class="m"><time datetime="${n.date}">${App.dot(n.date)}</time>　${App.cat(n.cat)}</p><h1>${esc(n.title)}</h1>${n.body.map(p => `<p>${esc(p)}</p>`).join("")}<div class="acts">${(n.links || []).map(([t, u], i) => App.btn(t, u, i ? "soft" : "")).join("")}</div></article>`;
       return;
     }
     document.title = "公告｜南臺資工系學會";
     $("view").innerHTML = `<div class="news"><div class="scr"><div id="cats" role="group" aria-label="公告分類"></div></div><ul class="nl" id="list"></ul></div>`;
-    const draw = () => { $("list").innerHTML = App.news().filter(x => cat === "全部" || x.cat === cat).map(App.newsLi).join(""); App.reveal(); };
-    App.seg($("cats"), ["全部", ...new Set(NEWS.map(x => x.cat))].map(c => [c, c]), cat, v => { cat = v; draw(); });
+    const draw = () => App.swap($("list"), () => { $("list").innerHTML = App.news().filter(x => cat === "全部" || x.cat === cat).map(App.newsLi).join(""); App.reveal(); });
+    App.seg($("cats"), ["全部", ...new Set(NEWS.map(x => x.cat))].map(c => [c, c, App.CAT[c]]), cat, v => { cat = v; draw(); });
     draw();
   });
 }

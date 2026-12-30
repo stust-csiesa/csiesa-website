@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>南臺資工系學會</title>
 <meta name="description" content="南臺科技大學資訊工程系學會官方網站：公告、活動報名、會費、畢業門檻與法規閱讀室。">
@@ -11,10 +12,13 @@
 <meta property="og:image" content="https://csiesa-website.vercel.app/img/og.png">
 <meta property="og:locale" content="zh_TW">
 <meta name="theme-color" content="#FBF4F1">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/icon-black.png" sizes="32x32" media="(prefers-color-scheme:light)">
+<link rel="icon" href="img/icon-white.png" sizes="32x32" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/i18n.js"></script>
+<script src="assets/icons.js"></script>
 <script src="data/site.js"></script>
 <script src="assets/logo.js"></script>
 <script src="assets/glass.js"></script>
@@ -26,7 +30,7 @@
   <div>
     <h1 id="logo"><span class="sr">南臺資工系學會</span></h1>
     <p class="lead">南臺科技大學資訊工程系學會。活動報名、繳會費、查畢業門檻、讀法規，都從這裡開始。</p>
-    <div class="acts"><a class="btn" href="events.html">看活動<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="btn soft" href="#go">我不知道從哪開始</a></div>
+    <div class="acts"><a class="btn" href="events.html">看活動<svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a><a class="btn soft" href="#go">我不知道從哪開始</a></div>
   </div>
   <section class="board" aria-labelledby="nb"><header><h2 id="nb">最新公告</h2><a class="tl" href="news.html">全部公告</a></header><ul class="nl" id="news"></ul></section>
 </div></section>
@@ -34,14 +38,14 @@
 <section class="sec" id="go"><div class="wrap">
   <div class="sec-h rv"><h2>今天想辦什麼事？</h2></div>
   <ul class="go">
-    <li class="rv"><a href="fee.html"><b>我要繳會費</b><span>選學制和方案，馬上看到金額，再到繳費系統登記。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li class="rv"><a href="graduation.html"><b>我想知道能不能畢業</b><span>專業證照要幾點、哪些證照算數、每一屆的課程時序。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li class="rv"><a href="certs.html"><b>我想考證照</b><span>查系上認可哪些、算幾點，順便試算點數夠不夠。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li class="rv"><a href="events.html"><b>我想參加活動</b><span>看近期活動、時間地點，直接填報名表。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li class="rv"><a href="contests.html"><b>我想參加比賽</b><span>程式、AI、硬體競賽的報名時間和連結。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li class="rv"><a href="labs.html"><b>我要找專題老師</b><span>用題目找老師，看實驗室在哪一間。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li class="rv"><a href="law.html"><b>我想查系學會的規定</b><span>章程、組織法、財務辦法全文，可以搜尋條文。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
-    <li class="rv"><a href="links.html"><b>我要選課、請假、報修</b><span>學校系統的入口整理在同一頁。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+    <li class="rv"><a href="fee.html"><i class="ic" data-ic="payments"></i><b>我要繳會費</b><span>選學制和方案，馬上看到金額，再到繳費系統登記。</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
+    <li class="rv"><a href="graduation.html"><i class="ic" data-ic="school"></i><b>我想知道能不能畢業</b><span>專業證照要幾點、哪些證照算數、每一屆的課程時序。</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
+    <li class="rv"><a href="certs.html"><i class="ic" data-ic="workspace_premium"></i><b>我想考證照</b><span>查系上認可哪些、算幾點，順便試算點數夠不夠。</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
+    <li class="rv"><a href="events.html"><i class="ic" data-ic="event"></i><b>我想參加活動</b><span>看近期活動、時間地點，直接填報名表。</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
+    <li class="rv"><a href="contests.html"><i class="ic" data-ic="trophy"></i><b>我想參加比賽</b><span>程式、AI、硬體競賽的報名時間和連結。</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
+    <li class="rv"><a href="labs.html"><i class="ic" data-ic="science"></i><b>我要找專題老師</b><span>用題目找老師，看實驗室在哪一間。</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
+    <li class="rv"><a href="law.html"><i class="ic" data-ic="gavel"></i><b>我想查系學會的規定</b><span>章程、組織法、財務辦法全文，可以搜尋條文。</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
+    <li class="rv"><a href="links.html"><i class="ic" data-ic="link"></i><b>我要選課、請假、報修</b><span>學校系統的入口整理在同一頁。</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
   </ul>
 </div></section>
 

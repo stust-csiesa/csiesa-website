@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>畢業門檻｜南臺資工系學會</title>
 <meta name="description" content="南臺資工系大學部與五專部的專業證照門檻、認可證照清單與課程時序表。">
@@ -11,10 +12,13 @@
 <meta property="og:image" content="https://csiesa-website.vercel.app/img/og.png">
 <meta property="og:locale" content="zh_TW">
 <meta name="theme-color" content="#FBF4F1">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/icon-black.png" sizes="32x32" media="(prefers-color-scheme:light)">
+<link rel="icon" href="img/icon-white.png" sizes="32x32" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/i18n.js"></script>
+<script src="assets/icons.js"></script>
 <script src="data/site.js"></script>
 <script src="assets/logo.js"></script>
 <script src="assets/glass.js"></script>
@@ -26,7 +30,7 @@
 <section class="sec"><div class="wrap"><div class="gate" id="gate"></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>課程時序表</h2><p class="lead">點你入學的學年度，會下載教務處的 Excel 檔。</p></div><div class="yrs rv" id="yrs"></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>專業證照怎麼過</h2></div><ul class="pts rv" id="pts"></ul></div></section>
-<section class="band"><div class="wrap"><h2>其他門檻也要確認</h2><div><p>學分、英文、通識等規定依入學年度不同，這裡只整理了專業證照和課程時序。畢業前請向系辦公室或教務處確認自己那一屆的規定。</p><div class="acts"><a class="btn ext" href="https://csie.stust.edu.tw" target="_blank" rel="noopener">資工系網站<svg class="ar ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></div></div></div></section>
+<section class="band"><div class="wrap"><h2>其他門檻也要確認</h2><div><p>學分、英文、通識等規定依入學年度不同，這裡只整理了專業證照和課程時序。畢業前請向系辦公室或教務處確認自己那一屆的規定。</p><div class="acts"><a class="btn ext" href="https://csie.stust.edu.tw" target="_blank" rel="noopener">資工系網站<svg class="ar ext" viewBox="0 -960 960 960" aria-hidden="true"><path d="m242-246-42-42 412-412H234v-60h480v480h-60v-378L242-246Z"/></svg></a></div></div></div></section>
 </main>
 <script>
 { const $ = id => document.getElementById(id);
@@ -36,10 +40,10 @@
   };
   function show(w, first) {
     const g = SITE.grad[w], d = w === "uni";
-    const c = (u, k, t, s, b, i) => `<a class="${k}" ${App.attr(u)}><b>${t}</b><span>${s}</span><em>${b}${App.ext}</em></a>`;
-    $("gate").innerHTML = c(g.rule, "o", "專業證照規定", d ? "四技要累積 2 點，這份是正式條文。" : "五專的正式條文，含登記方式。", "打開 PDF") + c(g.list, "p", "認可證照清單", "考之前先查：這張證照系上認不認、算幾點。", "打開 PDF") + c(g.course, "", "教務處課程頁", "歷年課程時序，包含更早入學的學年度。", "前往教務處");
-    $("yrs").innerHTML = Object.keys(g.years).sort((a, b) => b - a).map(y => `<a ${App.attr(g.years[y])}><b>${y}</b><small>學年度入學</small></a>`).join("");
-    $("pts").innerHTML = PTS[w].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("");
+    const c = (u, k, t, s, b, i) => `<a class="${k}" ${App.attr(u)}>${IC(i)}<b>${t}</b><span>${s}</span><em>${b}${App.ext}</em></a>`;
+    $("gate").innerHTML = c(g.rule, "o", "專業證照規定", d ? "四技要累積 2 點，這份是正式條文。" : "五專的正式條文，含登記方式。", "打開 PDF", "gavel") + c(g.list, "p", "認可證照清單", "考之前先查：這張證照系上認不認、算幾點。", "打開 PDF", "fact_check") + c(g.course, "", "教務處課程頁", "歷年課程時序，包含更早入學的學年度。", "前往教務處", "table_chart");
+    App.swap($("yrs"), () => $("yrs").innerHTML = Object.keys(g.years).sort((a, b) => b - a).map(y => `<a ${App.attr(g.years[y])}><b>${y}</b><small>學年度入學</small></a>`).join(""));
+    App.swap($("pts"), () => $("pts").innerHTML = PTS[w].map(([a, b], i) => `<li data-k="${w + a}"><b>${IC(["person", "workspace_premium", "date_range", "edit_calendar"][i])}${a}</b><span>${b}</span></li>`).join(""));
     if (App.still) return;
     [...$("gate").children].forEach((e, i) => e.animate([{ opacity: 0, transform: `translateY(${first ? 50 : 26}px)` }, { opacity: 1, transform: "none" }], { duration: 900, delay: i * 80, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
   }

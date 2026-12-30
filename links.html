@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>常用連結｜南臺資工系學會</title>
 <meta name="description" content="選課、請假、繳費、宿舍報修與系學會社群，南臺資工學生常用的連結。">
@@ -11,10 +12,13 @@
 <meta property="og:image" content="https://csiesa-website.vercel.app/img/og.png">
 <meta property="og:locale" content="zh_TW">
 <meta name="theme-color" content="#FBF4F1">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/icon-black.png" sizes="32x32" media="(prefers-color-scheme:light)">
+<link rel="icon" href="img/icon-white.png" sizes="32x32" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/i18n.js"></script>
+<script src="assets/icons.js"></script>
 <script src="data/site.js"></script>
 <script src="assets/logo.js"></script>
 <script src="assets/glass.js"></script>
@@ -23,15 +27,15 @@
 <script src="assets/shell.js"></script>
 <main id="main">
 <div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>常用連結</h1><p class="lead">學校系統和系上資源的入口。</p>
-<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="找選課、請假、報修" aria-label="搜尋連結" autocomplete="off"></label></div></div>
+<label class="find"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg><input id="q" type="search" placeholder="找選課、請假、報修" aria-label="搜尋連結" autocomplete="off"></label></div></div>
 <section class="sec"><div class="wrap"><div class="lg-grid" id="g"></div><p id="no" hidden>沒有符合的連結，換個字試試。</p></div></section>
 </main>
 <script>
 { const $ = id => document.getElementById(id), { esc } = App;
-  const G = [...SITE.links, { group: "社群", items: SITE.social.map(s => [s.name, `${s.handle}，${s.note}`, s.url]) }];
+  const G = [...SITE.links, { group: "社群", items: SITE.social.map(s => [s.name, `${s.handle}，${s.note}`, s.url, s.icon]) }];
   const draw = q => {
     const r = G.map(g => ({ ...g, items: g.items.filter(i => !q || [g.group, i[0], i[1]].map(x => x + I18n.t(x)).join(" ").toLowerCase().includes(q)) })).filter(g => g.items.length);
-    $("g").innerHTML = r.map((g, k) => `<section class="rv${q ? " in" : ""}" style="--i:${k % 2}"><h2>${esc(g.group)}</h2><ul class="ll">${g.items.map(([t, s, u]) => `<li><a ${App.attr(u)}><b>${esc(t)}</b><small>${esc(s)}</small>${App.ext}</a></li>`).join("")}</ul></section>`).join("");
+    App.swap($("g"), () => $("g").innerHTML = r.map((g, k) => `<section class="rv" data-k="${g.group}" style="--i:${k % 2}"><h2>${esc(g.group)}</h2><ul class="ll">${g.items.map(([t, s, u, n]) => `<li data-k="${esc(t)}"><a ${App.attr(u)}>${IC(n) || `<i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n}"/></svg></i>`}<b>${esc(t)}</b><small>${esc(s)}</small>${App.ext}</a></li>`).join("")}</ul></section>`).join(""), ":scope > section, .ll > li");
     $("no").hidden = r.length > 0;
     App.reveal();
   };

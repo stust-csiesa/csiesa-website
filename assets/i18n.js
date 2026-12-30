@@ -9,16 +9,19 @@ const asked = new URLSearchParams(location.search).get('lang');
 if (ok(asked)) try { localStorage.setItem(KEY, asked); } catch {}
 const lang = ok(asked) ? asked : ok(saved()) ? saved() : 'zh';
 
+/* 換語言：內容先淡出，重新載入後再淡入，捲動位置不變 */
+const FADE = 'csiesa-fade';
 function pick(l) {
-  try { localStorage.setItem(KEY, l); } catch {}
+  let kept = true;
+  try { localStorage.setItem(KEY, l); sessionStorage.setItem(FADE, '1'); } catch { kept = false; }
   const u = new URL(location.href);
-  if (saved() === l) u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
-  if (u.href === location.href) location.reload();
-  else if (u.search === location.search) location.reload();
-  else location.replace(u);
+  if (kept) u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+  root.classList.add('l-out');
+  setTimeout(() => { if (kept) { history.replaceState(null, '', u); location.reload(); } else location.replace(u); }, 220);
 }
+try { if (sessionStorage.getItem(FADE)) { sessionStorage.removeItem(FADE); root.classList.add('l-in'); addEventListener('load', () => setTimeout(() => root.classList.remove('l-in'), 900)); } } catch {}
 /* 按上一頁回到舊語言的快取頁時，換成現在的語言 */
-addEventListener('pageshow', e => { if (e.persisted && ok(saved()) && saved() !== lang) location.reload(); });
+addEventListener('pageshow', e => { root.classList.remove('l-out'); if (e.persisted && ok(saved()) && saved() !== lang) location.reload(); });
 
 const I = window.I18n = { LANGS, lang, pick, t: s => s, miss: new Set() };
 if (lang === 'zh') return;
@@ -89,13 +92,13 @@ function walk(n) {
   if (n.matches('.ltx')) { n.lang = 'zh-Hant-TW'; return; }
   for (let c = n.firstChild; c;) { const next = c.nextSibling; walk(c); c = next; }
 }
-/* 有中文沒翻到時，在內容最上面說明，並給 Google 翻譯的連結 */
+/* 有中文沒翻到時，在內容最上面說明 */
 function note() {
   const main = document.querySelector('main'), law = main?.querySelector('#sheet .ltx');
   if (!main || (!law && !late) || main.querySelector('.trn')) { late = null; return; }
   const p = document.createElement('p');
   p.className = 'trn';
-  p.innerHTML = `<span>${t(law ? '條文只提供中文原文，以中文為準。' : '這一則還沒有翻譯。')}</span> <a class="tl" target="_blank" rel="noopener" href="https://${location.hostname.replace(/-/g, '--').replace(/\./g, '-')}.translate.goog${location.pathname}?_x_tr_sl=zh-TW&_x_tr_tl=${lang}${location.hash}">${t('用 Google 翻譯閱讀這一頁')}</a>`;
+  p.textContent = t(law ? '條文只提供中文原文，以中文為準。' : '這一則還沒有翻譯。');
   if (law) law.before(p); else (main.querySelector('#view') || late.closest('.wrap') || main).prepend(p);
   late = null;
 }
