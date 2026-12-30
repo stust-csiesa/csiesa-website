@@ -11,6 +11,15 @@ const ext = '<svg class="ar ext" viewBox="0 -960 960 960" aria-hidden="true"><pa
 const isExt = u => /^https?:/.test(u);
 const attr = u => `href="${esc(isExt(u) ? encodeURI(decodeURI(u)) : u)}"${isExt(u) ? ' target="_blank" rel="noopener"' : ''}`;
 const btn = (t, u, c = '') => `<a class="btn ${c} ${isExt(u) ? 'ext' : ''}" ${attr(u)}>${esc(t)}${isExt(u) ? ext : ar}</a>`;
+/* 複製鈕：data-copy 是要複製的字，沒寫就複製旁邊那段 */
+const cpb = t => `<button class="cp" type="button" aria-label="${esc(I18n.t(t))}" title="${esc(I18n.t(t))}">${IC('content_copy')}</button>`;
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.cp'); if (!b) return;
+  const la = b.closest('.la'), s = la ? [la.querySelector('.no').textContent, ...[...la.querySelectorAll(':scope > div')].map(x => x.innerText.trim())].join('\n') : b.parentElement.textContent.trim();
+  try { await navigator.clipboard.writeText(s); } catch { return; }
+  b.classList.add('ok'); b.innerHTML = IC('check'); if (!still) b.firstElementChild.animate([{ transform: 'scale(.3)' }, { transform: 'scale(1.25)', offset: .6 }, { transform: 'none' }], 420);
+  setTimeout(() => { b.classList.remove('ok'); b.innerHTML = IC('content_copy'); }, 1600);
+});
 const dot = d => d.replaceAll('-', '.');
 
 const ICON = { events: 'event', law: 'gavel', fee: 'payments', labs: 'science', certs: 'workspace_premium', contests: 'trophy', graduation: 'school' };
@@ -189,7 +198,7 @@ function route(render) {
   go();
 }
 
-window.App = { today, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still };
+window.App = { today, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still };
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('i[data-ic]').forEach(x => { x.outerHTML = IC(x.dataset.ic, x.className.replace(/\bic\b/, '')); });
@@ -200,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <footer class="ft"><div class="wrap">
   <div class="ft-g">
     <div>${Logo.build('lockup', 'mono')}
-      <address><span>${IC('location_on')}<span>${esc(S.address)}</span></span><span>${IC('meeting_room')}<span>${esc(S.office)}</span></span><span>${IC('map')}<a href="${esc(S.map)}" target="_blank" rel="noopener">在地圖上看</a></span></address></div>
+      <address><span>${IC('location_on')}<span>${esc(S.address)} ${cpb('複製地址')}</span></span><span>${IC('meeting_room')}<span>${esc(S.office)}</span></span><span>${IC('map')}<a href="${esc(S.map)}" target="_blank" rel="noopener">在地圖上看</a></span></address></div>
     <nav class="ft-n" aria-label="網站地圖"><ul>${NAV.slice(0, 5).map(li).join('')}</ul>
       <ul>${[...NAV.slice(5), ['公告', 'news.html'], ['常用連結', 'links.html']].map(li).join('')}</ul>
       <ul>${[['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']].map(li).join('')}</ul></nav>

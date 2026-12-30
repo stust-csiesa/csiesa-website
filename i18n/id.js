@@ -405,5 +405,7 @@ window.I18N = {
 "TQC+ 基礎程式語言C++": "TQC+ Basic C++ Programming",
 "譯文由系學會整理，以中文原文為準。": "Terjemahan disusun oleh himpunan mahasiswa. Naskah asli berbahasa Mandarin yang berlaku.",
 "看中文原文": "Lihat naskah Mandarin",
-"看譯文": "Lihat terjemahan"
+"看譯文": "Lihat terjemahan",
+"複製地址": "Salin alamat",
+"複製這一條": "Salin pasal ini"
 };
