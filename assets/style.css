@@ -433,7 +433,7 @@ html:lang(ko){word-break:keep-all}
 .tally p{font-size:15px;line-height:1.65}
 .pt{display:flex;align-items:center;gap:8px;margin:2px 0 10px}.pt b{font-weight:250;font-size:64px;line-height:1.1;margin-right:8px;min-width:.7em}
 .pt i{flex:1;height:12px;border-radius:9px;background:rgba(63,53,32,.12);position:relative;overflow:hidden}
-.pt i::after{content:"";position:absolute;inset:0;border-radius:9px;background:var(--ink);transform:translateX(-101%)}.pt i.f::after{transform:none;animation:fill .8s var(--out)}
+.pt i::after{content:"";position:absolute;inset:0;border-radius:9px;background:var(--ink);transform:translateX(-101%);visibility:hidden}.pt i.f::after{transform:none;visibility:visible;animation:fill .8s var(--out)}
 @keyframes fill{from{transform:translateX(-101%)}}
 .tally button{margin-top:12px;font-size:14px;font-weight:700;min-height:32px}
 .cnt{color:var(--ink2);font-size:14px;margin-bottom:8px}
