@@ -86,14 +86,14 @@
   }
   function show() {
     const c = cut();
-    if (c) { st.plan = 'term'; st.size = 0; }
+    if (c) st.size = 0;
     document.querySelectorAll('#cuts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === st.cut));
     say($('proof'), c ? `<p class="hint">${IC(c[2] === null ? 'handshake' : 'description')}<span>${c[2] === null ? '登記後到 C103 或私訊聊聊，不用在網路上寫原因。' : '帶證明正本到 C103 給財務部看一眼就好，不用上傳。我們只記減多少，不記原因。'}</span></p>` : `<p class="fine2" data-t>都不符合就直接下一步。依據是<a href="law.html#fin-13">財務管理辦法第十三條</a>。</p>`);
     const P = FEE.price[st.who];
-    $('plans').innerHTML = PLAN.map(([k, t]) => `<button type="button" data-p="${k}" aria-pressed="${k === st.plan}"${c && k !== 'term' ? ' disabled' : ''}><span>${t}</span><b>${c && k === 'term' && c[2] !== null ? FEE.quote(st.who, k, 0, c[2]).due : P[k][st.size]}</b><small>元</small></button>`).join('');
+    $('plans').innerHTML = PLAN.map(([k, t]) => `<button type="button" data-p="${k}" aria-pressed="${k === st.plan}"><span>${t}</span><b>${c && c[2] !== null ? FEE.quote(st.who, k, 0, c[2]).due : P[k][st.size]}</b><small>元</small></button>`).join('');
     setPpl(String(st.size)); $('ppl').hidden = !!c;
     const yrs = st.who === 'five' ? 5 : 4, all = P.year[0] * yrs, more = P.year[0] - P.term[0];
-    const [ti, tt] = c ? ['volunteer_activism', '減免一次算一學期，下學期再申請一次就好。'] : st.size === 2 ? ['groups', '一個人登記、一次付清，填好同行同學的學號就行。'] : st.size === 1 ? ['group', '找一個同學一起，兩個人都會是社員。']
+    const [ti, tt] = c ? ['volunteer_activism', '減免用在個人方案，一學期、一年、永久都可以選。'] : st.size === 2 ? ['groups', '一個人登記、一次付清，填好同行同學的學號就行。'] : st.size === 1 ? ['group', '找一個同學一起，兩個人都會是社員。']
       : st.plan === 'term' ? ['apparel', `再加 ${more} 元就是一年，第二學期還會送一件系服。`] : st.plan === 'year' ? (st.who === 'five' ? ['lightbulb', `還會讀三年以上的話，永久 ${P.life[0]} 元比較划算。`] : ['lightbulb', `大一可以考慮永久：跟每年繳、繳四年同樣是 ${P.life[0]} 元，但不用每年記得。`])
       : all > P.life[0] ? ['savings', `讀滿${yrs === 5 ? '五' : '四'}年分開繳要 ${all} 元，永久省 ${all - P.life[0]} 元。`] : ['info', `讀滿四年分開繳也是 ${all} 元。已經不是大一的話，一年一年繳比較省。`];
     say($('tip'), `${IC(ti)}<span>${tt}</span>`);
@@ -125,7 +125,7 @@
   const focusStep = i => { const h = $('fs').children[i].firstElementChild; h.focus({ preventScroll: true }); setTimeout(() => { if (!h.isConnected) return; const r = h.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight * .6) scrollTo({ top: scrollY + r.top - 100, behavior: still ? 'instant' : 'smooth' }); }, still ? 0 : 380); };
   $('fs').onclick = e => {
     const h = e.target.closest('.fh'), n = e.target.closest('[data-next]'), c = e.target.closest('[data-c]'), p = e.target.closest('[data-p]');
-    if (c) { if (!st.cut) st.was = [st.plan, st.size]; st.cut = st.cut === c.dataset.c ? '' : c.dataset.c; if (!st.cut) [st.plan, st.size] = st.was; show(); }
+    if (c) { if (!st.cut) st.was = st.size; st.cut = st.cut === c.dataset.c ? '' : c.dataset.c; if (!st.cut) st.size = st.was; show(); }
     else if (p) { st.plan = p.dataset.p; show(); $('plans').querySelector(`[data-p=${st.plan}]`).focus({ preventScroll: true }); }
     else if (n) { if (st.step === 2 && !check()) return; steps(st.step + 1); focusStep(st.step); }
     else if (h) { const i = +h.dataset.s; if (i === 3 && st.step === 2 && !check()) return; if (i !== st.step) { steps(i); focusStep(i); } }
@@ -198,7 +198,7 @@
     if (BACK[sc]) {
       const L = BACK[sc];
       r.innerHTML = `<div id="bk" role="group" aria-label="時間"></div><p class="n" id="bn"></p><p id="bt"></p><p class="fine2" data-t>${sc === 'leave' ? '依據是<a href="law.html#fin-15">財務管理辦法第十五條</a>。申請後三十天內退，寒暑假從開學日算起。' : '要帶證明文件申請，依據是<a href="law.html#fin-16">財務管理辦法第十六條</a>。申請後三十天內退，寒暑假從開學日算起。'}</p>`;
-      const put = () => { const [, f, t] = L[part[sc]], q = quote(); say($('bn'), t); say($('bt'), !f ? '這個時間點沒辦法退費。' : st.plan === 'term' && !st.size && q.due ? `照你選的一學期方案，可以拿回 ${Math.ceil(q.due * f - 1e-9)} 元。` : q.due === 0 ? '你選的是免繳，沒有會費要退。' : `一學期方案可以拿回 ${Math.ceil(FEE.price[st.who].term[0] * f - 1e-9)} 元，其他方案由財務部核定。`); };
+      const put = () => { const [, f, t] = L[part[sc]], q = quote(), one = FEE.quote(st.who, 'term', 0, off()).due; say($('bn'), t); say($('bt'), !f ? '這個時間點沒辦法退費。' : st.plan === 'term' && !st.size && q.due ? `照你選的一學期方案，可以拿回 ${Math.ceil(q.due * f - 1e-9)} 元。` : q.due === null ? '財務部會看你的狀況個別核定，核定前不用付錢。' : q.due === 0 ? '你選的是免繳，沒有會費要退。' : `一學期方案可以拿回 ${Math.ceil(one * f - 1e-9)} 元，其他方案由財務部核定。`); };
       seg($('bk'), L.map((x, i) => [String(i), x[0]]), String(part[sc]), v => { part[sc] = +v; put(); }); put();
     } else {
       const X = {

@@ -631,7 +631,6 @@ window.I18N = {
 "線上登記還沒開通。": "Pendaftaran online belum dibuka.",
 "線上查詢還沒開放，請先私訊系學會。": "Pengecekan online belum dibuka. Silakan kirim pesan ke himpunan.",
 "帶證明正本到 C103 給財務部看一眼就好，不用上傳。我們只記減多少，不記原因。": "Cukup tunjukkan dokumen asli ke Departemen Keuangan di C103, tidak perlu unggah. Kami hanya mencatat potongannya, bukan alasannya.",
-"減免一次算一學期，下學期再申請一次就好。": "Keringanan berlaku satu semester. Semester depan ajukan lagi.",
 "登記後帶證明到 C103，核對完就完成。": "Setelah daftar, bawa dokumen ke C103. Selesai begitu dicek.",
 "登記免繳": "Daftar, gratis",
 "{0}免繳，權利跟繳費的社員一樣。": "{0}: gratis, hak sama dengan anggota yang membayar.",
@@ -725,5 +724,6 @@ window.I18N = {
 "系統沒有回應，請稍後再試。": "Sistem tidak merespons. Coba lagi nanti.",
 "在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Pilih paket di halaman iuran untuk melihat jumlahnya. Jika berhak atas keringanan, pilih kategorinya dan jumlahnya langsung berubah.",
 "{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "{0} sampai {1} orang harganya sama. Kalau {2} orang, NT${3} per orang.",
-"第 {0} 位的學號（選填）": "NIM orang ke-{0} (opsional)"
+"第 {0} 位的學號（選填）": "NIM orang ke-{0} (opsional)",
+"減免用在個人方案，一學期、一年、永久都可以選。": "Keringanan berlaku untuk paket sendiri: satu semester, satu tahun, atau seumur hidup."
 };

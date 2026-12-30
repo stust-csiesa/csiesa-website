@@ -19,12 +19,12 @@ globalThis.FEE = {
     ["aid", "一年內領過急難慰助金", 100, "volunteer_activism"],
     ["other", "家裡或自己遇到困難", null, "handshake"],
   ],
-  /* 減免一次只算當學期，所以固定是一學期、個人 */
+  /* 減免可以用在一學期、一年、永久，只限個人（雙人、團購是合在一起的價格） */
   quote(who, plan, size, off) {
     const full = this.price[who]?.[plan]?.[size];
     if (!full) return null;
+    if (off !== 0 && size) return null;
     if (off === null) return { full, due: null };
-    if (off && (plan !== "term" || size)) return null;
     return { full, due: Math.ceil(full * (100 - off) / 100) };
   },
 };
