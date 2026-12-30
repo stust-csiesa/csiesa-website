@@ -150,6 +150,7 @@ window.I18N = {
 "南臺科技大學資訊工程系學會。活動報名、繳會費、查畢業門檻、讀法規，都從這裡開始。": "Hội Sinh viên Khoa Khoa học Máy tính và Kỹ thuật Thông tin, STUST. Đăng ký hoạt động, đóng hội phí, xem điều kiện tốt nghiệp và đọc quy định đều bắt đầu từ đây.",
 "看活動": "Xem hoạt động",
 "我不知道從哪開始": "Tôi chưa biết bắt đầu từ đâu",
+"收合公告": "Thu gọn thông báo",
 "最新公告": "Tin mới nhất",
 "今天想辦什麼事？": "Hôm nay bạn cần làm gì?",
 "我要繳會費": "Tôi muốn đóng hội phí",

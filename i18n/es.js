@@ -150,6 +150,7 @@ window.I18N = {
 "南臺科技大學資訊工程系學會。活動報名、繳會費、查畢業門檻、讀法規，都從這裡開始。": "Asociación de Estudiantes de Ciencias de la Computación e Ingeniería de la Información de STUST. Inscríbete en actividades, paga la cuota, consulta los requisitos de graduación y lee la normativa desde aquí.",
 "看活動": "Ver actividades",
 "我不知道從哪開始": "No sé por dónde empezar",
+"收合公告": "Contraer avisos",
 "最新公告": "Últimas noticias",
 "今天想辦什麼事？": "¿Qué necesitas hacer hoy?",
 "我要繳會費": "Quiero pagar la cuota",

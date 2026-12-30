@@ -150,6 +150,7 @@ window.I18N = {
 "南臺科技大學資訊工程系學會。活動報名、繳會費、查畢業門檻、讀法規，都從這裡開始。": "Himpunan Mahasiswa Ilmu Komputer dan Teknik Informatika STUST. Daftar kegiatan, bayar iuran, cek syarat lulus, dan baca peraturan, semuanya mulai dari sini.",
 "看活動": "Lihat kegiatan",
 "我不知道從哪開始": "Saya bingung mulai dari mana",
+"收合公告": "Ciutkan pengumuman",
 "最新公告": "Berita terbaru",
 "今天想辦什麼事？": "Hari ini perlu apa?",
 "我要繳會費": "Saya mau bayar iuran",

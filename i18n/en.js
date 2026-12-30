@@ -150,6 +150,7 @@ window.I18N = {
 "南臺科技大學資訊工程系學會。活動報名、繳會費、查畢業門檻、讀法規，都從這裡開始。": "Student Association of Computer Science and Information Engineering at STUST. Sign up for events, pay dues, check graduation requirements and read our regulations here.",
 "看活動": "See events",
 "我不知道從哪開始": "Not sure where to start",
+"收合公告": "Collapse announcements",
 "最新公告": "Latest news",
 "今天想辦什麼事？": "What do you need today?",
 "我要繳會費": "Pay my dues",
