@@ -53,7 +53,7 @@ function signedIn(req) {
 
 /* ── GitHub ── */
 async function gh(path, body, method = body ? 'POST' : 'GET', raw = false) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/${path}`, { method, body: body && JSON.stringify(body), cache: 'no-store', headers: { authorization: `Bearer ${env('GITHUB_TOKEN')}`, accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'user-agent': 'csiesa-website-admin', 'x-github-api-version': '2022-11-28' } });
+  const r = await fetch(`https://api.github.com/repos/${REPO}/${path}`, { method, body: body && JSON.stringify(body), cache: 'no-store', headers: { authorization: `Bearer ${env('GITHUB_TOKEN')}`, accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'csiesa-website-admin', 'x-github-api-version': '2022-11-28' } });
   if (r.ok) return raw ? r.text() : r.json();
   if (raw && r.status === 404) return null;
   console.error('github', method, path, r.status, (await r.text()).slice(0, 300));
