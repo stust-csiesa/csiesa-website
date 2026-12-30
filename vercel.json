@@ -18,5 +18,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/home-a.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/home-b.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/home-c.html",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

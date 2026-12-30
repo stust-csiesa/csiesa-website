@@ -16,8 +16,6 @@ window.GRAD = {
     { k: "lang", icon: "language", type: "check", who: ["uni"], t: "外語能力檢定", d: "下面過一項就可以，成績單要送到雙語教學推動中心登記。",
       more: ["通過標準（107 學年度起入學）", ["多益聽讀 500 分", "全民英檢中級初試", "雅思 3.5", "托福 iBT 47 分", "南臺全球英語測驗 70 分，大三起可考，最多兩次", "修全英語授課的專業課 2 學分，或語言加強課程 6 學分", "報考兩次沒過，可以暑修英文能力課程"]],
       src: ["外語能力畢業門檻實施辦法", "https://lc.stust.edu.tw/tc/node/regulations"] },
-    { k: "club", icon: "groups", type: "check", who: ["uni"], t: "社團參與", d: "由學務處課外組認定。到社團系統查自己的紀錄，標準請問課外組。",
-      go: ["打開社團系統", "https://portal.stust.edu.tw/studclub"], src: ["教務處公告：畢業門檻變革", "https://academic.stust.edu.tw/tc/news/331-95641-n"] },
     { k: "code", icon: "code", type: "check", who: ["uni"], from: 112, t: "程式設計能力檢定", d: "下面達成一項，再填審核申請表送系上。",
       more: ["可以怎麼過", ["CPE 季賽累計答對 2 題", "APCS 兩科合計 5 級分", "GPE、教育部軟體設計競賽或 ACM，組隊排名前 50%", "ITSA 極客挑戰賽決賽排名前 50%", "系上辦的檢定，基礎和進階各過 1 題"]],
       src: ["程式設計能力檢定實施要點", "https://csie.stust.edu.tw/tc/node/flie4"] },

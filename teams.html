@@ -20,6 +20,7 @@
 <link rel="icon" href="img/icon.svg?v=2" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
 <script src="assets/i18n.js"></script>
 <script src="assets/icons.js"></script>
 <script src="data/site.js"></script>
@@ -29,16 +30,15 @@
 <body>
 <script src="assets/shell.js"></script>
 <main id="main">
-<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>系上球隊</h1><p class="lead">資工系的球隊、練球時間和聯絡方式，會整理在這一頁。</p></div></div>
-<section class="sec"><div class="wrap"><ul class="labs" id="l"></ul><div id="s"></div></div></section>
+<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>系上球隊</h1><p class="lead">資工系有籃球和排球，練球時間和聯絡方式收齊後會放上來。</p></div></div>
+<section class="sec"><div class="wrap"><ul class="tms" id="l"></ul></div></section>
 <section class="band"><div class="wrap"><h2>你是球隊隊長？</h2><div><p>把球隊名稱、練球時間地點、聯絡方式和一張照片私訊給系學會，我們幫你放上來。</p><div class="acts" id="ask"></div></div></div></section>
 </main>
 <script src="data/teams.js"></script>
 <script>
-{ const $ = id => document.getElementById(id), { esc } = App;
-  $("l").innerHTML = TEAMS.map(t => `<li class="rv"><em>${esc(t.name)}</em><b>${esc(t.time)}</b><span>${esc(t.place)}</span><p>${t.url ? `<a class="tl" ${App.attr(t.url)}>${esc(t.contact)}</a>` : esc(t.contact)}</p></li>`).join("");
-  if (!TEAMS.length) $("s").innerHTML = App.soon("球隊資料整理中，收齊後會放上來。");
-  $("ask").innerHTML = App.btn("私訊系學會", SITE.social[0].url);
+{ const $ = id => document.getElementById(id), { esc } = App, wait = "整理中";
+  $("l").innerHTML = TEAMS.map((t, i) => `<li class="rv" id="${t.id}" style="--i:${i}">${t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.name)}">` : ""}<h2>${IC(t.icon)}<span>${t.name}</span></h2><dl class="fac">${[["schedule", "練球時間", t.time], ["location_on", "地點", t.place], ["forum", "聯絡", t.contact && t.url ? `<a class="tl" ${App.attr(t.url)}>${esc(t.contact)}</a>` : esc(t.contact)]].map(([k, n, v]) => `<dt>${IC(k)}${n}</dt><dd${v ? "" : " class=\"wt\""}>${v || wait}</dd>`).join("")}</dl></li>`).join("");
+  $("ask").innerHTML = App.btn("用 Instagram 私訊", SITE.social[0].url);
 }
 </script>
 </body>

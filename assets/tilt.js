@@ -1,7 +1,7 @@
 /* 卡片傾斜：滑鼠碰到時依位置轉角度；手機跟著陀螺儀小幅變化，沒有陀螺儀就用按壓。
    角度依卡片大小自動縮放，大張的只動一點。要加新的卡片，把選擇器寫進 PICK。 */
 (() => {
-const PICK = '.nw,.nl li,.board,.strip .ph,.ev .ph,.evd .po,.labs li,.tch a,.ct a,.ll a,.gate>a,.yrs a,.calc,.tally,.fcard,.dep li,.fig3 li';
+const PICK = '.nw,.nl li,.board,.strip .ph,.ev .ph,.evd .po,.labs li,.tms li,.tch a,.ct a,.ll a,.gate>a,.yrs a,.calc,.tally,.fcard,.dep li,.fig3 li';
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 const touch = matchMedia('(hover:none)').matches;
 const live = new Map(); /* 卡片 → {x,y 現在, tx,ty 目標, ax,ay 最大角度} */
@@ -82,19 +82,12 @@ document.addEventListener('visibilitychange', () => { base = null; });
 addEventListener('pointerdown', e => { if (!gyro) point(e); }, { passive: true });
 for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, () => { if (!gyro) leave(); }, { passive: true });
 
-/* iPhone 要使用者自己按才讀得到陀螺儀，所以讀不到時在頁尾放一顆小按鈕，不主動跳視窗 */
+/* 預設就開。iPhone 規定要使用者點過畫面才能問，所以第一次點的時候順便問一次；不同意就不再問，改用按壓 */
 if (!('DeviceOrientationEvent' in window)) return;
 listen();
 const ask = DeviceOrientationEvent.requestPermission, KEY = 'csiesa-tilt';
 if (!ask) return;
-const go = r => { if (r !== 'granted') return; try { localStorage.setItem(KEY, '1'); } catch {} listen(); document.querySelector('.tg')?.remove(); };
-const req = () => ask.call(DeviceOrientationEvent).then(go).catch(() => {});
-addEventListener('load', () => setTimeout(async () => {
-  let want; try { want = localStorage.getItem(KEY); } catch {}
-  if (!gyro && want) await req(); /* 之前同意過，這次不會再跳視窗 */
-    await new Promise(r => setTimeout(r, 400));
-  if (gyro) return;
-  document.querySelector('.fine')?.insertAdjacentHTML('beforebegin', `<button class="tg" type="button">${IC('3d_rotation')}<span>讓卡片跟著手機傾斜</span></button>`);
-  document.querySelector('.tg')?.addEventListener('click', req);
-}, 900));
+const mark = v => { try { localStorage.setItem(KEY, v); } catch {} };
+let no; try { no = localStorage.getItem(KEY) === 'no'; } catch {}
+if (!no) addEventListener('click', () => { if (!gyro) ask.call(DeviceOrientationEvent).then(r => { if (r === 'granted') { mark('1'); listen(); } else mark('no'); }).catch(() => {}); }, { capture: true, once: true });
 })();
