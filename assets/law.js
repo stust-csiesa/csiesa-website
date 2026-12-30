@@ -18,7 +18,27 @@ function fmt(text, d) {
     return n ? `<a class="tl" href="#${id}-${n}">${m}</a>` : m;
   });
 }
-const art = (a, d) => `<div class="la" id="${d.id}-${a.n}" data-k="${d.id}-${a.n}"><a class="no" href="#${d.id}-${a.n}" title="這一條的連結">第${a.no}條</a><div>${fmt(a.lead, d)}${a.items.length ? `<ol>${a.items.map((t, i) => `<li data-k="${cn(i)}"><span>${fmt(t, d)}</span></li>`).join('')}</ol>` : ''}${a.tail ? `<p>${fmt(a.tail, d)}</p>` : ''}</div></div>`;
+
+/* 譯文：i18n/law/<語言>.js；raw 是切換成看中文原文 */
+const TR = I18n.lang !== 'zh' && window.LAW_TR, DOC = { charter: 'c', org: 'o', fin: 'f' }, ID = { c: 'charter', o: 'org', f: 'fin' };
+const NO = { en: 'Article #', ja: '第#条', ko: '제#조', vi: 'Điều #', th: 'ข้อ #', id: 'Pasal #', es: 'Artículo #' }[I18n.lang];
+let raw = !TR;
+function trOf(a, d) {
+  const s = TR && TR[DOC[d.id] + a.n];
+  if (!s) return null;
+  const [main, tail = ''] = s.split('¦¦'), [lead, ...items] = main.split('¦');
+  return { lead, items, tail, no: NO.replace('#', a.n) };
+}
+const REF = /\{([cof])(\d+):([^}]+)\}/g;
+const fmtTr = s => rx ? esc(s.replace(REF, '$3')).replace(rx, m => `<mark>${m}</mark>`) : esc(s).replace(REF, (_, k, n, t) => `<a class="tl" href="#${ID[k]}-${n}">${t}</a>`);
+const plain = (a, no) => [no, a.lead, ...a.items, a.tail].join('\n');
+const art = (a, d) => {
+  const t = raw ? null : trOf(a, d), x = t || a, f = t ? fmtTr : s => fmt(s, d), id = `${d.id}-${a.n}`;
+  return `<div class="la" id="${id}" data-k="${id}${t ? 't' : ''}"${TR && !t ? ' lang="zh-Hant-TW"' : ''}><a class="no" href="#${id}" title="${esc(I18n.t('這一條的連結'))}">${t ? t.no : `第${a.no}條`}</a><div>${f(x.lead)}${x.items.length ? `<ol>${x.items.map((s, i) => `<li data-k="${t ? i + 1 + '.' : cn(i) + '、'}"><span>${f(s)}</span></li>`).join('')}</ol>` : ''}${x.tail ? `<p>${f(x.tail)}</p>` : ''}</div></div>`;
+};
+const head = s => esc(raw ? s : I18n.t(s)), cls = () => raw ? 'ltx' : 'ltx tr';
+const flip = () => TR ? `<button class="btn soft" type="button" id="raw">${IC('language')}${raw ? '看譯文' : '看中文原文'}</button>` : '';
+const memo = () => TR && !raw ? '<p class="trn">譯文由系學會整理，以中文原文為準。</p>' : '';
 
 /* 換一份或搜尋時，條文區捲回開頭再換內容 */
 const SEL = ':scope > *, .ltx > section > h3, .la';
@@ -33,9 +53,9 @@ function read() {
   spy?.disconnect();
   side();
   turn(() => $('sheet').innerHTML = `<h2>${esc(doc.title)}</h2><p class="lead">${esc(doc.intro)}</p>
-    <div class="bar">${App.btn('原始 PDF', doc.pdf, 'soft')}<button class="sz" type="button" data-z="-1" aria-label="字縮小" title="字縮小">${IC('text_decrease')}</button><button class="sz" type="button" data-z="1" aria-label="字放大" title="字放大">${IC('text_increase')}</button></div>
+    <div class="bar">${App.btn('原始 PDF', doc.pdf, 'soft')}<button class="sz" type="button" data-z="-1" aria-label="字縮小" title="字縮小">${IC('text_decrease')}</button><button class="sz" type="button" data-z="1" aria-label="字放大" title="字放大">${IC('text_increase')}</button>${flip()}</div>
     <details class="hist"><summary>${IC('history')}最近修訂 ${esc(doc.hist.at(-1)[0])}，看完整沿革</summary><ul>${doc.hist.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul></details>
-    <div class="ltx">${doc.chapters.map((c, i) => `<section data-c="${i}">${c.title ? `<h3>${esc(c.title)}</h3>` : ''}${c.articles.map(a => art(a, doc)).join('')}</section>`).join('')}</div>`);
+    ${memo()}<div class="${cls()}">${doc.chapters.map((c, i) => `<section data-c="${i}">${c.title ? `<h3>${head(c.title)}</h3>` : ''}${c.articles.map(a => art(a, doc)).join('')}</section>`).join('')}</div>`);
   size(0);
   /* 左側目錄跟著讀到的章節走 */
   spy = new IntersectionObserver(es => es.forEach(e => {
@@ -48,11 +68,11 @@ function search(label) {
   side();
   let n = 0;
   const out = LAWS.map(d => {
-    const hits = d.chapters.flatMap(c => c.articles).filter(a => { rx.lastIndex = 0; return rx.test(esc([`第${a.no}條`, a.lead, ...a.items, a.tail].join('\n'))); });
+    const hits = d.chapters.flatMap(c => c.articles).filter(a => { const t = trOf(a, d); rx.lastIndex = 0; return rx.test(esc(plain(a, `第${a.no}條`) + (t ? '\n' + plain(t, t.no).replace(REF, '$3') : ''))); });
     n += hits.length;
-    return hits.length ? `<section><h3>${esc(d.title)}</h3>${hits.map(a => art(a, d)).join('')}</section>` : '';
+    return hits.length ? `<section><h3>${head(d.title)}</h3>${hits.map(a => art(a, d)).join('')}</section>` : '';
   }).join('');
-  turn(() => $('sheet').innerHTML = `<h2>${n ? `找到 ${n} 條` : '沒有找到'}</h2><p class="lead" role="status">${n ? `提到「${esc(label)}」的條文。點條號可以回到原文。` : `三份法規裡都沒有「${esc(label)}」，換個說法試試。`}</p><div class="bar"><button class="btn soft" type="button" id="clr">清除搜尋</button></div><div class="ltx">${out}</div>`);
+  turn(() => $('sheet').innerHTML = `<h2>${n ? `找到 ${n} 條` : '沒有找到'}</h2><p class="lead" role="status">${n ? `提到「${esc(label)}」的條文。點條號可以回到原文。` : `三份法規裡都沒有「${esc(label)}」，換個說法試試。`}</p><div class="bar"><button class="btn soft" type="button" id="clr">清除搜尋</button>${n ? flip() : ''}</div>${n ? memo() : ''}<div class="${cls()}">${out}</div>`);
   size(0);
 }
 function find(label, pattern) {
@@ -84,12 +104,13 @@ $('chips').innerHTML = TOPICS.map(([t, , g]) => `<button type="button" data-k="$
 $('chips').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const on = b.getAttribute('aria-pressed') === 'true', t = TOPICS.find(x => x[0] === b.dataset.k);
-  $('q').value = on ? '' : t[0];
+  $('q').value = on ? '' : I18n.t(t[0]);
   on ? find('') : find(t[0], t[1]);
 };
 $('q').addEventListener('input', e => find(e.target.value.trim()));
 $('sheet').onclick = e => {
   const z = e.target.closest('.sz'); if (z) size(+z.dataset.z);
+  if (e.target.closest('#raw')) { raw = !raw; rx ? search($('q').value.trim()) : read(); }
   if (e.target.closest('#clr')) { $('q').value = ''; find(''); }
   /* 點到目前網址相同的條號時 hashchange 不會觸發，自己跑一次 */
   const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) { e.preventDefault(); go(); }

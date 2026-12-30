@@ -29,7 +29,7 @@ if (lang === 'zh') return;
 root.lang = lang;
 document.write(`<script src="i18n/${lang}.js"><\/script>` + (lang === 'en' || lang === 'id' ? '' : `<link rel="stylesheet" href="assets/fonts/i18n/${lang}.css">`));
 
-const zh = /[\u3400-\u9fff]/, SKIP = 'script,style,.ltx,.lgm,[data-t]', ATTR = ['placeholder', 'aria-label', 'alt', 'title'];
+const zh = /[\u3400-\u9fff]/, SKIP = 'script,style,.ltx,.gone,.lgm,[data-t]', ATTR = ['placeholder', 'aria-label', 'alt', 'title'];
 const done = new Set(), cjk = lang === 'ja';
 let dict, pats;
 function init() {
@@ -68,7 +68,7 @@ function text(n) {
   if (r !== n.data) n.data = r; else lost(n.data, el);
 }
 function attrs(el) {
-  if (el.closest('.ltx,.lgm')) return;
+  if (el.closest('.ltx,.gone,.lgm')) return;
   for (const a of ATTR) { const v = el.getAttribute(a); if (v && zh.test(v)) { const r = t(v); if (r !== v) el.setAttribute(a, r); else lost(v); } }
 }
 /* 句子裡夾著連結的段落（data-t）整段換，連結照原本的順序套回去 */
@@ -86,20 +86,20 @@ function block(el) {
 }
 function walk(n) {
   if (n.nodeType === 3) return text(n);
-  if (n.nodeType !== 1 || n.matches('script,style')) return;
+  if (n.nodeType !== 1 || n.matches('script,style,.gone')) return;
   attrs(n);
   if (n.matches('[data-t]')) return block(n);
-  if (n.matches('.ltx')) { n.lang = 'zh-Hant-TW'; return; }
+  if (n.matches('.ltx')) { if (!n.matches('.tr')) n.lang = 'zh-Hant-TW'; return; }
   for (let c = n.firstChild; c;) { const next = c.nextSibling; walk(c); c = next; }
 }
 /* 有中文沒翻到時，在內容最上面說明 */
 function note() {
-  const main = document.querySelector('main'), law = main?.querySelector('#sheet .ltx');
-  if (!main || (!law && !late) || main.querySelector('.trn')) { late = null; return; }
+  const main = document.querySelector('main');
+  if (!main || !late || main.querySelector('.trn')) { late = null; return; }
   const p = document.createElement('p');
   p.className = 'trn';
-  p.textContent = t(law ? '條文只提供中文原文，以中文為準。' : '這一則還沒有翻譯。');
-  if (law) law.before(p); else (main.querySelector('#view') || late.closest('.wrap') || main).prepend(p);
+  p.textContent = t('這一則還沒有翻譯。');
+  (main.querySelector('#view') || late.closest('.wrap') || main).prepend(p);
   late = null;
 }
 new MutationObserver(ms => {
