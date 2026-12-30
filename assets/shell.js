@@ -28,7 +28,7 @@ const cat = c => `<span class="cat">${IC(CAT[c])}${esc(c)}</span>`;
 /* 主選單：[分類, 圖示, [[名稱, 網址, 圖示, 一句說明], …]]。只有一頁的分類直接連過去，不展開 */
 const NAV = [
   ['公開資訊', 'folder_open', [['法規', 'law.html', 'gavel', '章程、組織法、財務辦法'], ['財報', 'finance.html', 'monitoring', '錢從哪來、花去哪']]],
-  ['關於我們', 'diversity_3', [['認識系學會', 'about.html', 'waving_hand', '在做什麼、怎麼分工'], ['團隊名單', 'about.html#team', 'badge', '這一屆的幹部'], ['加入我們', 'about.html#join', 'person_add', '什麼時候招募、怎麼報名']]],
+  ['關於我們', 'diversity_3', [['認識系學會', 'about.html', 'waving_hand', '在做什麼、怎麼分工'], ['團隊名單', 'about.html#team', 'badge', '這一屆的幹部'], ['加入我們', 'about.html#join', 'person_add', '什麼時候招募、怎麼報名'], ['常用連結', 'links.html', 'link', '選課、請假、報修的入口']]],
   ['活動資訊', 'event', [['活動', 'events.html', 'event', '報名和歷年回顧'], ['公告', 'news.html', 'campaign', '系學會的最新消息']]],
   ['系上球隊', 'sports_basketball', [['籃球', 'teams.html#basketball', 'sports_basketball', '練球時間和聯絡方式'], ['排球', 'teams.html#volleyball', 'sports_volleyball', '練球時間和聯絡方式']]],
   ['畢業門檻', 'school', [['畢業盤點', 'graduation.html', 'checklist', '看自己還差哪幾項'], ['證照', 'certs.html', 'workspace_premium', '哪些算數、幾點'], ['實驗室', 'labs.html', 'science', '找專題老師'], ['比賽', 'contests.html', 'trophy', '專題要有參賽證明']]],
@@ -102,7 +102,7 @@ document.addEventListener('pointerdown', e => kick(e.target.closest?.('a,button,
 const lg = document.querySelector(".lang"), lgb = lg.firstElementChild;
 const langs = on => { lg.classList.toggle('on', on); lgb.setAttribute('aria-expanded', on); };
 lgb.onclick = () => { menu(false); langs(!lg.classList.contains('on')); };
-lg.lastElementChild.onclick = e => { const b = e.target.closest('button'); if (!b) return; langs(false); if (b.dataset.l !== I18n.lang) I18n.pick(b.dataset.l); };
+lg.lastElementChild.onclick = e => { const b = e.target.closest('button'); if (!b) return; langs(false); if (b.dataset.l !== I18n.lang || I18n.temp) I18n.pick(b.dataset.l); };
 document.addEventListener('pointerdown', e => { if (!lg.contains(e.target)) langs(false); });
 lg.addEventListener('focusout', e => { if (e.relatedTarget && !lg.contains(e.relatedTarget)) langs(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && lg.classList.contains('on')) { langs(false); lgb.focus(); } });
@@ -269,7 +269,7 @@ const keep = () => { try { history.replaceState({ ...history.state, y: scrollY }
 let kt; addEventListener('scroll', () => { clearTimeout(kt); kt = setTimeout(keep, 120); }, { passive: true });
 async function visit(href, kind = '', back = false) {
   const u = new URL(href, location), path = key(u), n = ++turn;
-  if (!ours(u)) { location.href = href; return; }
+  if (!ours(u) || I18n.temp) { location.href = href; return; }
   let pg; try { pg = await load(path); } catch { location.href = href; return; }
   if (n !== turn) return;
   if (!back) { clearTimeout(kt); keep(); }
@@ -314,27 +314,12 @@ document.addEventListener('DOMContentLoaded', () => {
   untrack();
   /* 最後更新時間取自伺服器給的檔案時間，推上新版就會自動變 */
   const m = new Date(document.lastModified), upd = `${m.getFullYear()}.${pad(m.getMonth() + 1)}.${pad(m.getDate())}`;
-  const li = ([t, u]) => `<li><a href="${u}">${t}</a></li>`;
-  /* 頁尾卡片：[標題, 圖示, [[名稱, 網址], …]] */
-  const FT = [
-    ['公開資訊', 'folder_open', [['財報', 'finance.html'], ['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']]],
-    ['關於我們', 'diversity_3', [['認識系學會', 'about.html'], ['團隊名單', 'about.html#team'], ['加入我們', 'about.html#join']]],
-    ['活動資訊', 'event', [['活動', 'events.html'], ['公告', 'news.html'], ['系上球隊', 'teams.html']]],
-    ['畢業門檻', 'school', [['畢業盤點', 'graduation.html'], ['證照', 'certs.html'], ['實驗室', 'labs.html'], ['比賽', 'contests.html']]],
-    ['支持我們', 'favorite', [['繳會費', 'fee.html'], ['系學會小物', 'goods.html'], ['常用連結', 'links.html']]]
-  ];
   document.body.insertAdjacentHTML('beforeend', `
 <footer class="ft"><div class="wrap">
   <div class="ft-t">${Logo.build('lockup', 'mono')}<p class="ft-s">${S.social.map(x => `<a ${attr(x.url)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.icon}"/></svg>${esc(x.name)}</a>`).join('')}</p></div>
-  <nav class="ft-g" aria-label="網站地圖">${FT.map(([n, ic, l], i) => `<section><h2><button type="button" aria-expanded="false" aria-controls="ft${i}">${IC(ic)}<span>${n}</span>${IC('keyboard_arrow_down')}</button></h2><div id="ft${i}"><ul>${l.map(li).join('')}</ul></div></section>`).join('')}</nav>
   <address><span>${IC('location_on')}${esc(S.address)}　${esc(S.office)}</span>${cpb('複製地址')}<a href="${esc(S.map)}" target="_blank" rel="noopener">在地圖上看</a></address>
   <div class="fine"><p class="col" translate="no">@Southern Taiwan University of Science and Technology. CSIE Student Association <span>${S.social.map((x, i) => `<a ${attr(x.url)}>${'①②③④⑤'[i]}${esc(x.name)}</a>`).join(" ")}</span></p><p>校務規定以學校公告為準｜網站內容更新到 ${upd}</p></div>
 </div></footer>`);
-  /* 頁尾卡片：電腦全開，手機收起來，一次開一張 */
-  const fb = [...document.querySelectorAll('.ft-g button')], mq = matchMedia('(max-width:760px)');
-  const fold = () => fb.forEach(x => { x.disabled = !mq.matches; x.setAttribute('aria-expanded', !mq.matches); });
-  fold(); mq.addEventListener('change', fold);
-  fb.forEach(x => x.addEventListener('click', () => { const o = x.getAttribute('aria-expanded') === 'true'; fb.forEach(y => y.setAttribute('aria-expanded', y === x && !o)); }));
   dress();
   reveal();
 });

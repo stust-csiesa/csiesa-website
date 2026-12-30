@@ -2,11 +2,12 @@
    對照表沒有的句子會維持中文，並顯示「還沒有翻譯」的提示。 */
 (() => {
 const LANGS = [['zh', '繁體中文', 'Traditional Chinese', 'zh-Hant-TW'], ['en', 'English', 'English'], ['ja', '日本語', 'Japanese'], ['ko', '한국어', 'Korean'], ['vi', 'Tiếng Việt', 'Vietnamese'], ['th', 'ไทย', 'Thai'], ['id', 'Indonesia', 'Indonesian'], ['es', 'Español', 'Spanish']];
-const KEY = 'csiesa-lang', root = document.documentElement;
+const KEY = 'csiesa-language', root = document.documentElement;
 const ok = l => LANGS.some(x => x[0] === l);
 const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 const asked = new URLSearchParams(location.search).get('lang');
-if (ok(asked)) try { localStorage.setItem(KEY, asked); } catch {}
+/* 只有自己在語言選單選的才會記住；網址上的 ?lang= 只管那一頁 */
+const temp = ok(asked) && asked !== (ok(saved()) ? saved() : 'zh');
 const lang = ok(asked) ? asked : ok(saved()) ? saved() : 'zh';
 
 /* 換語言：內容先淡出，重新載入後再淡入，捲動位置不變 */
@@ -21,9 +22,9 @@ function pick(l) {
 }
 try { if (sessionStorage.getItem(FADE)) { sessionStorage.removeItem(FADE); root.classList.add('l-in'); addEventListener('load', () => setTimeout(() => root.classList.remove('l-in'), 900)); } } catch {}
 /* 按上一頁回到舊語言的快取頁時，換成現在的語言 */
-addEventListener('pageshow', e => { root.classList.remove('l-out'); if (e.persisted && ok(saved()) && saved() !== lang) location.reload(); });
+addEventListener('pageshow', e => { root.classList.remove('l-out'); if (e.persisted && !temp && ok(saved()) && saved() !== lang) location.reload(); });
 
-const I = window.I18n = { LANGS, lang, pick, t: s => s, miss: new Set() };
+const I = window.I18n = { LANGS, lang, temp, pick, t: s => s, miss: new Set() };
 if (lang === 'zh') return;
 
 root.lang = lang;

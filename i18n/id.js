@@ -598,5 +598,6 @@ window.I18N = {
 "資工系有籃球和排球，練球時間和聯絡方式收齊後會放上來。": "CSIE punya tim basket dan voli. Jadwal latihan dan kontak dimuat setelah lengkap.",
 "練球時間": "Jadwal latihan",
 "聯絡": "Kontak",
-"整理中": "Segera hadir"
+"整理中": "Segera hadir",
+"選課、請假、報修的入口": "Pilih mata kuliah, izin, lapor kerusakan"
 };

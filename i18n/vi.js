@@ -598,5 +598,6 @@ window.I18N = {
 "資工系有籃球和排球，練球時間和聯絡方式收齊後會放上來。": "Khoa CSIE có đội bóng rổ và bóng chuyền. Giờ tập và cách liên hệ sẽ được đăng khi có đủ.",
 "練球時間": "Giờ tập",
 "聯絡": "Liên hệ",
-"整理中": "Đang cập nhật"
+"整理中": "Đang cập nhật",
+"選課、請假、報修的入口": "Đăng ký môn, xin nghỉ, báo sửa chữa"
 };
