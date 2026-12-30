@@ -164,8 +164,12 @@ nw.innerHTML = `<button class="nb" type="button" aria-expanded="false" aria-labe
 /* 手動收合會記住，直到有新的一則公告 */
 const nb = nw.firstElementChild, nc = nw.lastElementChild; let fold = false, nopen = false; try { fold = localStorage.getItem(FK) === nid; } catch {}
 const keep = v => { fold = v; try { v ? localStorage.setItem(FK, nid) : localStorage.removeItem(FK); } catch {} };
+/* 手機剛開頁一律先露出整條，停一下再收，看得出它去了哪裡。
+   手機往下滑時網址列會收起、觸發重新量尺寸，那時不能跳過動畫，只有寬度真的變了才直接到位 */
+let intro = small, lw = 0;
+const refit = () => { const f = lw !== W; lw = W; shape(f); };
 const shape = snap => {
-  const m = nopen || (!small && !fold) ? 'card' : !fold && scrollY <= 90 ? 'bar' : 'btn', full = W - 2 * nw.offsetLeft, cw = small ? full : Math.min(330, full);
+  const m = nopen || (!small && !fold) ? 'card' : (intro && small) || (!fold && scrollY <= 90) ? 'bar' : 'btn', full = W - 2 * nw.offsetLeft, cw = small ? full : Math.min(330, full);
   if (snap) nw.classList.add('snap'); nw.style.setProperty('--nw', cw + 'px');
   nw.dataset.m = m; nb.inert = m === 'card'; nc.inert = m !== 'card'; nb.setAttribute('aria-expanded', m === 'card');
   nw.style.width = (m === 'btn' ? 52 : cw) + 'px'; nw.style.height = (m === 'card' ? nc.offsetHeight : 52) + 'px';
@@ -216,9 +220,9 @@ let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) 
   lay(); const so = new ResizeObserver(() => st.isConnected ? lay() : so.disconnect()); so.observe(st);
 }
 
-size(); slide(true); scr(); shape(true);
-const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } size(); slide(true); scr(); shape(true); wake(); }); ro.observe(cv); ro.observe($('main'));
+size(); slide(true); scr(); refit(); setTimeout(() => { intro = false; if (nw.isConnected) shape(); }, 1000);
+const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } size(); slide(true); scr(); refit(); wake(); }); ro.observe(cv); ro.observe($('main'));
 setTimeout(() => { if (cv.isConnected) { size(); scr(); } }, 0);
-document.fonts?.ready.then(() => { if (!cv.isConnected) return; size(); slide(true); shape(true); });
+document.fonts?.ready.then(() => { if (!cv.isConnected) return; size(); slide(true); refit(); });
 wake();
 })();
