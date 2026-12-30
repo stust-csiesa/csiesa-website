@@ -36,25 +36,41 @@ const mb = document.querySelector('.mbtn');
 const menu = on => { root.classList.toggle('open', on); mb.setAttribute('aria-expanded', on); };
 mb.onclick = () => menu(!root.classList.contains('open'));
 
-/* 主選單：滑過時一塊淡底跟著游標走；點下去馬上反白，不等下一頁 */
+/* 主選單：滑到哪個，反白和圖示就跑到哪個；離開選單回到目前這一頁 */
 const nav = document.getElementById('nav');
-nav.insertAdjacentHTML('beforeend', '<i class="hov" aria-hidden="true"></i>');
-{ const hov = nav.lastElementChild;
-  nav.addEventListener('pointerover', e => {
-    const a = e.target.closest('a'); if (!a || e.pointerType !== 'mouse') return;
-    const fresh = !nav.classList.contains('h');
-    if (fresh) hov.style.transition = 'opacity .25s';
-    hov.style.width = a.offsetWidth + 'px'; hov.style.transform = `translateX(${a.offsetLeft}px)`;
-    if (fresh) { hov.offsetWidth; hov.style.transition = ''; }
-    nav.classList.toggle('h', !a.matches('[aria-current]'));
-  });
-  nav.addEventListener('pointerleave', () => nav.classList.remove('h'));
-  nav.addEventListener('click', e => {
-    const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    nav.classList.remove('h');
-    nav.querySelectorAll('[aria-current]').forEach(x => x.removeAttribute('aria-current'));
-    a.setAttribute('aria-current', 'page');
-  });
+{ const lit = a => nav.querySelectorAll('a').forEach(x => x.classList.toggle('on', x === a));
+  const home = () => lit(nav.querySelector('[aria-current]'));
+  home();
+  nav.addEventListener('pointerover', e => { const a = e.target.closest('a'); if (a && e.pointerType === 'mouse') lit(a); });
+  nav.addEventListener('pointerleave', home);
+  nav.addEventListener('focusin', e => { if (e.target.matches('a:focus-visible')) lit(e.target); });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget) && !nav.matches(':hover')) home(); });
+  nav.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) lit(a); });
+  addEventListener('pageshow', e => { if (e.persisted) home(); });
+}
+/* 按下去的當下圖示就動：法槌敲、燒瓶搖、獎盃跳、學士帽拋起來，其他的彈一下 */
+const POP = [{ transform: 'none' }, { transform: 'scale(.62) rotate(-14deg)', offset: .22 }, { transform: 'scale(1.32) rotate(9deg)', offset: .55 }, { transform: 'scale(.95) rotate(-3deg)', offset: .78 }, { transform: 'none' }];
+const MOVE = {
+  gavel: [{ transform: 'none' }, { transform: 'rotate(38deg)', offset: .28 }, { transform: 'rotate(-26deg) translateY(2px)', offset: .5 }, { transform: 'rotate(8deg)', offset: .7 }, { transform: 'rotate(-8deg)', offset: .84 }, { transform: 'none' }],
+  science: [0, -24, 20, -14, 9, 0].map(d => ({ transform: `rotate(${d}deg)` })),
+  trophy: [{ transform: 'none' }, { transform: 'translateY(2px) scale(1.12,.78)', offset: .2 }, { transform: 'translateY(-7px) scale(.94,1.1) rotate(-8deg)', offset: .5 }, { transform: 'translateY(1px) scale(1.1,.88)', offset: .78 }, { transform: 'none' }],
+  school: [{ transform: 'none' }, { transform: 'translateY(2px) scale(1.1,.8)', offset: .18 }, { transform: 'translateY(-9px) rotate(-22deg)', offset: .5 }, { transform: 'translateY(1px) rotate(5deg) scale(1.06,.92)', offset: .8 }, { transform: 'none' }],
+  workspace_premium: [{ transform: 'none' }, { transform: 'scale(.8) rotateY(90deg)', offset: .3 }, { transform: 'scale(1.25) rotateY(200deg)', offset: .65 }, { transform: 'rotateY(360deg)' }],
+  payments: [{ transform: 'none' }, { transform: 'translateX(-5px) rotate(-10deg)', offset: .25 }, { transform: 'translateX(5px) rotate(8deg)', offset: .55 }, { transform: 'translateX(-1px)', offset: .8 }, { transform: 'none' }],
+  event: [{ transform: 'none' }, { transform: 'perspective(60px) rotateX(-70deg)', offset: .32 }, { transform: 'perspective(60px) rotateX(24deg) scale(1.15)', offset: .66 }, { transform: 'none' }]
+};
+const kick = i => { if (i && !still) i.firstElementChild.animate(MOVE[i.dataset.n] || POP, { duration: 620, easing: 'ease-out' }); };
+document.addEventListener('pointerdown', e => kick(e.target.closest?.('a,button,summary')?.querySelector('.ic')));
+/* 換頁很快，圖示在新的一頁把動作接著做完 */
+{ const go = () => { if (document.referrer.startsWith(location.origin)) kick(nav.querySelector('[aria-current] .ic')); };
+  if (document.prerendering) document.addEventListener('prerenderingchange', go, { once: true }); else go(); }
+
+/* 滑到站內連結就先在背景把那一頁準備好，點下去不用等 */
+if (HTMLScriptElement.supports?.('speculationrules')) {
+  const r = document.createElement('script');
+  r.type = 'speculationrules';
+  r.textContent = JSON.stringify({ prerender: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+  document.head.append(r);
 }
 
 /* 語言選單 */
@@ -196,8 +212,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const soc = document.querySelector('.ft-s p'), on = a => [...soc.children].forEach(x => x.classList.toggle('on', x === a));
   on(soc.firstElementChild);
   for (const ev of ['pointerover', 'focusin', 'pointerdown']) soc.addEventListener(ev, e => { const a = e.target.closest('a'); if (a) on(a); });
-  /* 內頁標題後方的大標誌，進頁時畫一次 */
-  document.querySelectorAll('.top .big').forEach(b => { b.innerHTML = Logo.build('mark', 'mono'); Logo.draw(b.firstElementChild, { dur: 1900 }); });
+  /* 內頁標題後方的大標誌：進站第一次才畫，之後換頁保持不動，背景才不會閃 */
+  let seen = true;
+  try { seen = !!sessionStorage.getItem('csiesa-in'); sessionStorage.setItem('csiesa-in', '1'); } catch {}
+  document.querySelectorAll('.top .big').forEach(b => { b.innerHTML = Logo.build('mark', 'mono'); if (seen) Logo.setPen(b.firstElementChild, 1); else Logo.draw(b.firstElementChild, { dur: 1900 }); });
   reveal();
 });
 })();

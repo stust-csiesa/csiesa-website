@@ -1,5 +1,5 @@
-@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-ko.woff2) format("woff2");unicode-range:U+AD6D,U+C5B4,U+D55C}
-@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-th.woff2) format("woff2");unicode-range:U+E17,U+E22,U+E44}
-@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-vi0.woff2) format("woff2");unicode-range:U+20,U+54,U+56,U+67,U+69,U+6E,U+74,U+1EBF,U+1EC7}
-@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-vi1.woff2) format("woff2");unicode-range:U+1EBF,U+1EC7}
-@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-es.woff2) format("woff2");unicode-range:U+F1}
+@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-ko.woff2?v=539a921e) format("woff2");unicode-range:U+AD6D,U+C5B4,U+D55C}
+@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-th.woff2?v=060dce39) format("woff2");unicode-range:U+E17,U+E22,U+E44}
+@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-vi0.woff2?v=bd4bf394) format("woff2");unicode-range:U+20,U+54,U+56,U+67,U+69,U+6E,U+74,U+1EBF,U+1EC7}
+@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-vi1.woff2?v=8a842b0e) format("woff2");unicode-range:U+1EBF,U+1EC7}
+@font-face{font-family:"CSIE Names";font-weight:400;font-display:swap;src:url(names-es.woff2?v=c436f3f9) format("woff2");unicode-range:U+F1}
