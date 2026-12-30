@@ -27,8 +27,9 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .skip:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* 文字連結不用底線：粗體，滑過去變淡 */
-.txt a,.tl{font-weight:700;color:var(--ink);transition:opacity .25s}
-@media (hover:hover){.txt a:hover,.tl:hover{opacity:.6}}
+/* 按鈕放在內文裡時不能套連結色，不然字會跟底色一樣 */
+.txt a:not(.btn),.tl{font-weight:700;color:var(--ink);transition:opacity .25s}
+@media (hover:hover){.txt a:not(.btn):hover,.tl:hover{opacity:.6}}
 h1{font-weight:250;font-size:clamp(34px,4.4vw,58px);line-height:1.15;letter-spacing:.03em}
 h2{font-weight:250;font-size:clamp(25px,2.7vw,36px);line-height:1.25;letter-spacing:.03em;text-wrap:balance}
 h3{font-weight:700;font-size:17px;line-height:1.5}
@@ -49,7 +50,7 @@ h3{font-weight:700;font-size:17px;line-height:1.5}
 
 /* 頁首 */
 .hd{position:sticky;top:0;z-index:20;view-transition-name:hd;--hh:76px;height:var(--hh);margin-bottom:calc(var(--hh)*-1)}
-.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(251,244,241,.96);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);opacity:0;transition:opacity .35s}
+.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);opacity:0;transition:opacity .35s}
 .hd.sc::before,.hd:has(.op)::before,.open .hd::before{opacity:1}.open .hd::before{background:var(--cream)}
 main:not(:has(>.top:not([hidden]),>.hm,>.sw)){padding-top:76px}
 .hd .wrap{display:flex;align-items:center;gap:24px;height:76px}
@@ -241,6 +242,7 @@ main:not(:has(>.top:not([hidden]),>.hm,>.sw)){padding-top:76px}
 .hp{position:absolute;left:-9999px}
 .fine2{font-size:14px;color:var(--ink2);line-height:1.7}.fine2 a{font-weight:700;color:var(--ink)}
 .agree{display:grid;gap:8px;font-size:14.5px;line-height:1.65}.agree li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}.agree .ic{width:20px;height:20px;margin-top:2px}.agree a{font-weight:700}
+:is(.txt,p,span) + .btn,p + div > .btn,p + p > .btn{margin-top:16px}
 .btn[disabled]{opacity:.5;pointer-events:none}
 .fb :is(.btn,.seg){justify-self:start}
 /* 票券：中間一條撕線，兩側缺角 */
@@ -546,7 +548,7 @@ html:not([lang^=zh]) .pts li{grid-template-columns:14em minmax(0,1fr)}
 @media (max-width:760px){
   .ft .wrap{padding-block:26px 18px;font-size:13px}.ft .logo{width:140px}.ft-t{gap:16px}
   .ft-s{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ft-s a{justify-content:center;height:40px;padding:0 8px;gap:7px;font-size:12.5px}.ft-s svg{width:15px;height:15px}
-  .ft address{margin-top:16px}.ft address>a{margin-left:24px}.fine{font-size:11.5px}
+  .ft address{margin-top:16px;gap:2px 0}.ft address>span{flex-basis:100%;align-items:flex-start}.ft address>span .ic{margin-top:.2em}.ft address .cp{order:3;margin-left:2px}.ft address>a{margin-left:24px}.fine{font-size:11.5px}
 }
 /* 從首頁問句換頁：快速運鏡。新舊兩頁像同一支鏡頭掃過去，底色一直都在 */
 @media (prefers-reduced-motion:no-preference){
