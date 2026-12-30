@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公告｜南臺資工系學會</title>
+<meta name="description" content="南臺資工系學會的最新公告：活動、會費、畢業、法規與系務。">
+<meta property="og:title" content="公告｜南臺資工系學會">
+<meta property="og:description" content="南臺資工系學會的最新公告：活動、會費、畢業、法規與系務。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#FBF4F1">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/site.js"></script>
+<script src="assets/logo.js"></script>
+</head>
+<body>
+<script src="assets/shell.js"></script>
+<main id="main">
+<div class="top" id="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>公告</h1><p class="lead">系學會的最新消息。</p></div></div>
+<section class="sec"><div class="wrap" id="view"></div></section>
+</main>
+<script src="data/news.js"></script>
+<script>
+{ const $ = id => document.getElementById(id), { esc } = App;
+  let cat = "全部";
+  App.route(id => {
+    const n = NEWS.find(x => x.id === id);
+    $("top").hidden = !!n;
+    if (n) {
+      document.title = n.title + "｜南臺資工系學會";
+      $("view").innerHTML = `<article class="art"><a class="back" href="#">${App.ar}全部公告</a><p class="m"><time datetime="${n.date}">${App.dot(n.date)}</time>　<span class="cat">${esc(n.cat)}</span></p><h1>${esc(n.title)}</h1>${n.body.map(p => `<p>${esc(p)}</p>`).join("")}<div class="acts">${(n.links || []).map(([t, u], i) => App.btn(t, u, i ? "soft" : "")).join("")}</div></article>`;
+      return;
+    }
+    document.title = "公告｜南臺資工系學會";
+    $("view").innerHTML = `<div class="news"><div class="scr"><div id="cats" role="group" aria-label="公告分類"></div></div><ul class="nl" id="list"></ul></div>`;
+    const draw = () => { $("list").innerHTML = App.news().filter(x => cat === "全部" || x.cat === cat).map(App.newsLi).join(""); App.reveal(); };
+    App.seg($("cats"), ["全部", ...new Set(NEWS.map(x => x.cat))].map(c => [c, c]), cat, v => { cat = v; draw(); });
+    draw();
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>活動｜南臺資工系學會</title>
+<meta name="description" content="南臺資工系學會的活動公告與報名，以及歷年活動回顧。">
+<meta property="og:title" content="活動｜南臺資工系學會">
+<meta property="og:description" content="南臺資工系學會的活動公告與報名，以及歷年活動回顧。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#FBF4F1">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/site.js"></script>
+<script src="assets/logo.js"></script>
+</head>
+<body>
+<script src="assets/shell.js"></script>
+<main id="main">
+<div class="top" id="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>活動</h1><p class="lead">開放報名的活動會排在最前面，點進去就能填表。</p></div></div>
+<section class="sec"><div class="wrap" id="view"></div></section>
+<section class="band"><div class="wrap"><h2>有想辦的活動？</h2><div><p>想提案或找系學會合辦，先用 Instagram 私訊告訴我們活動內容、日期和人數。</p><div class="acts"><a class="btn ext" href="https://www.instagram.com/stust_csie_sa/" target="_blank" rel="noopener">私訊系學會<svg class="ar ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></div></div></div></section>
+</main>
+<script src="data/events.js"></script>
+<script>
+{ const $ = id => document.getElementById(id), { esc, state, when } = App;
+  const chip = e => { const s = state(e); return `<span class="st ${s.k}">${s.t}</span>`; };
+  let last = "";
+  App.route(id => {
+    const e = EVENTS.find(x => x.id === id);
+    $("top").hidden = !!e;
+    if (e) {
+      last = id;
+      const s = state(e);
+      document.title = e.title + "｜南臺資工系學會";
+      $("view").innerHTML = `<a class="back" href="#">${App.ar}全部活動</a><article class="evd"><div class="po" style="view-transition-name:poster"><img src="${esc(e.poster)}" alt="${esc(e.title)}海報"></div><div>${chip(e)}<h1>${esc(e.title)}</h1><dl class="fac"><dt>日期</dt><dd>${when(e)}</dd>${e.time ? `<dt>時間</dt><dd>${esc(e.time)}</dd>` : ""}<dt>地點</dt><dd>${esc(e.place)}</dd><dt>主辦</dt><dd>${esc(e.host)}</dd></dl><p class="lead">${esc(e.text)}</p><div class="acts">${s.t === "報名中" ? App.btn("填報名表", e.form) : ""}${s.k === "end" ? "" : App.btn("到 Instagram 看更新", SITE.social[0].url, "soft")}</div></div></article>${e.photos ? `<div class="pics">${e.photos.map((p, i) => `<img class="rv" style="--i:${i}" loading="lazy" src="${esc(p)}" alt="${esc(e.title)}現場照片">`).join("")}</div>` : ""}`;
+      return;
+    }
+    document.title = "活動｜南臺資工系學會";
+    const live = EVENTS.filter(x => state(x).k !== "end").sort((a, b) => a.start.localeCompare(b.start)), past = EVENTS.filter(x => state(x).k === "end").sort((a, b) => b.start.localeCompare(a.start));
+    const card = (x, i) => `<a class="ev rv" style="--i:${i % 4}" href="#${esc(x.id)}"><div class="ph"${x.id === last ? " style=\"view-transition-name:poster\"" : ""}><img src="${esc(x.poster)}" alt="${esc(x.title)}海報"></div><h3>${esc(x.title)}</h3><p>${when(x)}<br>${esc(x.place)}</p>${chip(x)}</a>`;
+    $("view").innerHTML = (live.length ? `<div class="sec-h"><h2>近期活動</h2></div><div class="evs" style="margin-bottom:clamp(60px,8vw,110px)">${live.map(card).join("")}</div>` : `<p class="none">目前沒有開放報名的活動。新活動會發在<a class="tl" href="news.html">公告</a>和 <a class="tl" href="${SITE.social[0].url}" target="_blank" rel="noopener">Instagram</a>。</p>`) + `<div class="sec-h"><h2>活動回顧</h2></div><div class="evs">${past.map(card).join("")}</div>`;
+  });
+}
+</script>
+</body>
+</html>

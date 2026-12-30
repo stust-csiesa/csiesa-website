@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>繳會費｜南臺資工系學會</title>
+<meta name="description" content="南臺資工系學會會費方案、金額、繳費步驟、減免與退費規定。">
+<meta property="og:title" content="繳會費｜南臺資工系學會">
+<meta property="og:description" content="南臺資工系學會會費方案、金額、繳費步驟、減免與退費規定。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#FBF4F1">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/site.js"></script>
+<script src="assets/logo.js"></script>
+</head>
+<body>
+<script src="assets/shell.js"></script>
+<main id="main">
+<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>繳會費</h1><p class="lead">選好學制和方案就知道多少錢，再到繳費系統登記。這裡是系學會會費，<a class="tl" href="https://ebill.chb.com.tw/eBill/cs/student_login" target="_blank" rel="noopener">學雜費請到彰化銀行繳費網</a>。</p></div></div>
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+  <div class="calc rv"><form onsubmit="return false">
+    <fieldset><legend>你是</legend><div id="who"></div></fieldset>
+    <fieldset><legend>繳多久</legend><div id="plan"></div></fieldset>
+    <fieldset><legend>幾個人一起</legend><div id="ppl"></div></fieldset>
+  </form><div class="res" id="res"><p id="sum" aria-live="polite"></p><div class="amt"><span id="num" aria-hidden="true" style="display:inline-flex"></span><small>元</small></div><p id="per"></p>
+  <a class="btn ext" id="pay" target="_blank" rel="noopener">前往繳費系統<svg class="ar ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a><p style="font-size:14px">實際金額以繳費系統顯示為準。</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec-h rv"><h2>三步繳完</h2><a class="tl" href="https://csie.zipos.org/query" target="_blank" rel="noopener">已經繳了？查繳費狀態</a></div>
+  <ol class="steps"><li class="rv"><h3>登記方案</h3><p>在繳費系統填基本資料、選方案。雙人或團購要填同行同學的學號，符合減免就選減免身分。</p></li>
+  <li class="rv" style="--i:1"><h3>匯款或付現</h3><p>匯款帳號在繳費系統上，備註填學號。付現請先私訊 Instagram 約時間，到 C103 繳。</p></li>
+  <li class="rv" style="--i:2"><h3>領收據</h3><p>匯款後私訊學號和帳號後五碼，再到 C103 領收據。</p></li></ol>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap two txt">
+  <div class="rv"><h2>減免</h2><ul class="kv"><li><span>低收入戶、重度身心障礙</span><b>免繳</b></li><li><span>中低收入戶、中度身心障礙</span><b>減 50%</b></li><li><span>輕度身心障礙</span><b>減 25%</b></li><li><span>一年內領過弱勢助學金或急難慰助金</span><b>可申請免繳</b></li></ul><p>都要附證明文件。依據是<a href="law.html#fin-13">財務管理辦法第十三條</a>。</p></div>
+  <div class="rv" style="--i:1"><h2>休學退費</h2><ul class="kv"><li><span>學期未達二分之一</span><b>全額</b></li><li><span>達二分之一、未達三分之二</span><b>半額</b></li><li><span>達三分之二以上</span><b>不退</b></li></ul><p>畢業、退學等喪失學籍的情況另有規定，見<a href="law.html#fin-16">財務管理辦法第十六條</a>。</p></div>
+  <div class="rv"><h2>什麼時候繳</h2><p>每學期開學後四週內。依<a href="law.html#charter-10">章程第十條</a>，截止後就不再受理，錯過的話先私訊系學會確認。</p></div>
+  <div class="rv" style="--i:1"><h2>繳了有什麼</h2><p>活動和系學會商品有折扣，可以優先參加活動；繳滿第二學期送一件系服，福利會累積。完整內容見<a href="law.html#charter-9">章程第九條</a>和<a href="law.html#fin-11">財務管理辦法第十一條</a>。</p></div>
+</div></section>
+</main>
+<script>
+{ const $ = id => document.getElementById(id), P = SITE.fee.price;
+  const st = { who: App.who.get(), plan: "year", ppl: "0" };
+  const PLAN = [["term", "一學期"], ["year", "一年"], ["life", "永久"]], PPL = [["0", "個人"], ["1", "雙人"], ["2", "團購"]];
+  $("pay").href = SITE.fee.pay;
+  const strip = "0123456789".split("").map(n => `<em>${n}</em>`).join("");
+  function show() {
+    const v = P[st.who][st.plan][+st.ppl], box = $("num"), s = String(v);
+    while (box.children.length < s.length) box.insertAdjacentHTML("afterbegin", `<span class="dig"><span>${strip}</span></span>`);
+    while (box.children.length > s.length) box.firstElementChild.remove();
+    box.offsetWidth;
+    [...box.children].forEach((d, i) => { const c = d.firstElementChild; c.style.setProperty("--d", i); c.style.transform = `translateY(-${s[i]}em)`; });
+    const name = (l, k) => l.find(x => x[0] === k)[1];
+    $("sum").innerHTML = `${name(App.WHO, st.who)}，${name(PLAN, st.plan)}，${name(PPL, st.ppl)}<span class="sr">，${v} 元</span>`;
+    const one = P[st.who][st.plan][0], half = P[st.who].term[0] * 2 - P[st.who].year[0];
+    $("per").textContent = st.ppl === "1" ? `平均一人 ${v / 2} 元，比個人方案少 ${one - v / 2} 元。` : st.ppl === "2" ? "整團的價格，幾人成團請看繳費系統。" : st.plan === "year" ? `比分兩學期繳省 ${half} 元。` : st.plan === "life" ? "一次繳清的永久方案。" : "只繳這一學期。";
+    $("res").style.setProperty("--sc", { term: .72, year: 1, life: 1.45 }[st.plan]);
+  }
+  App.seg($("who"), App.WHO, st.who, v => { st.who = v; App.who.set(v); show(); });
+  App.seg($("plan"), PLAN, st.plan, v => { st.plan = v; show(); });
+  App.seg($("ppl"), PPL, st.ppl, v => { st.ppl = v; show(); });
+  show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南臺資工系學會</title>
+<meta name="description" content="南臺科技大學資訊工程系學會官方網站：公告、活動報名、會費、畢業門檻與法規閱讀室。">
+<meta property="og:title" content="南臺資工系學會">
+<meta property="og:description" content="南臺科技大學資訊工程系學會官方網站：公告、活動報名、會費、畢業門檻與法規閱讀室。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#FBF4F1">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/site.js"></script>
+<script src="assets/logo.js"></script>
+</head>
+<body>
+<script src="assets/shell.js"></script>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 id="logo"><span class="sr">南臺資工系學會</span></h1>
+    <p class="lead">南臺科技大學資訊工程系學會。活動報名、繳會費、查畢業門檻、讀法規，都從這裡開始。</p>
+    <div class="acts"><a class="btn" href="events.html">看活動<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><a class="btn soft" href="#go">我不知道從哪開始</a></div>
+  </div>
+  <section class="board" aria-labelledby="nb"><header><h2 id="nb">最新公告</h2><a class="tl" href="news.html">全部公告</a></header><ul class="nl" id="news"></ul></section>
+</div></section>
+
+<section class="sec" id="go"><div class="wrap">
+  <div class="sec-h rv"><h2>今天想辦什麼事？</h2></div>
+  <ul class="go">
+    <li class="rv"><a href="fee.html"><b>我要繳會費</b><span>選學制和方案，馬上看到金額，再到繳費系統登記。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+    <li class="rv"><a href="graduation.html"><b>我想知道能不能畢業</b><span>專業證照要幾點、哪些證照算數、每一屆的課程時序。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+    <li class="rv"><a href="events.html"><b>我想參加活動</b><span>看近期活動、時間地點，直接填報名表。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+    <li class="rv"><a href="law.html"><b>我想查系學會的規定</b><span>章程、組織法、財務辦法全文，可以搜尋條文。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+    <li class="rv"><a href="links.html"><b>我要選課、請假、報修</b><span>學校系統的入口整理在同一頁。</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
+  </ul>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2 id="evt">辦過的活動</h2><a class="tl" href="events.html">全部活動</a></div></div>
+  <div class="strip rv" id="strip" tabindex="0" aria-label="活動海報，可左右捲動"></div></section>
+</main>
+<script src="data/news.js"></script><script src="data/events.js"></script>
+<script>
+{ const h = document.getElementById("logo");
+  h.insertAdjacentHTML("beforeend", Logo.build("lockup"));
+  const svg = h.querySelector("svg");
+  Logo.draw(svg, { dur: 1700, delay: 150 });
+  svg.addEventListener("click", () => Logo.draw(svg, { dur: 1400 }));
+  document.getElementById("news").innerHTML = App.news().slice(0, 4).map(App.newsLi).join("");
+  const live = EVENTS.filter(e => App.state(e).k !== "end"), list = [...live.sort((a, b) => a.start.localeCompare(b.start)), ...EVENTS.filter(e => App.state(e).k === "end")];
+  if (live.length) document.getElementById("evt").textContent = "近期活動";
+  document.getElementById("strip").innerHTML = list.slice(0, 8).map(e => { const s = App.state(e); return `<a href="events.html#${e.id}"><div class="ph"><img src="${e.poster}" alt="${App.esc(e.title)}海報"></div><b>${App.esc(e.title)}</b><small>${App.when(e)}　${s.t}</small></a>`; }).join("");
+}
+</script>
+</body>
+</html>

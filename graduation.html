@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>畢業門檻｜南臺資工系學會</title>
+<meta name="description" content="南臺資工系大學部與五專部的專業證照門檻、認可證照清單與課程時序表。">
+<meta property="og:title" content="畢業門檻｜南臺資工系學會">
+<meta property="og:description" content="南臺資工系大學部與五專部的專業證照門檻、認可證照清單與課程時序表。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#FBF4F1">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/site.js"></script>
+<script src="assets/logo.js"></script>
+</head>
+<body>
+<script src="assets/shell.js"></script>
+<main id="main">
+<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>畢業門檻</h1><p class="lead">選你的學制，直接打開系上和教務處的正式文件。</p><div><div id="who" role="group" aria-label="學制"></div></div></div></div>
+<section class="sec"><div class="wrap"><div class="gate" id="gate"></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>課程時序表</h2><p class="lead">點你入學的學年度，會下載教務處的 Excel 檔。</p></div><div class="yrs rv" id="yrs"></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>專業證照怎麼過</h2></div><ul class="pts rv" id="pts"></ul></div></section>
+<section class="band"><div class="wrap"><h2>其他門檻也要確認</h2><div><p>學分、英文、通識等規定依入學年度不同，這裡只整理了專業證照和課程時序。畢業前請向系辦公室或教務處確認自己那一屆的規定。</p><div class="acts"><a class="btn ext" href="https://csie.stust.edu.tw" target="_blank" rel="noopener">資工系網站<svg class="ar ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></div></div></div></section>
+</main>
+<script>
+{ const $ = id => document.getElementById(id);
+  const PTS = {
+    uni: [["適用對象", "110 學年度起入學的日間部四技學生。"], ["要拿多少", "系上認可證照累積 2 點以上，才能通過四年級下學期的「專業證照」0 學分必修。"], ["算哪段時間", "一年級 8 月 1 日到四年級 5 月 31 日之間取得的證照。入學前的乙級以上技術士證，要在開學兩週內登記。"], ["何時登記", "發證日起一個月內向系上登記；寒暑假取得的，開學後兩週內登記。"]],
+    five: [["適用對象", "107 學年度起入學的五專學生。"], ["要拿什麼", "取得系上認可的專業證照，通過五年級下學期的「專業證照」0 學分必修。"], ["算哪段時間", "一年級 8 月 1 日到五年級 5 月 31 日之間取得的證照。"], ["何時登記", "發證日起一個月內，帶證照正本和影本到系辦公室；寒暑假取得的，開學後兩週內登記。"]]
+  };
+  function show(w, first) {
+    const g = SITE.grad[w], d = w === "uni";
+    const c = (u, k, t, s, b, i) => `<a class="${k}" ${App.attr(u)}><b>${t}</b><span>${s}</span><em>${b}${App.ext}</em></a>`;
+    $("gate").innerHTML = c(g.rule, "o", "專業證照規定", d ? "四技要累積 2 點，這份是正式條文。" : "五專的正式條文，含登記方式。", "打開 PDF") + c(g.list, "p", "認可證照清單", "考之前先查：這張證照系上認不認、算幾點。", "打開 PDF") + c(g.course, "", "教務處課程頁", "歷年課程時序，包含更早入學的學年度。", "前往教務處");
+    $("yrs").innerHTML = Object.keys(g.years).sort((a, b) => b - a).map(y => `<a ${App.attr(g.years[y])}><b>${y}</b><small>學年度入學</small></a>`).join("");
+    $("pts").innerHTML = PTS[w].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("");
+    if (App.still) return;
+    [...$("gate").children].forEach((e, i) => e.animate([{ opacity: 0, transform: `translateY(${first ? 50 : 26}px)` }, { opacity: 1, transform: "none" }], { duration: 900, delay: i * 80, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+  }
+  App.seg($("who"), App.WHO, App.who.get(), v => { App.who.set(v); show(v); });
+  show(App.who.get(), true);
+}
+</script>
+</body>
+</html>
