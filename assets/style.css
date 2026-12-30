@@ -5,7 +5,7 @@
   --ink:#3F3520; --ink2:#6B5F49; --cream:#FBF4F1; --paper:#FFFAF7; --peach:#F7DCCB; --orange:#EF8555; --amber:#F4A468;
   --hair:rgba(63,53,32,.16);
   --out:cubic-bezier(.16,1,.3,1); --io:cubic-bezier(.7,0,.2,1);
-  --spring:cubic-bezier(.3,1.4,.5,1);
+  --spring:cubic-bezier(.22,.8,.24,1);
   --gut:clamp(18px,5vw,72px);
 }
 @supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.067 22.4%,1.085 25.5%,1.078 28.8%,1.017 39.6%,.996 46.2%,.991 52.2%,1.001 68%,1)}}

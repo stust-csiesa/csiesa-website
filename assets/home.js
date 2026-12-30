@@ -1,4 +1,4 @@
-/* 首頁：漩渦橘點＋輪流出現的問句＋固定的公告卡＋擠壓切換的活動卡。
+/* 首頁：漩渦橘點＋輪流出現的問句＋固定的公告卡＋全景的活動海報。
    Q 是問句清單：[問句, 網址, 圖示] */
 (() => {
 const $ = id => document.getElementById(id), box = $('home'), { still, esc, dot } = App;
@@ -46,15 +46,17 @@ function gl(cv, vs, fs) {
 const cv = document.createElement('canvas'); cv.className = 'sw'; cv.setAttribute('aria-hidden', 'true'); box.before(cv);
 const S = gl(cv, `
 attribute vec4 a; /* 圈的半徑、角度、這一圈的轉速、點的大小 */
-uniform vec2 V,C,P,M; uniform float T,D,K,A,Z; uniform vec4 B[3];
+uniform vec2 V,C,P,M; uniform vec2 J; uniform float T,D,K,A,Z; uniform vec4 B[3];
 varying float s,c,o; varying vec3 h;
 void main(){
-  float th=a.y+T*a.z, w=.5+.5*sin(th*3.+a.x*.0135-T*1.25), q=a.x*(1.+K*1.6);
-  vec2 p=C+vec2(cos(th)*1.18,sin(th)*.86)*q+M*a.x*.03;
+  /* J 是捲動進度：x 從問句到活動，整片轉開、散開、放平，點變大變淡；y 從活動到頁尾，再慢慢收攏、變細變深 */
+  float g=1.+.34*J.x-.2*J.y;
+  float th=a.y+T*a.z+J.x*(.55+a.x*.0007)+J.y*(.4+a.x*.0004), w=.5+.5*sin(th*3.+a.x*.0135-T*1.25), q=a.x*(1.+K*1.6)*g;
+  vec2 p=C+vec2(cos(th)*1.18,sin(th)*(.86-.16*J.x+.08*J.y))*q+M*a.x*.03;
   vec2 d=p-P; float l=length(d); if(l<150.&&l>0.) p+=d/l*sin(l/150.*3.1416)*7.;
   float f=.45+.55*smoothstep(40.,150.,p.y);
   for(int i=0;i<3;i++){ vec2 k=max(abs(p-B[i].xy)-B[i].zw,0.); float s0=smoothstep(-10.,Z,length(k)); f*=s0*s0; }
-  c=a.w*(.42+.58*w*w); o=f*A*min(1.,c/.6); c=max(c,.6);
+  c=a.w*(.42+.58*w*w)*(1.+.75*J.x-.85*J.y); o=f*A*min(1.,c/.6)*(1.-.12*J.x+.12*J.y); c=max(c,.6);
   h=mix(vec3(.965,.686,.416),vec3(.937,.518,.329),clamp((p.x/V.x+p.y/V.y)*.5,0.,1.));
   s=2.*c+3.; gl_PointSize=s*D; gl_Position=o<.012?vec4(3.,3.,0.,1.):vec4(p/V*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
 }`, `varying float s,c,o; varying vec3 h; void main(){ float d=length(gl_PointCoord-.5)*s, k=o*(1.-smoothstep(c-.5,c+.5,d)); gl_FragColor=vec4(h*k,k); }`);
@@ -80,16 +82,19 @@ function size() {
 }
 /* 離開首頁就把繪圖資源還回去 */
 const bye = () => { S?.g.getExtension('WEBGL_lose_context')?.loseContext(); };
-let mx = 0, my = 0, tx = 0, ty = 0, px = -999, py = -999, raf = 0, T = 4, last = 0, rush = 0, slow = 0, cnt = 0;
+let mx = 0, my = 0, tx = 0, ty = 0, px = -999, py = -999, raf = 0, T = 4, last = 0, rush = 0, jy = scrollY, slow = 0, cnt = 0;
 function frame(n) {
   raf = 0; if (!cv.isConnected) { bye(); return; } const ms = n - last, dt = Math.min(.05, ms / 1000 || 0); last = n; T += dt;
   /* 連續 40 格平均太慢：先降解析度，再把圈距放大 */
   if (ms < 200) { slow += ms; if (++cnt === 40) { if (slow / 40 > 24) { if (cap > 1) { cap = 1; size(); } else if (slim < 2) { slim *= 1.25; build(); } } slow = cnt = 0; } }
   mx += (tx - mx) * .05; my += (ty - my) * .05;
+  jy = still ? scrollY : jy + (scrollY - jy) * Math.min(1, dt * 8);
+  const ea = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, e0 = Math.max(200, B1[1] - 110), e1 = Math.max(e0 + 120, Math.min(footY - H * .55, document.documentElement.scrollHeight - H));
   const { g, U } = S, y = scrollY, k = rush ? Math.min(1, (n - rush) / 260) ** 2 : 0, cy = B0[1] - y * .12, e = Math.max(0, Math.min(1, (footY - y - H * .45) / (H * .5)));
   g.uniform2f(U('V'), W, H); g.uniform2f(U('C'), W / 2, cy); g.uniform2f(U('P'), px, py); g.uniform2f(U('M'), mx, my);
+  g.uniform2f(U('J'), ea(jy / e0), ea((jy - e0) / (e1 - e0)));
   g.uniform1f(U('Z'), small ? 90 : 150);
-  g.uniform1f(U('T'), T); g.uniform1f(U('D'), DPR); g.uniform1f(U('K'), k); g.uniform1f(U('A'), e * (1 - .3 * Math.min(1, y / hero)));
+  g.uniform1f(U('T'), T); g.uniform1f(U('D'), DPR); g.uniform1f(U('K'), k); g.uniform1f(U('A'), e * (1 - .1 * Math.min(1, y / hero)));
   g.uniform4fv(U('B'), [B0[0], B0[1] - y, B0[2], B0[3], B1[0], B1[1] - y, B1[2], B1[3], B2[0], B2[1] - y, B2[2], B2[3]]);
   g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.POINTS, 0, N);
   if (!document.hidden && !still && e > 0) raf = requestAnimationFrame(frame);
@@ -118,7 +123,7 @@ function pick(i) {
     gd.animate([{ opacity: 0, transform: 'rotate(-22deg) scale(.76)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 120, easing: E, fill: 'backwards' });
     qh.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 170, easing: E, fill: 'backwards' });
   }
-  const dy = y0 - (go2.offsetTop - cbox.offsetHeight / 2); if (dy && !still) go2.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.3,1.3,.5,1)' });
+  const dy = y0 - (go2.offsetTop - cbox.offsetHeight / 2); if (dy && !still) go2.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,.8,.24,1)' });
   all.forEach(a => { if (+a.dataset.q === i) glow(a); else a.classList.remove('lit'); }); tabs.forEach(x => x?.classList.remove('lit')); glow(tabs[i]);
   slide();
 }
@@ -146,7 +151,7 @@ box.addEventListener('focusin', e => { const a = e.target.closest('[data-q]'); i
 { let x0 = null, y0, moved = false;
   box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; moved = false; press = true; }, { passive: true });
   box.addEventListener('touchmove', e => { if (x0 == null) return; const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0; if (!moved && Math.abs(dy) > Math.abs(dx)) { if (Math.abs(dy) > 10) x0 = null; return; } if (Math.abs(dx) > 10) moved = true; now.style.transform = `translateX(${dx * .35}px)`; }, { passive: true });
-  const end = e => { press = false; hold = performance.now() + 6000; const dx = x0 == null ? 0 : e.changedTouches[0].clientX - x0; x0 = null; if (now.style.transform) { const f = now.style.transform; now.style.transform = ''; now.animate([{ transform: f }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,1.4,.4,1)' }); } if (Math.abs(dx) > 44) { pick(cur + (dx < 0 ? 1 : -1)); } };
+  const end = e => { press = false; hold = performance.now() + 6000; const dx = x0 == null ? 0 : e.changedTouches[0].clientX - x0; x0 = null; if (now.style.transform) { const f = now.style.transform; now.style.transform = ''; now.animate([{ transform: f }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.22,.8,.24,1)' }); } if (Math.abs(dx) > 44) { pick(cur + (dx < 0 ? 1 : -1)); } };
   box.addEventListener('touchend', end); box.addEventListener('touchcancel', end);
 }
 /* 點下去：橘點先衝出去，鏡頭跟著掃到那一頁 */
@@ -187,7 +192,7 @@ let deep = false;
 const scr = () => { const y = scrollY; nw.style.translate = `0 ${-Math.max(0, y + innerHeight - footY)}px`; if (y > 90 !== deep) { deep = y > 90; if (small) shape(); } wake(); };
 let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) > 60) { nshut(); sy = scrollY; } scr(); }, { passive: true });
 
-/* ── 活動卡：拖曳、點旁邊那張、按箭頭都會換；換的時候被擠扁再彈回來，隨時可以打斷。
+/* ── 活動卡：拖曳、點旁邊那張、按箭頭都會換；平順滑過去、慢慢停下，不過頭也不回彈，隨時可以打斷。
    海報沿著一道圓弧排開，橫跨整個螢幕；張數不夠就接著重複 ── */
 { const lv = EVENTS.filter(e => App.state(e).k !== 'end'), list = [...lv.sort((a, b) => a.start.localeCompare(b.start)), ...EVENTS.filter(e => App.state(e).k === 'end')].slice(0, 9), rn = list.length, n = rn * Math.ceil(9 / rn), st = $('strip');
   if (lv.length) $('evt').textContent = '近期活動';
@@ -196,27 +201,28 @@ let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) 
   const card = [...st.children], pt = [...$('evn').children[1].children]; let x = 0, v = 0, to = 0, drag = null, r = 0, lt = 0, cw = 0, on = -1;
   const wrap = d => { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; };
   const lay = () => {
-    cw = card[0].offsetWidth; const q = Math.min(.26, Math.abs(v) * .045), an = small ? .2 : .17, sp = cw + (small ? 16 : 30), R = sp * (1 - q * .8) / an, near = Math.round(x);
+    cw = card[0].offsetWidth; const an = small ? .2 : .17, R = (cw + (small ? 16 : 30)) / an, near = Math.round(x);
     card.forEach((el, i) => {
-      const d = wrap(i - x), a = Math.abs(d), h = d * an, sq = 1 - q * Math.max(.35, 1 - Math.abs(a - .5) * .9), up = 1 + .1 * Math.max(0, 1 - a);
+      const d = wrap(i - x), a = Math.abs(d), h = d * an, f = Math.max(0, 1 - a), up = 1 + .1 * f * f * (3 - 2 * f);
       el.style.visibility = a > 4.2 ? 'hidden' : ''; el.style.zIndex = 20 - Math.round(a * 2);
-      el.style.transform = `translate3d(${(R * Math.sin(h) + Math.sign(d) * Math.min(1, a) * cw * .04).toFixed(1)}px,0,${(R * (Math.cos(h) - 1)).toFixed(1)}px) rotateY(${h.toFixed(4)}rad) scale(${(up * sq).toFixed(4)},${(up * (1 + (1 - sq) * .16)).toFixed(4)})`;
+      el.style.transform = `translate3d(${(R * Math.sin(h) + Math.sign(d) * Math.min(1, a) * cw * .04).toFixed(1)}px,0,${(R * (Math.cos(h) - 1)).toFixed(1)}px) rotateY(${h.toFixed(4)}rad) scale(${up.toFixed(4)})`;
+      el.style.setProperty('--o', (1 - .26 * Math.min(1, a)).toFixed(3));
       el.style.setProperty('--c', Math.max(0, 1 - a * 1.8).toFixed(3));
     });
     const o = ((near % n) + n) % n; if (o !== on) { on = o; card.forEach((k, i) => { k.classList.toggle('on', i === o); }); pt.forEach((k, i) => k.classList.toggle('on', i === o % rn)); }
   };
-  const tick = t => { r = 0; const dt = Math.min(.032, (t - lt) / 1000 || .016); lt = t; if (!drag) { for (let i = 0; i < 2; i++) { v += ((to - x) * 150 - v * 14) * dt / 2; x += v * dt / 2; } if (Math.abs(to - x) < .0008 && Math.abs(v) < .01) { x = to; v = 0; lay(); return; } } else v *= .86; lay(); r = requestAnimationFrame(tick); };
+  const tick = t => { r = 0; const dt = Math.min(.032, (t - lt) / 1000 || .016); lt = t; if (!drag) { const w = 6.4, z = x - to, b = v + w * z, e = Math.exp(-w * dt); x = to + (z + b * dt) * e; v = (v - w * b * dt) * e; if (Math.abs(to - x) < .0008 && Math.abs(v) < .01) { x = to; v = 0; lay(); return; } } else v *= .86; lay(); r = requestAnimationFrame(tick); };
   const run = () => { if (!r) { lt = performance.now(); r = requestAnimationFrame(tick); } };
-  const go = k => { to = k; if (still) { x = to; v = 0; lay(); } else run(); };
+  const go = k => { to = k; const m = 6.4 * (to - x); v = m > 0 ? Math.max(0, Math.min(v, m)) : Math.min(0, Math.max(v, m)); if (still) { x = to; v = 0; lay(); } else run(); };
   let mv = 0;
   st.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, s: x, t: e.timeStamp, l: e.clientX, u: 0 }; mv = 0; v = 0; e.target.closest('a')?.classList.add('dn'); });
   addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6 && !mv) { mv = 1; try { st.setPointerCapture(e.pointerId); } catch {} } if (!mv) return; const dt = Math.max(1, e.timeStamp - drag.t), s = cw + 20; drag.u = drag.u * .6 + (drag.l - e.clientX) / s / dt * 1000 * .4; drag.l = e.clientX; drag.t = e.timeStamp; x = drag.s - dx / s; v = drag.u; run(); }, { passive: true });
   const up = () => { if (!drag) return; const u = drag.u; drag = null; card.forEach(k => k.classList.remove('dn')); if (mv) { v = Math.max(-9, Math.min(9, u)); go(Math.round(x + Math.max(-1.2, Math.min(1.2, u * .22)))); } else run(); };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
-  st.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (mv) { e.preventDefault(); mv = 0; return; } const d = wrap(+a.dataset.i - Math.round(x)); if (d && e.detail) { e.preventDefault(); v += Math.sign(d) * 4; go(Math.round(x) + d); } });
+  st.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (mv) { e.preventDefault(); mv = 0; return; } const d = wrap(+a.dataset.i - Math.round(x)); if (d && e.detail) { e.preventDefault(); go(Math.round(x) + d); } });
   st.addEventListener('focusin', e => { const a = e.target.closest('a'); if (a?.matches(':focus-visible')) { st.scrollLeft = 0; go(Math.round(x) + wrap(+a.dataset.i - Math.round(x))); } });
-  let wh = 0; st.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (performance.now() < wh) return; if (Math.abs(e.deltaX) > 12) { wh = performance.now() + 380; const s = Math.sign(e.deltaX); v += s * 4; go(Math.round(to) + s); } }, { passive: false });
-  const [L, , R] = $('evn').children; L.onclick = () => { v -= 4; go(Math.round(to) - 1); }; R.onclick = () => { v += 4; go(Math.round(to) + 1); };
+  let wh = 0; st.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (performance.now() < wh) return; if (Math.abs(e.deltaX) > 12) { wh = performance.now() + 380; const s = Math.sign(e.deltaX); go(Math.round(to) + s); } }, { passive: false });
+  const [L, , R] = $('evn').children; L.onclick = () => { go(Math.round(to) - 1); }; R.onclick = () => { go(Math.round(to) + 1); };
   lay(); const so = new ResizeObserver(() => st.isConnected ? lay() : so.disconnect()); so.observe(st);
 }
 
