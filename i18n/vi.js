@@ -593,7 +593,6 @@ window.I18N = {
 "個別核定": "Xét riêng",
 "減 {0}%": "Giảm {0}%",
 "都不符合就直接下一步。依據是<1>財務管理辦法第十三條</1>。": "Không thuộc diện nào thì cứ sang bước sau. Căn cứ <1>Điều 13 Quy chế Quản lý Tài chính</1>.",
-"下一步": "Tiếp theo",
 "方案": "Gói",
 "大一可以考慮永久：跟每年繳、繳四年同樣是 {0} 元，但不用每年記得。": "Nếu bạn là sinh viên năm nhất, hãy cân nhắc gói trọn đời: {0} Đài tệ, bằng bốn năm đóng riêng, mà không phải nhớ đóng mỗi năm.",
 "還會讀三年以上的話，永久 {0} 元比較划算。": "Nếu còn học hơn ba năm nữa, gói trọn đời {0} Đài tệ sẽ lợi hơn.",
@@ -726,5 +725,14 @@ window.I18N = {
 "在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Chọn gói ở trang hội phí để xem số tiền. Nếu thuộc diện giảm phí, chọn diện của bạn là số tiền đổi ngay.",
 "{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "Từ {0} đến {1} người cùng một giá. Đủ {2} người thì mỗi người {3} Đài tệ.",
 "第 {0} 位的學號（選填）": "Mã số sinh viên người thứ {0} (không bắt buộc)",
-"減免用在個人方案，一學期、一年、永久都可以選。": "Mức giảm áp dụng cho gói cá nhân: một học kỳ, một năm hoặc trọn đời đều được."
+"減免用在個人方案，一學期、一年、永久都可以選。": "Mức giảm áp dụng cho gói cá nhân: một học kỳ, một năm hoặc trọn đời đều được.",
+"下一步": "Tiếp theo",
+"修改": "Sửa",
+"第 {0} 步，共 {1} 步": "Bước {0} trên {1}",
+"下一步：選方案": "Tiếp: chọn gói",
+"下一步：填資料": "Tiếp: điền thông tin",
+"下一步：確認登記": "Tiếp: xem lại",
+"先填姓名": "Điền họ tên trước",
+"先填學號": "Điền mã số sinh viên trước",
+"先填同學的學號": "Điền mã số của bạn cùng đóng trước"
 };
