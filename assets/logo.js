@@ -56,9 +56,5 @@ function draw(svg, { dur = 1500, delay = 0 } = {}) {
   };
   svg._raf = requestAnimationFrame(tick);
 }
-/* 頁尾標誌的靜態版，glass.js 不能用時才看得到。整組一起調淡，重疊的地方不會露出來 */
-function glass() {
-  return `<svg class="glass" viewBox="85.4 1235 91.6 46.8" aria-hidden="true"><g opacity=".22" fill="currentColor" stroke="currentColor" stroke-width="1.4">${SHAPES.map(d => `<path transform="${T}" d="${d}"/>`).join('')}</g></svg>`;
-}
-window.Logo = { build, draw, setPen, glass };
+window.Logo = { build, draw, setPen };
 })();

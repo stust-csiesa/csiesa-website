@@ -36,7 +36,7 @@
 
 `index.html` 首頁、`news.html` 公告、`events.html` 活動、`fee.html` 會費、`graduation.html` 畢業門檻、`law.html` 法規閱讀室、`labs.html` 實驗室、`certs.html` 證照、`contests.html` 比賽、`links.html` 常用連結。
 
-頁首、頁尾在 `assets/shell.js`，標誌與標誌動畫在 `assets/logo.js`、頁尾的玻璃標誌在 `assets/glass.js`，樣式在 `assets/style.css`。
+頁首、頁尾在 `assets/shell.js`，標誌與標誌動畫在 `assets/logo.js`，樣式在 `assets/style.css`。
 
 ## 本機預覽
 

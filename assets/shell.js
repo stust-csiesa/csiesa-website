@@ -190,7 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <ul>${[['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']].map(li).join('')}</ul></nav>
     <div class="ft-s"><h2>聯絡我們</h2><p>${S.social.map(x => `<a ${attr(x.url)} aria-label="${esc(x.name)}" title="${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.icon}"/></svg><span><b>${esc(x.name)}</b></span></a>`).join('')}</p><small>${esc(S.socialNote)}</small></div>
   </div>
-  <div class="big" aria-hidden="true">${Logo.glass()}</div>
   <div class="fine"><p>本站由學生自治組織維護，校務規定以學校公告為準。</p><p>網站內容更新到 ${upd}</p></div>
 </div></footer>`);
   /* 社群：滑到哪個，反白膠囊就換到哪個並展開名稱 */
@@ -200,11 +199,5 @@ document.addEventListener('DOMContentLoaded', () => {
   /* 內頁標題後方的大標誌，進頁時畫一次 */
   document.querySelectorAll('.top .big').forEach(b => { b.innerHTML = Logo.build('mark', 'mono'); Logo.draw(b.firstElementChild, { dur: 1900 }); });
   reveal();
-
-  /* 頁尾的玻璃標誌，看得到才跑 */
-  const big = document.querySelector('.ft .big'), glass = Glass.mount(big, big.closest('.ft'));
-  if (!glass) return;
-  if (still || !('IntersectionObserver' in window)) return glass.still();
-  new IntersectionObserver(([e]) => e.isIntersecting ? glass.go() : glass.stop(), { threshold: .2 }).observe(big);
 });
 })();
