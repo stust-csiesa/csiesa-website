@@ -124,8 +124,8 @@ const glow = el => { if (!el || still) return; el.classList.remove('lit'); void 
 function pick(i) {
   i = (i + Q.length) % Q.length; if (i === cur) return;
   const first = cur < 0, y0 = go2.offsetTop - cbox.offsetHeight / 2, oy = qh.offsetTop - cbox.offsetHeight / 2, og = gd.offsetTop - cbox.offsetHeight / 2;
-  cbox.querySelectorAll('.gh').forEach(x => x.remove());
-  const old = first || still ? [] : [gd, qh].map((x, k) => { const c = x.cloneNode(true); c.classList.add('gh'); if (!k) c.t = x.getAnimations({ subtree: true })[0]?.currentTime; c.style.top = `calc(50% + ${k ? oy : og}px)`; return c; });
+  cbox.querySelectorAll('.hgh').forEach(x => x.remove());
+  const old = first || still ? [] : [gd, qh].map((x, k) => { const c = x.cloneNode(true); c.classList.add('hgh'); if (!k) c.t = x.getAnimations({ subtree: true })[0]?.currentTime; c.style.top = `calc(50% + ${k ? oy : og}px)`; return c; });
   cur = i; now.href = Q[i][1]; now.dataset.q = i; gd.innerHTML = MARK.svg(Q[i][2]); qh.innerHTML = ask(i);
   all.forEach(a => a.classList.toggle('on', +a.dataset.q === i)); pg.forEach((x, j) => x.classList.toggle('on', j === i));
   due = performance.now() + 6500; if (first) return;

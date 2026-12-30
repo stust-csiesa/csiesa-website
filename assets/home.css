@@ -25,7 +25,7 @@
 .mk-explore .p0{animation-name:m-cmp}@keyframes m-cmp{from{transform:rotate(-22deg)}to{transform:rotate(38deg)}}
 .mk-gavel .p1{animation:m-gav 3.25s infinite}@keyframes m-gav{0%,8%{transform:none;animation-timing-function:cubic-bezier(.4,0,.3,1)}52%,60%{transform:rotate(13deg);animation-timing-function:cubic-bezier(.5,0,.4,1)}96%,100%{transform:none}}
 .kw{font-weight:700;white-space:nowrap}
-.gh{position:absolute;left:0;right:0;pointer-events:none}.qh.gh{padding:0 10px}
+.hgh{position:absolute;left:0;right:0;pointer-events:none}.qh.hgh{padding:0 10px}
 .go2{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-top:14px}.go2 .ar{width:22px;height:22px;transition:transform .5s var(--out)}
 @media (hover:hover){a:hover .go2 .ar{transform:translateX(6px)}}
 .pg{display:none}
