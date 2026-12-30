@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系學會小物｜南臺資工系學會</title>
+<meta name="description" content="南臺資工系學會的系服和周邊。">
+<meta property="og:title" content="系學會小物｜南臺資工系學會">
+<meta property="og:description" content="南臺資工系學會的系服和周邊。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://csiesa-website.vercel.app/img/logo-full.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#FBF4F1">
+<link rel="icon" href="img/icon-black.png?v=2" sizes="32x32" media="(prefers-color-scheme:light)">
+<link rel="icon" href="img/icon-white.png?v=2" sizes="32x32" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/icon.svg?v=2" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/i18n.js"></script>
+<script src="assets/icons.js"></script>
+<script src="data/site.js"></script>
+<script src="assets/logo.js"></script>
+<script src="assets/tilt.js" defer></script>
+</head>
+<body>
+<script src="assets/shell.js"></script>
+<main id="main">
+<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>系學會小物</h1><p class="lead">系服和周邊都由系上同學設計。</p></div></div>
+<section class="sec"><div class="wrap"><article class="evd"><div class="po rv"><img src="img/shirt.webp" alt="第八屆系服示意圖"></div><div class="rv" style="--i:1"><h2>第八屆系服</h2>
+  <ul class="kv" style="margin-top:18px"><li><span>會員第一件</span><b>0 元</b></li><li><span>原價</span><b>350 元</b></li></ul>
+  <p class="lead" data-t>價格抄自設計組的系服介紹，圖片是示意圖。會員資格看<a class="tl" href="law.html#charter-9">章程第九條</a>：繳滿第二學期送一件系服。</p>
+  <div class="acts"><a class="btn" href="fee.html">繳會費</a><span id="ask"></span></div></div></article>
+  <div style="margin-top:clamp(40px,5vw,72px)" id="s"></div></div></section>
+</main>
+<script>
+document.getElementById("ask").innerHTML = App.btn("問尺寸和庫存", SITE.social[0].url, "soft");
+document.getElementById("s").innerHTML = App.soon("其他小物的照片、價格和購買方式整理中。");
+</script>
+</body>
+</html>

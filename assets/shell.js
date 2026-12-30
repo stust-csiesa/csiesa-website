@@ -22,20 +22,28 @@ document.addEventListener('click', async e => {
 });
 const dot = d => d.replaceAll('-', '.');
 
-const ICON = { events: 'event', law: 'gavel', fee: 'payments', labs: 'science', certs: 'workspace_premium', contests: 'trophy', graduation: 'school' };
 const CAT = { 全部: 'apps', 系務: 'campaign', 會費: 'payments', 活動: 'event', 畢業: 'school', 法規: 'gavel', 程式: 'code', AI: 'smart_toy', 硬體: 'memory', 創意: 'lightbulb' };
 const cat = c => `<span class="cat">${IC(CAT[c])}${esc(c)}</span>`;
 
-const NAV = [['活動', 'events.html'], ['法規', 'law.html'], ['會費', 'fee.html'], ['實驗室', 'labs.html'], ['證照', 'certs.html'], ['比賽', 'contests.html'], ['畢業門檻', 'graduation.html']];
+/* 主選單：[分類, 圖示, [[名稱, 網址, 圖示, 一句說明], …]]。只有一頁的分類直接連過去，不展開 */
+const NAV = [
+  ['公開資訊', 'folder_open', [['法規', 'law.html', 'gavel', '章程、組織法、財務辦法'], ['財報', 'finance.html', 'monitoring', '錢從哪來、花去哪']]],
+  ['關於我們', 'diversity_3', [['認識系學會', 'about.html', 'waving_hand', '在做什麼、怎麼分工'], ['團隊名單', 'about.html#team', 'badge', '這一屆的幹部'], ['加入我們', 'about.html#join', 'person_add', '什麼時候招募、怎麼報名']]],
+  ['活動資訊', 'event', [['活動', 'events.html', 'event', '報名和歷年回顧'], ['公告', 'news.html', 'campaign', '系學會的最新消息']]],
+  ['系上球隊', 'sports_basketball', [['系上球隊', 'teams.html', 'sports_basketball', '']]],
+  ['畢業門檻', 'school', [['畢業盤點', 'graduation.html', 'checklist', '看自己還差哪幾項'], ['證照', 'certs.html', 'workspace_premium', '哪些算數、幾點'], ['實驗室', 'labs.html', 'science', '找專題老師'], ['比賽', 'contests.html', 'trophy', '專題要有參賽證明']]],
+  ['支持我們', 'favorite', [['繳會費', 'fee.html', 'payments', '選方案、看金額'], ['系學會小物', 'goods.html', 'local_mall', '系服和周邊']]]
+];
 const here = location.pathname.split('/').pop() || 'index.html';
-const cur = u => u === here || u === here + '.html' ? ' aria-current="page"' : '';
+const is = u => u === here || u === here + '.html', cur = u => is(u) ? ' aria-current="page"' : '';
+const mine = NAV.find(g => g[2].some(x => is(x[1])));
 
 document.currentScript.insertAdjacentHTML('beforebegin', `
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="hd"><div class="wrap">
   <a class="brand" href="index.html" aria-label="南臺資工系學會首頁">${Logo.build('lockup')}</a>
   <button class="mbtn" aria-expanded="false" aria-controls="nav" aria-label="選單"><i></i><i></i></button>
-  <nav class="nav" id="nav" aria-label="主選單">${NAV.map(([t, u], i) => `<a href="${u}" style="--i:${i}"${cur(u)}>${IC(ICON[u.split('.')[0]], 'ni')}<span>${t}</span></a>`).join('')}</nav>
+  <nav class="nav" id="nav" aria-label="主選單">${NAV.map((g, i) => { const [t, ic, L] = g, one = L.length === 1; return `<div class="ng" style="--i:${i}"><a class="nt" href="${L[0][1]}"${g === mine ? ` aria-current="${one ? 'page' : 'true'}"` : ''}>${IC(ic, 'ni')}<span>${t}</span></a>${one ? '' : `<button class="nx" type="button" aria-expanded="false" aria-label="展開${t}">${IC('keyboard_arrow_down')}</button><div class="sub"><ul>${L.map(([n, u, k, d], j) => `<li style="--j:${j}"><a href="${u}"${cur(u)}>${IC(k)}<span><b>${n}</b><small>${d}</small></span></a></li>`).join('')}</ul></div>`}</div>`; }).join('')}</nav>
   <div class="lang"><button class="lgb" type="button" aria-expanded="false" aria-controls="lgm">${IC('language')}<span class="sr">語言</span></button>
     <div class="lgm" id="lgm"><ul>${I18n.LANGS.map(([k, n, en, code], i) => `<li style="--i:${i}"><button type="button" data-l="${k}"${k === I18n.lang ? ' aria-current="true"' : ''}><b lang="${code || k}">${n}</b>${n === en ? '' : `<small>${en}</small>`}${IC('check')}</button></li>`).join('')}</ul>
       <p>各語言版本由系學會整理，內容以中文原文為準。<br>If versions differ, the Chinese text prevails.</p></div></div>
@@ -45,17 +53,31 @@ const mb = document.querySelector('.mbtn');
 const menu = on => { root.classList.toggle('open', on); mb.setAttribute('aria-expanded', on); };
 mb.onclick = () => menu(!root.classList.contains('open'));
 
-/* 主選單：滑到哪個，反白和圖示就跑到哪個；離開選單回到目前這一頁 */
+/* 主選單：滑到哪個，反白和圖示就跑到哪個，子選單跟著打開；離開選單回到目前這一頁 */
 const nav = document.getElementById('nav');
-{ const lit = a => nav.querySelectorAll('a').forEach(x => x.classList.toggle('on', x === a));
-  const home = () => lit(nav.querySelector('[aria-current]'));
+{ const G = [...nav.children], wide = matchMedia('(min-width:981px)');
+  const lit = g => G.forEach(x => x.firstElementChild.classList.toggle('on', x === g));
+  const open = g => G.forEach(x => { x.classList.toggle('op', x === g); x.querySelector('.nx')?.setAttribute('aria-expanded', x === g); });
+  const home = () => { lit(nav.querySelector('.nt[aria-current]')?.parentElement); if (wide.matches) open(null); };
+  const of = e => e.target.closest('.ng');
+  let t;
   home();
-  nav.addEventListener('pointerover', e => { const a = e.target.closest('a'); if (a && e.pointerType === 'mouse') lit(a); });
-  nav.addEventListener('pointerleave', home);
-  nav.addEventListener('focusin', e => { if (e.target.matches('a:focus-visible')) lit(e.target); });
-  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget) && !nav.matches(':hover')) home(); });
-  nav.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) lit(a); });
+  nav.addEventListener('pointerover', e => { const g = of(e); if (g && e.pointerType === 'mouse' && wide.matches) { clearTimeout(t); lit(g); open(g); } });
+  nav.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && wide.matches) t = setTimeout(home, 140); });
+  nav.addEventListener('focusin', e => { if (wide.matches && e.target.matches(':focus-visible')) { lit(of(e)); if (!of(e).matches('.op')) open(null); } });
+  nav.addEventListener('focusout', e => { if (wide.matches && !nav.contains(e.relatedTarget) && !nav.matches(':hover')) home(); });
+  nav.addEventListener('click', e => {
+    const g = of(e), x = e.target.closest('.nx'), top = e.target.closest('.nt'); if (!g) return;
+    /* 手機：整列都是展開鈕。平板大螢幕用手指點：第一下先展開 */
+    if (x || (top && g.querySelector('.sub') && (!wide.matches || (e.pointerType === 'touch' && !g.matches('.op'))))) { e.preventDefault(); lit(g); open(g.matches('.op') ? null : g); return; }
+    if (e.target.closest('a') && !e.metaKey && !e.ctrlKey && !e.shiftKey) { lit(g); menu(false); if (wide.matches) open(null); }
+  });
+  document.addEventListener('pointerdown', e => { if (wide.matches && !nav.contains(e.target)) home(); });
+  nav.addEventListener('keydown', e => { const g = of(e); if (e.key === 'Escape' && g?.matches('.op') && wide.matches) { open(null); g.querySelector('.nx').focus(); } });
+  wide.addEventListener('change', () => open(null));
   addEventListener('pageshow', e => { if (e.persisted) home(); });
+  /* 手機選單打開時，先展開目前所在的分類 */
+  mb.addEventListener('click', () => { if (root.classList.contains('open')) open(nav.querySelector('.nt[aria-current]')?.parentElement); });
 }
 /* 按下去的當下圖示就動：法槌敲、燒瓶搖、獎盃跳、學士帽拋起來，其他的彈一下 */
 const POP = [{ transform: 'none' }, { transform: 'scale(.62) rotate(-14deg)', offset: .22 }, { transform: 'scale(1.32) rotate(9deg)', offset: .55 }, { transform: 'scale(.95) rotate(-3deg)', offset: .78 }, { transform: 'none' }];
@@ -68,10 +90,11 @@ const MOVE = {
   payments: [{ transform: 'none' }, { transform: 'translateX(-5px) rotate(-10deg)', offset: .25 }, { transform: 'translateX(5px) rotate(8deg)', offset: .55 }, { transform: 'translateX(-1px)', offset: .8 }, { transform: 'none' }],
   event: [{ transform: 'none' }, { transform: 'perspective(60px) rotateX(-70deg)', offset: .32 }, { transform: 'perspective(60px) rotateX(24deg) scale(1.15)', offset: .66 }, { transform: 'none' }]
 };
+MOVE.sports_basketball = MOVE.trophy;
 const kick = i => { if (i && !still) i.firstElementChild.animate(MOVE[i.dataset.n] || POP, { duration: 620, easing: 'ease-out' }); };
 document.addEventListener('pointerdown', e => kick(e.target.closest?.('a,button,summary')?.querySelector('.ic')));
 /* 換頁很快，圖示在新的一頁把動作接著做完 */
-{ const go = () => { if (document.referrer.startsWith(location.origin)) kick(nav.querySelector('[aria-current] .ic')); };
+{ const go = () => { if (document.referrer.startsWith(location.origin)) kick(nav.querySelector('.nt[aria-current] .ic')); };
   if (document.prerendering) document.addEventListener('prerenderingchange', go, { once: true }); else go(); }
 
 /* 滑到站內連結就先在背景把那一頁準備好，點下去不用等 */
@@ -165,6 +188,9 @@ function say(el, html) {
   if (!first) el.animate?.([{ opacity: 0, transform: still ? 'none' : 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: still ? 200 : 480, easing: OUT });
 }
 
+/* 還沒有資料的地方 */
+const soon = t => `<p class="soon">${IC('hourglass_top')}<span>${t}</span></p>`;
+
 /* 記住學生選的學制，會費和畢業門檻兩頁共用 */
 const who = {
   get() { try { return localStorage.getItem('csiesa-who') === 'five' ? 'five' : 'uni'; } catch { return 'uni'; } },
@@ -198,19 +224,23 @@ function route(render) {
   go();
 }
 
-window.App = { today, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still };
+window.App = { today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still };
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('i[data-ic]').forEach(x => { x.outerHTML = IC(x.dataset.ic, x.className.replace(/\bic\b/, '')); });
+  /* 同一類的其他頁，放在標題上面 */
+  const sib = mine?.[2].filter(x => !x[1].includes('#'));
+  if (sib?.length > 1) document.querySelector('.top .wrap')?.insertAdjacentHTML('afterbegin', `<nav class="sib" aria-label="${mine[0]}">${sib.map(([n, u, k]) => `<a href="${u}"${cur(u)}>${IC(k)}<span>${n}</span></a>`).join('')}</nav>`);
   /* 最後更新時間取自伺服器給的檔案時間，推上新版就會自動變 */
   const m = new Date(document.lastModified), upd = `${m.getFullYear()}.${pad(m.getMonth() + 1)}.${pad(m.getDate())}`;
   const li = ([t, u]) => `<li><a href="${u}">${t}</a></li>`;
   /* 頁尾卡片：[標題, 圖示, [[名稱, 網址], …]] */
   const FT = [
-    ['活動資訊', 'event', [['活動', 'events.html'], ['公告', 'news.html']]],
-    ['畢業門檻', 'school', [['畢業門檻', 'graduation.html'], ['證照', 'certs.html'], ['實驗室', 'labs.html'], ['比賽', 'contests.html']]],
-    ['公開資訊', 'folder_open', [['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']]],
-    ['支持我們', 'favorite', [['繳會費', 'fee.html'], ['常用連結', 'links.html']]]
+    ['公開資訊', 'folder_open', [['財報', 'finance.html'], ['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']]],
+    ['關於我們', 'diversity_3', [['認識系學會', 'about.html'], ['團隊名單', 'about.html#team'], ['加入我們', 'about.html#join']]],
+    ['活動資訊', 'event', [['活動', 'events.html'], ['公告', 'news.html'], ['系上球隊', 'teams.html']]],
+    ['畢業門檻', 'school', [['畢業盤點', 'graduation.html'], ['證照', 'certs.html'], ['實驗室', 'labs.html'], ['比賽', 'contests.html']]],
+    ['支持我們', 'favorite', [['繳會費', 'fee.html'], ['系學會小物', 'goods.html'], ['常用連結', 'links.html']]]
   ];
   document.body.insertAdjacentHTML('beforeend', `
 <footer class="ft"><div class="wrap">

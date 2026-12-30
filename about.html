@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-TW" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>關於我們｜南臺資工系學會</title>
+<meta name="description" content="南臺資工系學會的部門分工、團隊名單、招募時間和一年的行程。">
+<meta property="og:title" content="關於我們｜南臺資工系學會">
+<meta property="og:description" content="南臺資工系學會的部門分工、團隊名單、招募時間和一年的行程。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://csiesa-website.vercel.app/img/logo-full.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#FBF4F1">
+<link rel="icon" href="img/icon-black.png?v=2" sizes="32x32" media="(prefers-color-scheme:light)">
+<link rel="icon" href="img/icon-white.png?v=2" sizes="32x32" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/icon.svg?v=2" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/i18n.js"></script>
+<script src="assets/icons.js"></script>
+<script src="data/site.js"></script>
+<script src="assets/logo.js"></script>
+<script src="assets/tilt.js" defer></script>
+</head>
+<body>
+<script src="assets/shell.js"></script>
+<main id="main">
+<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>關於我們</h1><p class="lead">我們是資工系學生自己組成的自治組織。辦活動、收會費、訂規則，也幫同學把意見帶到系上和學校。</p></div></div>
+<section class="sec"><div class="wrap"><div class="sec-h rv"><h2>怎麼分工</h2><a class="tl" href="law.html#org-3">看組織法的規定</a></div><ul class="dep" id="dep"></ul></div></section>
+<section class="sec" id="team" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>團隊名單</h2></div><div id="tm" class="rv"></div></div></section>
+<section class="sec" id="join" style="padding-top:0"><div class="wrap two txt">
+  <div class="rv"><h2><i class="ic" data-ic="person_add"></i>加入我們</h2><p>每年招募兩次，九月秋季、三月春季。流程是填表報名、面試、發聘書。現在的幹部有四技、五專，也有外籍同學。</p><div class="acts" id="jn"></div></div>
+  <div class="rv" style="--i:1"><h2><i class="ic" data-ic="how_to_reg"></i>只想當社員</h2><p data-t>系上在學的同學辦完入社手續就是社員，能投票、優先參加活動。資格寫在<a href="law.html#charter-5">章程第五條</a>，入社從<a href="fee.html">繳會費</a>開始。</p></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>一年怎麼過</h2></div><ol class="yr" id="yr"></ol></div></section>
+<section class="band"><div class="wrap"><h2>想合作或有話想說？</h2><div><p>他系、廠商或同學都可以用 Instagram 私訊，也可以到 C 棟 C103 找我們。</p><div class="acts" id="ask"></div></div></div></section>
+</main>
+<script src="data/about.js"></script>
+<script>
+{ const $ = id => document.getElementById(id), { esc } = App, A = ABOUT, ig = SITE.social[0].url;
+  $("dep").innerHTML = A.depts.map(([n, ic, d, g], i) => `<li class="rv" style="--i:${i % 3}">${IC(ic)}<b>${n}</b><p>${d}</p>${g.length ? `<small>${g.map(x => `<span>${x}</span>`).join("")}</small>` : ""}</li>`).join("");
+  $("tm").innerHTML = A.team.length ? `<ul class="mem">${A.team.map(([r, n]) => `<li><small>${esc(r)}</small><b>${esc(n)}</b></li>`).join("")}</ul>` : App.soon("這一屆的名單整理中，確認後會放上來。");
+  $("jn").innerHTML = A.join.form ? App.btn("填報名表", A.join.form) : App.btn("到 Instagram 看招募消息", ig);
+  $("yr").innerHTML = A.year.map(([m, t, d], i) => `<li class="rv" style="--i:${i}"><em>${m}</em><b>${t}</b><span>${d}</span></li>`).join("");
+  $("ask").innerHTML = App.btn("私訊系學會", ig);
+}
+</script>
+</body>
+</html>

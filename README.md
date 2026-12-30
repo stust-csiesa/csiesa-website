@@ -12,6 +12,10 @@
 | 新增比賽 | `data/contests.js`，過了截止日會自動移到「已截止」 |
 | 系上改證照清單 | `data/certs.js` |
 | 老師或實驗室異動 | `data/labs.js` |
+| 每月更新財報 | `data/finance.js` |
+| 換屆改幹部名單、開放招募表單 | `data/about.js` |
+| 新增球隊 | `data/teams.js` |
+| 畢業規定變動 | `data/grad.js`，各入學年度的門檻都在裡面 |
 | 更新法規全文 | `data/laws.js` |
 
 每個檔案開頭都有欄位說明。活動的「報名中／即將舉行／已結束」照日期自動切換，不用手動改。
@@ -34,9 +38,9 @@
 
 ## 頁面
 
-`index.html` 首頁、`news.html` 公告、`events.html` 活動、`fee.html` 會費、`graduation.html` 畢業門檻、`law.html` 法規閱讀室、`labs.html` 實驗室、`certs.html` 證照、`contests.html` 比賽、`links.html` 常用連結。
+`index.html` 首頁、`news.html` 公告、`events.html` 活動、`fee.html` 會費、`graduation.html` 畢業盤點、`finance.html` 財報、`about.html` 關於我們（團隊、加入）、`teams.html` 系上球隊、`goods.html` 小物、`law.html` 法規閱讀室、`labs.html` 實驗室、`certs.html` 證照、`contests.html` 比賽、`links.html` 常用連結。
 
-頁首、頁尾在 `assets/shell.js`，標誌與標誌動畫在 `assets/logo.js`，樣式在 `assets/style.css`。
+主選單（檔案裡的 `NAV`）、頁首、頁尾在 `assets/shell.js`，卡片傾斜在 `assets/tilt.js`，標誌與標誌動畫在 `assets/logo.js`，樣式在 `assets/style.css`。
 
 ## 本機預覽
 

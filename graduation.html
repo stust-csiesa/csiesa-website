@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>畢業門檻｜南臺資工系學會</title>
-<meta name="description" content="南臺資工系大學部與五專部的專業證照門檻、認可證照清單與課程時序表。">
-<meta property="og:title" content="畢業門檻｜南臺資工系學會">
-<meta property="og:description" content="南臺資工系大學部與五專部的專業證照門檻、認可證照清單與課程時序表。">
+<title>畢業盤點｜南臺資工系學會</title>
+<meta name="description" content="選入學年度，盤點南臺資工系的畢業門檻還差哪幾項：學分、證照、外語、社團、程式檢定和專題。">
+<meta property="og:title" content="畢業盤點｜南臺資工系學會">
+<meta property="og:description" content="選入學年度，盤點南臺資工系的畢業門檻還差哪幾項：學分、證照、外語、社團、程式檢定和專題。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://csiesa-website.vercel.app/img/logo-full.png">
 <meta property="og:image:width" content="1200">
@@ -29,12 +29,18 @@
 <body>
 <script src="assets/shell.js"></script>
 <main id="main">
-<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>畢業門檻</h1><p class="lead">選你的學制，直接打開系上和教務處的正式文件。</p><div><div id="who" role="group" aria-label="學制"></div></div></div></div>
-<section class="sec"><div class="wrap"><div class="gate" id="gate"></div></div></section>
+<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>畢業盤點</h1><p class="lead">選學制和入學年度，把做完的打勾，馬上看到還差哪幾項。</p>
+<div class="gsel"><div id="who" role="group" aria-label="學制"></div><div class="scr"><div id="year" role="group" aria-label="入學學年度"></div></div></div></div></div>
+<section class="sec"><div class="wrap certs">
+  <div class="tally" id="tally" aria-live="polite"><p id="tl">做完的項目</p><div class="pt" id="pt"></div><p id="tm"></p><ul class="left" id="left"></ul><button type="button" id="clr" hidden>清除勾選</button></div>
+  <div><ul class="gl" id="gl"></ul><p class="src" id="nt"></p></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>正式文件</h2></div><div class="gate" id="gate"></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>課程時序表</h2><p class="lead">點你入學的學年度，會下載教務處的 Excel 檔。</p></div><div class="yrs rv" id="yrs"></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>專業證照怎麼過</h2></div><ul class="pts rv" id="pts"></ul></div></section>
-<section class="band"><div class="wrap"><h2>其他門檻也要確認</h2><div><p>學分、英文、通識等規定依入學年度不同，這裡只整理了專業證照和課程時序。畢業前請向系辦公室或教務處確認自己那一屆的規定。</p><div class="acts"><a class="btn ext" href="https://csie.stust.edu.tw" target="_blank" rel="noopener">資工系網站<svg class="ar ext" viewBox="0 -960 960 960" aria-hidden="true"><path d="m242-246-42-42 412-412H234v-60h480v480h-60v-378L242-246Z"/></svg></a></div></div></div></section>
+<section class="band"><div class="wrap"><h2>最後以系上審查為準</h2><div><p>這份盤點由系學會整理，勾選只記在你這台裝置上，不會送出。規定依入學年度不同，畢業前請向系辦公室或註冊組確認。</p><div class="acts"><a class="btn ext" href="https://csie.stust.edu.tw" target="_blank" rel="noopener">資工系網站<svg class="ar ext" viewBox="0 -960 960 960" aria-hidden="true"><path d="m242-246-42-42 412-412H234v-60h480v480h-60v-378L242-246Z"/></svg></a></div></div></div></section>
 </main>
+<script src="data/certs.js"></script><script src="data/grad.js"></script>
 <script>
 { const $ = id => document.getElementById(id);
   const PTS = {
@@ -50,8 +56,52 @@
     if (App.still) return;
     [...$("gate").children].forEach((e, i) => e.animate([{ opacity: 0, transform: `translateY(${first ? 50 : 26}px)` }, { opacity: 1, transform: "none" }], { duration: 900, delay: i * 80, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
   }
-  App.seg($("who"), App.WHO, App.who.get(), v => { App.who.set(v); show(v); });
-  show(App.who.get(), true);
+
+  /* 盤點 */
+  const { esc } = App, KEY = "csiesa-grad", tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  let w = App.who.get(), my = { year: "", credit: {}, done: {} }, own = [];
+  try { my = Object.assign(my, JSON.parse(localStorage.getItem(KEY))); } catch {}
+  if (!GRAD.years.includes(+my.year)) my.year = "114";
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(my)); } catch {} };
+  const mineCert = () => { try { const s = new Set((JSON.parse(localStorage.getItem("csiesa-certs")) || {})[w] || []); return CERTS[w].list.filter(c => s.has(c[0] + c[1])); } catch { return []; } };
+  const list = () => GRAD.items.filter(x => x.who.includes(w) && (!x.from || +my.year >= x.from));
+  const pick = v => Array.isArray(v) || typeof v === "string" ? v : v[w];
+  const pts = () => own.reduce((a, c) => a + c[3], 0);
+  const ok = x => x.type === "credit" ? +(my.credit[w] || 0) >= GRAD.need[w] : x.type === "cert" ? (w === "uni" ? pts() >= 2 : own.length > 0) : !!my.done[w + x.k];
+  const url = s => s[1] === "rule" ? SITE.grad[w].rule : s[1];
+  function row(x) {
+    const on = ok(x), s = pick(x.src), n = +(my.credit[w] || 0), need = GRAD.need[w];
+    const side = x.type === "credit" ? `<label class="cr"><input id="cr" type="number" inputmode="numeric" min="0" max="300" value="${n || ""}" placeholder="0" aria-label="已修學分"><span>／${need}</span></label>` : x.type === "cert" ? `<strong>${w === "uni" ? `${pts()}<small>／2 點</small>` : `${own.length}<small>／1 張</small>`}</strong>` : "";
+    const code = x.k === "code" && own.find(c => c[4]);
+    const name = `<i>${tick}</i><b>${IC(x.icon)}${x.t}</b>`;
+    return `<li data-k="${w + x.k}" class="${on ? "ok" : ""}"><div class="gh">${x.type === "check" ? `<button type="button" class="gt" data-c="${x.k}" aria-pressed="${on}">${name}</button>` : `<div class="gt">${name}</div>`}${side}</div>
+      <p>${pick(x.d)}</p>${x.type === "credit" ? `<div class="mt2" style="--v:${Math.min(1, n / need)}"><i></i></div>` : ""}${code ? `<p class="tip">${IC("info")}<span>你勾的證照裡有一張可以抵免這一項，請向系上申請。</span></p>` : ""}
+      ${x.more ? `<details class="hist"><summary>${x.more[0]}</summary><ul class="dot">${x.more[1].map(t => `<li>${t}</li>`).join("")}</ul></details>` : ""}
+      <div class="ga">${x.go ? `<a class="tl" ${App.attr(x.go[1])}>${x.go[0]}</a>` : ""}<a class="sr2" ${App.attr(url(s))}>${IC("description")}<span>${s[0]}</span></a></div></li>`;
+  }
+  function tally() {
+    const L = list(), no = L.filter(x => !ok(x)), y = L.length - no.length;
+    $("pt").innerHTML = `<b>${y}</b>` + L.map((_, i) => `<i class="${i < y ? "f" : ""}"></i>`).join("");
+    App.say($("tm"), no.length ? `還差 ${no.length} 項` : "都做完了，記得到系辦確認。");
+    App.swap($("left"), () => $("left").innerHTML = no.map(x => `<li data-k="${x.k}"><a href="#g-${x.k}" data-to="${w + x.k}">${IC(x.icon)}${x.t}</a></li>`).join(""));
+    $("tally").classList.toggle("ok", !no.length);
+    $("clr").hidden = !(L.some(x => x.type === "check" && ok(x)) || my.credit[w]);
+  }
+  function draw() {
+    own = mineCert();
+    App.swap($("gl"), () => $("gl").innerHTML = list().map(row).join(""));
+    App.say($("nt"), w === "uni" && +my.year < 112 ? "程式設計能力檢定從 112 學年度入學開始，你這一屆不用。校外實習是選修，不算門檻。" : "校外實習是選修，不算門檻。109 學年度以前入學的規定不同，請問系辦公室。");
+    tally();
+  }
+  const fresh = k => { const li = $("gl").querySelector(`[data-k="${w + k}"]:not(.gone)`), x = GRAD.items.find(i => i.k === k), o = ok(x); li.classList.toggle("ok", o); li.querySelector(".gt").setAttribute?.("aria-pressed", o); };
+  $("gl").onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; const k = w + b.dataset.c; my.done[k] ? delete my.done[k] : my.done[k] = 1; save(); fresh(b.dataset.c); tally(); };
+  $("gl").addEventListener("input", e => { if (e.target.id !== "cr") return; my.credit[w] = Math.max(0, Math.min(300, +e.target.value || 0)); save(); $("gl").querySelector(".mt2").style.setProperty("--v", Math.min(1, my.credit[w] / GRAD.need[w])); const x = GRAD.items[0]; $("gl").querySelector(`[data-k="${w}credit"]`).classList.toggle("ok", ok(x)); tally(); });
+  $("left").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const t = $("gl").querySelector(`[data-k="${a.dataset.to}"]`); t.scrollIntoView({ behavior: App.still ? "instant" : "smooth", block: "center" }); t.classList.remove("hit"); t.offsetWidth; t.classList.add("hit"); };
+  $("clr").onclick = () => { GRAD.items.forEach(x => delete my.done[w + x.k]); delete my.credit[w]; save(); draw(); };
+  App.seg($("who"), App.WHO, w, v => { w = v; App.who.set(v); show(v); draw(); });
+  App.seg($("year"), GRAD.years.map(y => [String(y), String(y)]), my.year, v => { my.year = v; save(); draw(); });
+  show(w, true); draw();
+  addEventListener("pageshow", e => { if (e.persisted) draw(); });
 }
 </script>
 </body>
