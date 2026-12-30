@@ -588,11 +588,13 @@ window.I18N = {
 "你想問什麼？": "What do you want to know?",
 "點一句，直接帶你到答案。": "Tap a question and go straight to the answer.",
 "一定要繳嗎": "Do I have to pay?",
-"看自己意願。認同系學會宗旨、辦完入社手續才是社員，見<1>章程第五條</1>；沒有繳就沒有社員的福利。": "It's up to you. You become a member by agreeing with our purpose and completing the joining steps, as in <1>Article 5 of the Constitution</1>. Without dues, you don't get member benefits.",
+"要不要入社看自己意願。認同系學會宗旨、辦完入社手續才是社員，見<1>章程第五條</1>；沒有繳就沒有社員的福利。": "Joining is up to you. You become a member by agreeing with our purpose and completing the joining steps, as in <1>Article 5 of the Constitution</1>. Without dues, you don't get member benefits.",
 "從這裡開始": "Start here",
 "第一次來？照這個順序看，五分鐘就懂系學會能幫你什麼。": "First time here? Follow this order and you'll know what we can do for you in five minutes.",
 "還是不知道？直接問我們": "Still not sure? Just ask us",
 "用 Instagram 私訊，中文、英文都可以。": "Message us on Instagram in Chinese or English.",
 "讓卡片跟著手機傾斜": "Let cards tilt with your phone",
-"校務規定以學校公告為準": "University announcements prevail on university rules"
+"校務規定以學校公告為準": "University announcements prevail on university rules",
+"帶我去": "Take me there",
+"用 Instagram 私訊": "Message us on Instagram"
 };

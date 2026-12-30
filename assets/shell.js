@@ -105,6 +105,13 @@ if (HTMLScriptElement.supports?.('speculationrules')) {
   document.head.append(r);
 }
 
+/* 首頁問句的運鏡換頁：App.whip(網址, 'zoom'｜'left'｜'up')，樣式在 style.css */
+const WK = 'csiesa-whip', taken = clear => { try { const v = sessionStorage.getItem(WK); if (clear) sessionStorage.removeItem(WK); return v; } catch { return null; } };
+const whip = (u, k) => { if (!still) try { sessionStorage.setItem(WK, k); } catch {} location.href = u; };
+addEventListener('pageswap', e => { const k = taken(); if (k) e.viewTransition?.types?.add(k); });
+if ('onpagereveal' in window) addEventListener('pagereveal', e => { const k = taken(true); if (k) e.viewTransition?.types?.add(k); });
+else if (taken(true) && !still) root.classList.add('whip');
+
 /* 語言選單 */
 const lg = document.querySelector(".lang"), lgb = lg.firstElementChild;
 const langs = on => { lg.classList.toggle('on', on); lgb.setAttribute('aria-expanded', on); };
@@ -224,7 +231,7 @@ function route(render) {
   go();
 }
 
-window.App = { today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still };
+window.App = { today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip };
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('i[data-ic]').forEach(x => { x.outerHTML = IC(x.dataset.ic, x.className.replace(/\bic\b/, '')); });

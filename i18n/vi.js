@@ -588,11 +588,13 @@ window.I18N = {
 "你想問什麼？": "Bạn muốn hỏi gì?",
 "點一句，直接帶你到答案。": "Chọn một câu hỏi để đến thẳng câu trả lời.",
 "一定要繳嗎": "Có bắt buộc không",
-"看自己意願。認同系學會宗旨、辦完入社手續才是社員，見<1>章程第五條</1>；沒有繳就沒有社員的福利。": "Tùy bạn. Ai tán thành tôn chỉ và làm xong thủ tục gia nhập thì là hội viên, theo <1>Điều 5 của Điều lệ</1>. Không đóng hội phí thì không có quyền lợi hội viên.",
+"要不要入社看自己意願。認同系學會宗旨、辦完入社手續才是社員，見<1>章程第五條</1>；沒有繳就沒有社員的福利。": "Tùy bạn. Ai tán thành tôn chỉ và làm xong thủ tục gia nhập thì là hội viên, theo <1>Điều 5 của Điều lệ</1>. Không đóng hội phí thì không có quyền lợi hội viên.",
 "從這裡開始": "Bắt đầu từ đây",
 "第一次來？照這個順序看，五分鐘就懂系學會能幫你什麼。": "Lần đầu đến đây? Xem theo thứ tự này, năm phút là biết hội giúp được gì cho bạn.",
 "還是不知道？直接問我們": "Vẫn chưa rõ? Cứ hỏi chúng tôi",
 "用 Instagram 私訊，中文、英文都可以。": "Nhắn Instagram bằng tiếng Trung hoặc tiếng Anh đều được.",
 "讓卡片跟著手機傾斜": "Cho thẻ nghiêng theo điện thoại",
-"校務規定以學校公告為準": "Quy định của trường theo thông báo của trường"
+"校務規定以學校公告為準": "Quy định của trường theo thông báo của trường",
+"帶我去": "Đưa tôi đến",
+"用 Instagram 私訊": "Nhắn qua Instagram"
 };

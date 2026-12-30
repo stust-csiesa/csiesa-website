@@ -505,3 +505,20 @@ html:not([lang^=zh]) .pts li{grid-template-columns:14em minmax(0,1fr)}
   .ft address{margin-top:16px}.ft address>a{margin-left:24px}.fine{font-size:11.5px}
 }
 .tg{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:2px;color:#DDD2C1;font-size:13px;text-decoration:underline;text-decoration-color:rgba(251,244,241,.4);text-underline-offset:5px}.tg .ic{width:16px;height:16px;opacity:.75}
+/* 從首頁問句換頁：快速運鏡。新舊兩頁像同一支鏡頭掃過去，底色一直都在 */
+@media (prefers-reduced-motion:no-preference){
+  html:active-view-transition-type(zoom,left,up)::view-transition{background:var(--cream)}
+  html:active-view-transition-type(zoom,left,up)::view-transition-old(root){animation:.5s cubic-bezier(.62,0,.12,1) both;mix-blend-mode:normal}
+  html:active-view-transition-type(zoom,left,up)::view-transition-new(root){animation:.5s cubic-bezier(.62,0,.12,1) both;mix-blend-mode:normal}
+  html:active-view-transition-type(zoom)::view-transition-old(root){animation-name:zo;z-index:1}html:active-view-transition-type(zoom)::view-transition-new(root){animation-name:zi}
+  html:active-view-transition-type(left)::view-transition-old(root){animation-name:lo}html:active-view-transition-type(left)::view-transition-new(root){animation-name:li}
+  html:active-view-transition-type(up)::view-transition-old(root){animation-name:uo}html:active-view-transition-type(up)::view-transition-new(root){animation-name:ui}
+  .whip main{animation:.46s cubic-bezier(.12,.8,.2,1) both wf}
+}
+@keyframes zo{55%{opacity:1}to{transform:scale(3.4);filter:blur(16px);opacity:0}}@keyframes zi{from{transform:scale(.62);filter:blur(12px)}to{filter:blur(0)}}
+@keyframes lo{50%{filter:blur(12px)}to{transform:translateX(-100%);filter:blur(4px)}}@keyframes li{from{transform:translateX(100%)}50%{filter:blur(12px)}to{filter:blur(0)}}
+@keyframes uo{50%{filter:blur(12px)}to{transform:translateY(-100%);filter:blur(4px)}}@keyframes ui{from{transform:translateY(100%)}50%{filter:blur(12px)}to{filter:blur(0)}}
+@keyframes wf{from{transform:scale(.8);filter:blur(12px);opacity:0}}
+@media (min-width:981px){.ng{flex:none}}
+@media (min-width:981px) and (max-width:1260px){html:not([lang^=zh]) .hd .wrap{gap:14px}html:not([lang^=zh]) .nav{gap:0}html:not([lang^=zh]) .nt{font-size:14.5px;padding:0 9px}html:not([lang^=zh]) .nt.on{padding:0 10px 0 8px}html:not([lang^=zh]) .nt.on .ni{margin-right:5px}}
+@media (min-width:981px) and (max-width:1120px){html:not([lang^=zh]) .nt{font-size:13.5px;padding:0 6px}html:not([lang^=zh]) .nt.on{padding:0 8px 0 7px}html:not([lang^=zh]) .brand .logo{height:36px}html:not([lang^=zh]) .lang{margin-left:-10px}}

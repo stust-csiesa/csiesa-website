@@ -588,11 +588,13 @@ window.I18N = {
 "你想問什麼？": "Mau tanya apa?",
 "點一句，直接帶你到答案。": "Ketuk satu pertanyaan untuk langsung ke jawabannya.",
 "一定要繳嗎": "Apakah wajib",
-"看自己意願。認同系學會宗旨、辦完入社手續才是社員，見<1>章程第五條</1>；沒有繳就沒有社員的福利。": "Terserah kamu. Yang setuju dengan tujuan himpunan dan menyelesaikan prosedur pendaftaran adalah anggota, sesuai <1>Pasal 5 Anggaran Dasar</1>. Tanpa iuran, tidak ada manfaat anggota.",
+"要不要入社看自己意願。認同系學會宗旨、辦完入社手續才是社員，見<1>章程第五條</1>；沒有繳就沒有社員的福利。": "Terserah kamu. Yang setuju dengan tujuan himpunan dan menyelesaikan prosedur pendaftaran adalah anggota, sesuai <1>Pasal 5 Anggaran Dasar</1>. Tanpa iuran, tidak ada manfaat anggota.",
 "從這裡開始": "Mulai dari sini",
 "第一次來？照這個順序看，五分鐘就懂系學會能幫你什麼。": "Baru pertama kali? Ikuti urutan ini dan dalam lima menit kamu tahu apa yang bisa kami bantu.",
 "還是不知道？直接問我們": "Masih bingung? Tanya kami saja",
 "用 Instagram 私訊，中文、英文都可以。": "Kirim pesan Instagram dalam bahasa Mandarin atau Inggris.",
 "讓卡片跟著手機傾斜": "Miringkan kartu mengikuti ponsel",
-"校務規定以學校公告為準": "Aturan kampus mengikuti pengumuman resmi kampus"
+"校務規定以學校公告為準": "Aturan kampus mengikuti pengumuman resmi kampus",
+"帶我去": "Bawa saya ke sana",
+"用 Instagram 私訊": "Kirim pesan Instagram"
 };

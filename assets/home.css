@@ -1,0 +1,63 @@
+/* 首頁：滿版橘點、問句、引導圖示。三個版本用 data-v 分開 */
+.hd{position:fixed;left:0;right:0;background:none}
+.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(251,244,241,.74);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);opacity:0;transition:opacity .35s}
+.hd.sc::before,.hd:has(.op)::before{opacity:1}.open .hd::before{opacity:1;background:var(--cream)}
+.hm{position:relative;height:100svh;min-height:620px;max-height:1100px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#FDF3EC,var(--cream) 82%)}
+.hm canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.gd{position:relative;display:block;width:var(--g);height:var(--g)}
+.gd svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink)}
+.qh{font-weight:700;letter-spacing:.01em;line-height:1.25}
+.go2{display:inline-flex;align-items:center;gap:8px;font-weight:700}.go2 .ar{width:22px;height:22px;transition:transform .5s var(--out)}
+@media (hover:hover){a:hover .go2 .ar{transform:translateX(6px)}}
+.qs a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;background:var(--paper);font-size:15px;line-height:1.35;white-space:nowrap;box-shadow:0 8px 24px -14px rgba(120,62,24,.5);transition:background .3s,color .3s,transform .6s var(--spring)}
+.qs a.on{background:var(--peach);font-weight:700}.qs a:active{transform:scale(.95)}
+/* 角落公告卡 */
+.nw{position:absolute;z-index:2;width:min(330px,calc(100% - 2*var(--gut)));padding:18px 20px 12px;border-radius:24px;background:var(--paper);box-shadow:0 24px 60px -30px rgba(120,62,24,.6)}
+.nw header{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.nw h2{font-size:15px;font-weight:700}
+.nw li+li{border-top:1px solid var(--hair)}.nw li a{display:block;padding:9px 0;font-size:14.5px;line-height:1.5}.nw time{display:block;font-size:12.5px;color:var(--ink2)}
+.nw li b{font-weight:400;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+
+/* A 漩渦 */
+[data-v=a] canvas{mask:linear-gradient(rgba(0,0,0,.2) 56px,#000 150px);-webkit-mask:linear-gradient(rgba(0,0,0,.2) 56px,#000 150px)}
+[data-v=a] .c{position:absolute;left:50%;top:47%;translate:-50% -50%;text-align:center;width:min(660px,50vw)}
+[data-v=a] .c>a{display:block;padding:10px}
+[data-v=a] .gd{--g:clamp(92px,11vw,150px);margin:0 auto clamp(10px,1.6vw,22px)}
+[data-v=a] .qh{font-size:clamp(29px,4.3vw,58px);display:block}[data-v=a] .go2{margin-top:14px}
+[data-v=a] .qs a{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;animation:fl 7s calc(var(--n)*-1.3s) ease-in-out infinite alternate}
+@keyframes fl{from{margin-top:-7px}to{margin-top:7px}}
+[data-v=a] .nw{left:var(--gut);bottom:28px}
+
+/* B 日出 */
+[data-v=b] .c{position:absolute;left:max(var(--gut),calc(50% - 660px + var(--gut)));top:clamp(100px,17vh,170px);width:min(620px,calc(100% - 2*var(--gut)))}
+[data-v=b] .gd{--g:clamp(76px,7.4vw,108px);margin-bottom:14px}
+[data-v=b] .rl{position:relative;height:calc(5*var(--h));--h:clamp(46px,5.4vw,70px);width:calc(100vw - var(--gut));max-width:1000px;mask:linear-gradient(transparent,#000 22%,#000 70%,transparent);-webkit-mask:linear-gradient(transparent,#000 22%,#000 70%,transparent);margin-top:-6px}
+[data-v=b] .rl a{position:absolute;left:0;top:calc(1.35*var(--h));height:var(--h);display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:clamp(28px,3.7vw,50px);font-weight:700;line-height:1.1;transform-origin:0 50%;transition:transform .8s var(--out),opacity .5s}
+[data-v=b] .rl .ar{width:.8em;height:.8em;opacity:0;transform:translateX(-14px);transition:opacity .3s,transform .6s var(--out)}
+[data-v=b] .rl .on .ar{opacity:1;transform:none}
+[data-v=b] .nw{right:max(var(--gut),calc(50% - 660px + var(--gut)));bottom:32px}
+
+/* C 輸送帶 */
+[data-v=c] .rows{position:absolute;inset:88px 0 auto;display:grid;gap:0}
+[data-v=c] .rw{height:var(--rh);display:flex;align-items:center;overflow:visible;white-space:nowrap}
+[data-v=c] .rw:nth-child(odd){mask:linear-gradient(270deg,transparent var(--cut),#000 calc(var(--cut) + 70px));-webkit-mask:linear-gradient(270deg,transparent var(--cut),#000 calc(var(--cut) + 70px))}[data-v=c] .rw:nth-child(even){mask:linear-gradient(90deg,transparent var(--cut),#000 calc(var(--cut) + 70px));-webkit-mask:linear-gradient(90deg,transparent var(--cut),#000 calc(var(--cut) + 70px))}
+[data-v=c] .tk{display:flex;flex:none;animation:mq var(--d) linear infinite;will-change:transform}[data-v=c] .rw:nth-child(even) .tk{animation-direction:reverse}
+[data-v=c] .rw:hover .tk,[data-v=c] .rw:focus-within .tk{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+[data-v=c] .tk a{display:inline-flex;align-items:center;padding:0 clamp(20px,2.6vw,44px);font-size:clamp(27px,min(4.3vw,7.2vh),64px);line-height:1.2;font-weight:250;transition:opacity .3s}
+[data-v=c] .tk a:nth-child(odd){font-weight:700}
+@media (hover:hover){[data-v=c] .rows:hover a{opacity:.32}[data-v=c] .rows a:hover{opacity:1}}
+[data-v=c] .ft2{position:absolute;left:0;right:0;bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+[data-v=c] .cu{display:flex;align-items:center;gap:22px;min-width:0}[data-v=c] .gd{--g:clamp(72px,8vw,118px);flex:none}
+[data-v=c] .cu .qh{display:block;font-size:clamp(20px,2vw,28px)}[data-v=c] .nw{position:static;flex:none}
+
+@media (max-width:760px){
+  .hm{min-height:600px}
+  .nw{left:var(--gut)!important;right:var(--gut)!important;width:auto;bottom:16px!important;padding:12px 16px 6px;border-radius:20px}.nw li a{padding:7px 0;display:flex;gap:10px;align-items:baseline;font-size:14px}.nw time{flex:none;font-size:12px}
+  .qs a{font-size:13.5px;min-height:38px;padding:7px 13px}
+  [data-v=a] .c{top:34.5%;width:88vw}[data-v=a] .go2{margin-top:8px}
+  [data-v=a] .qs{position:absolute;left:0;right:0;bottom:158px;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start;gap:9px 8px;padding:10px var(--gut) 16px;overflow-x:auto;scrollbar-width:none}[data-v=a] .qs::-webkit-scrollbar{display:none}
+  [data-v=a] .qs a{position:static;translate:none;animation:none;justify-content:center}
+  [data-v=b] .c{top:84px}[data-v=b] .rl a{gap:8px}
+  [data-v=c] .rows{top:76px}[data-v=c] .ft2{display:block;bottom:0}[data-v=c] .cu{padding:0 0 150px;gap:16px}[data-v=c] .nw{position:absolute}
+}
+@media (prefers-reduced-motion:reduce){[data-v=c] .rw{overflow-x:auto}}

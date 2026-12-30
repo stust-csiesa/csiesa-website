@@ -38,7 +38,9 @@
 
 ## 頁面
 
-`index.html` 首頁、`news.html` 公告、`events.html` 活動、`fee.html` 會費、`graduation.html` 畢業盤點、`finance.html` 財報、`about.html` 關於我們（團隊、加入）、`teams.html` 系上球隊、`goods.html` 小物、`law.html` 法規閱讀室、`labs.html` 實驗室、`certs.html` 證照、`contests.html` 比賽、`links.html` 常用連結。
+`index.html` 首頁、`news.html` 公告、`events.html` 活動、`fee.html` 會費、`graduation.html` 畢業盤點、`finance.html` 財報、`about.html` 關於我們（團隊、加入）、`teams.html` 系上球隊、`goods.html` 小物、`law.html` 法規閱讀室、`labs.html` 實驗室、`certs.html` 證照、`contests.html` 比賽、`links.html` 常用連結、`start.html` 從這裡開始。
+
+`home-a.html`、`home-b.html`、`home-c.html` 是首頁的三個預覽版本，還沒選定，搜尋引擎不收錄。程式在 `assets/home.js`，樣式在 `assets/home.css`，問句清單是檔案最上面的 `Q`。
 
 主選單（檔案裡的 `NAV`）、頁首、頁尾在 `assets/shell.js`，卡片傾斜在 `assets/tilt.js`，標誌與標誌動畫在 `assets/logo.js`，樣式在 `assets/style.css`。
 
