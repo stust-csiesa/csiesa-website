@@ -1,13 +1,32 @@
 # 南臺資工系學會官網
 
-純靜態網站，不用安裝或編譯。改完檔案推上 `main`，Vercel 就會自動更新正式網址 https://csiesa-website.vercel.app/ 。
+純靜態網站，加上一支後台用的伺服器程式，不用安裝或編譯。改完檔案推上 `main`，Vercel 就會自動更新正式網址 https://csiesa-website.vercel.app/ 。
+
+## 後台
+
+https://csiesa-website.vercel.app/admin 用系學會的 Google 帳號登入，可以新增、修改、刪除、置頂公告和活動，上傳海報與照片。按下發布約一分鐘後上線。
+
+- 草稿存在打字的那台裝置上，發布前別人看不到。
+- 刪掉的內容在「回收區」救回，最多留 50 則（`data/trash.json`）。
+- 發布等於在 `main` 加一筆 commit，改的是 `data/news.js`、`data/events.js` 和 `img/up/`。手動改這兩個檔也可以，推送前先同步 `main`。
+- 只改公告和活動。其他內容照下面的表改檔案。
+
+畫面在 `admin.html`、`assets/admin.js`、`assets/admin.css`，權限檢查和寫檔在 `api/admin.mjs`。要在 Vercel 設三個環境變數（只勾 Production，不要寫進這個公開的 repo），改完要 Redeploy：
+
+| 名稱 | 內容 |
+| --- | --- |
+| `ADMIN_EMAIL` | 唯一可以登入的 Google 帳號 |
+| `GOOGLE_CLIENT_ID` | Google 登入的用戶端編號，已授權的來源填 `https://csiesa-website.vercel.app` |
+| `GITHUB_TOKEN` | fine-grained 權杖，只選這個 repo，Contents 讀寫 |
+
+換掉 `GITHUB_TOKEN`，所有已登入的裝置都會被登出。
 
 ## 平常要改的都在 `data/`
 
 | 想做的事 | 改哪個檔 |
 | --- | --- |
-| 發公告 | `data/news.js`，在最上面加一則 |
-| 新增活動、放報名表單 | `data/events.js`，海報放 `img/` |
+| 發公告 | 用後台，或改 `data/news.js`，在最上面加一則 |
+| 新增活動、放報名表單 | 用後台，或改 `data/events.js`，海報放 `img/` |
 | 改會費、社群、地址、常用連結、畢業門檻連結 | `data/site.js` |
 | 新增比賽 | `data/contests.js`，過了截止日會自動移到「已截止」 |
 | 系上改證照清單 | `data/certs.js` |
