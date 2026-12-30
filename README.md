@@ -9,6 +9,9 @@
 | 發公告 | `data/news.js`，在最上面加一則 |
 | 新增活動、放報名表單 | `data/events.js`，海報放 `img/` |
 | 改會費、社群、地址、常用連結、畢業門檻連結 | `data/site.js` |
+| 新增比賽 | `data/contests.js`，過了截止日會自動移到「已截止」 |
+| 系上改證照清單 | `data/certs.js` |
+| 老師或實驗室異動 | `data/labs.js` |
 | 更新法規全文 | `data/laws.js` |
 
 每個檔案開頭都有欄位說明。活動的「報名中／即將舉行／已結束」照日期自動切換，不用手動改。
@@ -27,9 +30,9 @@
 
 ## 頁面
 
-`index.html` 首頁、`news.html` 公告、`events.html` 活動、`fee.html` 會費、`graduation.html` 畢業門檻、`law.html` 法規閱讀室、`links.html` 常用連結。
+`index.html` 首頁、`news.html` 公告、`events.html` 活動、`fee.html` 會費、`graduation.html` 畢業門檻、`law.html` 法規閱讀室、`labs.html` 實驗室、`certs.html` 證照、`contests.html` 比賽、`links.html` 常用連結。
 
-頁首、頁尾在 `assets/shell.js`，標誌與標誌動畫在 `assets/logo.js`，樣式在 `assets/style.css`。
+頁首、頁尾在 `assets/shell.js`，標誌與標誌動畫在 `assets/logo.js`、頁尾的玻璃標誌在 `assets/glass.js`，樣式在 `assets/style.css`。
 
 ## 本機預覽
 

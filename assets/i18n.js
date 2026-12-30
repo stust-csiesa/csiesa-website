@@ -91,11 +91,11 @@ function walk(n) {
 }
 /* 有中文沒翻到時，在內容最上面說明，並給 Google 翻譯的連結 */
 function note() {
-  const main = document.querySelector('main'), law = main?.querySelector('.ltx');
+  const main = document.querySelector('main'), law = main?.querySelector('#sheet .ltx');
   if (!main || (!law && !late) || main.querySelector('.trn')) { late = null; return; }
-  const p = document.createElement('p'), page = location.pathname.split('/').pop() || 'index.html';
+  const p = document.createElement('p');
   p.className = 'trn';
-  p.innerHTML = `<span>${t(law ? '條文只提供中文原文，以中文為準。' : '這一則還沒有翻譯。')}</span> <a class="tl" target="_blank" rel="noopener" href="https://stust--csiesa-github-io.translate.goog/csiesa-website/${page}?_x_tr_sl=zh-TW&_x_tr_tl=${lang}${location.hash}">${t('用 Google 翻譯閱讀這一頁')}</a>`;
+  p.innerHTML = `<span>${t(law ? '條文只提供中文原文，以中文為準。' : '這一則還沒有翻譯。')}</span> <a class="tl" target="_blank" rel="noopener" href="https://${location.hostname.replace(/-/g, '--').replace(/\./g, '-')}.translate.goog${location.pathname}?_x_tr_sl=zh-TW&_x_tr_tl=${lang}${location.hash}">${t('用 Google 翻譯閱讀這一頁')}</a>`;
   if (law) law.before(p); else (main.querySelector('#view') || late.closest('.wrap') || main).prepend(p);
   late = null;
 }

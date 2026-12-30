@@ -13,7 +13,7 @@ const attr = u => `href="${esc(isExt(u) ? encodeURI(decodeURI(u)) : u)}"${isExt(
 const btn = (t, u, c = '') => `<a class="btn ${c} ${isExt(u) ? 'ext' : ''}" ${attr(u)}>${esc(t)}${isExt(u) ? ext : ar}</a>`;
 const dot = d => d.replaceAll('-', '.');
 
-const NAV = [['公告', 'news.html'], ['活動', 'events.html'], ['畢業門檻', 'graduation.html'], ['法規閱讀室', 'law.html'], ['常用連結', 'links.html']];
+const NAV = [['活動', 'events.html'], ['法規', 'law.html'], ['會費', 'fee.html'], ['實驗室', 'labs.html'], ['證照', 'certs.html'], ['比賽', 'contests.html'], ['畢業門檻', 'graduation.html']];
 const here = location.pathname.split('/').pop() || 'index.html';
 const cur = u => u === here || u === here + '.html' ? ' aria-current="page"' : '';
 
@@ -22,7 +22,7 @@ document.currentScript.insertAdjacentHTML('beforebegin', `
 <header class="hd"><div class="wrap">
   <a class="brand" href="index.html" aria-label="南臺資工系學會首頁">${Logo.build('lockup')}</a>
   <button class="mbtn" aria-expanded="false" aria-controls="nav" aria-label="選單"><i></i><i></i></button>
-  <nav class="nav" id="nav" aria-label="主選單">${NAV.map(([t, u], i) => `<a href="${u}" style="--i:${i}"${cur(u)}>${t}</a>`).join('')}<a class="pay" href="fee.html" style="--i:5"${cur('fee.html')}>繳會費</a></nav>
+  <nav class="nav" id="nav" aria-label="主選單">${NAV.map(([t, u], i) => `<a href="${u}" style="--i:${i}"${cur(u)}>${t}</a>`).join('')}</nav>
   <div class="lang"><button class="lgb" type="button" aria-expanded="false" aria-controls="lgm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4.2 5.6 4.2 9S15 18.4 12 21c-3-2.6-4.2-5.6-4.2-9S9 5.6 12 3z"/></svg><span class="sr">語言</span></button>
     <div class="lgm" id="lgm"><ul>${I18n.LANGS.map(([k, n, en, code], i) => `<li style="--i:${i}"><button type="button" data-l="${k}"${k === I18n.lang ? ' aria-current="true"' : ''}><b lang="${code || k}">${n}</b>${n === en ? '' : `<small>${en}</small>`}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li>`).join('')}</ul>
       <p>機器翻譯僅供參考，以中文原文為準。<br>Machine translation, for reference only.</p></div></div>
@@ -107,7 +107,7 @@ function route(render) {
   go();
 }
 
-window.App = { esc, ar, ext, btn, attr, dot, reveal, seg, who, WHO, state, when, news, newsLi, route, still };
+window.App = { today, esc, ar, ext, btn, attr, dot, reveal, seg, who, WHO, state, when, news, newsLi, route, still };
 
 document.addEventListener('DOMContentLoaded', () => {
   /* 最後更新時間取自伺服器給的檔案時間，推上新版就會自動變 */
@@ -118,8 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="ft-g">
     <div>${Logo.build('lockup', 'mono')}
       <address>${esc(S.address)}<br>${esc(S.office)}<br><a href="${esc(S.map)}" target="_blank" rel="noopener">在地圖上看</a></address></div>
-    <nav class="ft-n" aria-label="網站地圖"><ul>${[...NAV.filter(n => n[1] !== 'law.html'), ['繳會費', 'fee.html']].map(li).join('')}</ul>
-      <ul>${[['法規閱讀室', 'law.html'], ['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']].map(li).join('')}</ul></nav>
+    <nav class="ft-n" aria-label="網站地圖"><ul>${NAV.slice(0, 5).map(li).join('')}</ul>
+      <ul>${[...NAV.slice(5), ['公告', 'news.html'], ['常用連結', 'links.html']].map(li).join('')}</ul>
+      <ul>${[['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']].map(li).join('')}</ul></nav>
     <div class="ft-s"><h2>聯絡我們</h2><p>${S.social.map(x => `<a ${attr(x.url)} aria-label="${esc(x.name)}" title="${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.icon}"/></svg></a>`).join('')}</p><small>${esc(S.socialNote)}</small></div>
   </div>
   <div class="big" aria-hidden="true">${Logo.glass()}</div>
@@ -129,20 +130,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.top .big').forEach(b => { b.innerHTML = Logo.build('mark', 'mono'); Logo.draw(b.firstElementChild, { dur: 1900 }); });
   reveal();
 
-  /* 頁尾進到畫面才畫標誌、才讓光點動；滑鼠經過時光點跟著偏一點 */
-  const ft = document.querySelector('.ft'), gl = ft.querySelector('.glass');
-  if (still || !('IntersectionObserver' in window)) return;
-  Logo.setPen(gl, 0);
-  let drawn = false;
-  new IntersectionObserver(([e]) => {
-    ft.classList.toggle('live', e.isIntersecting);
-    if (e.isIntersecting && !drawn) { drawn = true; Logo.draw(gl, { dur: 2200, delay: 150 }); setTimeout(() => ft.classList.add('lit'), 900); }
-  }, { threshold: .15 }).observe(ft);
-  ft.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const r = ft.getBoundingClientRect();
-    ft.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 14 + 'px');
-    ft.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * 9 + 'px');
-  });
+  /* 頁尾的玻璃標誌，看得到才跑 */
+  const big = document.querySelector('.ft .big'), glass = Glass.mount(big, big.closest('.ft'));
+  if (!glass) return;
+  if (still || !('IntersectionObserver' in window)) return glass.still();
+  new IntersectionObserver(([e]) => e.isIntersecting ? glass.go() : glass.stop(), { threshold: .2 }).observe(big);
 });
 })();

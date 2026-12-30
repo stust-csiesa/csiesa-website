@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>比賽｜南臺資工系學會</title>
+<meta name="description" content="適合資工系學生的比賽：程式、AI、硬體與創意競賽的報名時間和連結。">
+<meta property="og:title" content="比賽｜南臺資工系學會">
+<meta property="og:description" content="適合資工系學生的比賽：程式、AI、硬體與創意競賽的報名時間和連結。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://stust-csiesa.github.io/csiesa-website/img/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#FBF4F1">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/i18n.js"></script>
+<script src="data/site.js"></script>
+<script src="assets/logo.js"></script>
+<script src="assets/glass.js"></script>
+</head>
+<body>
+<script src="assets/shell.js"></script>
+<main id="main">
+<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>比賽</h1><p class="lead">系網公告過、適合資工系的比賽。截止日過了會自動往下移。</p></div></div>
+<section class="sec"><div class="wrap"><div class="scr"><div id="tags" role="group" aria-label="比賽類型"></div></div><div id="view"></div></div></section>
+<section class="band"><div class="wrap"><h2>要找隊友或老師？</h2><div><p>到 Discord 找人組隊，或先看哪位老師在做相關的題目。</p><div class="acts"><a class="btn ext" id="dc" target="_blank" rel="noopener">到 Discord 找隊友<svg class="ar ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a><a class="btn soft" href="labs.html">找老師<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div></div></div></section>
+</main>
+<script src="data/contests.js"></script>
+<script>
+{ const $ = id => document.getElementById(id), { esc, dot, today } = App;
+  let tag = "全部";
+  $("dc").href = SITE.social.find(s => s.name === "Discord").url;
+  const over = c => (c.close || c.date || "9999") < today;
+  const li = (c, i) => `<li class="rv" style="--i:${i % 4}"><a ${App.attr(c.url)}><div class="when">${over(c) ? "<span class=\"st end\">已截止</span>" : c.close ? `<small>報名到</small><b>${dot(c.close)}</b>` : c.date ? `<small>比賽日</small><b>${dot(c.date)}</b>` : "<small>報名時間</small><b class=\"w\">看公告</b>"}</div><div><h3>${esc(c.title)}</h3><p>${esc(c.note)}</p><small class="mt">${c.org ? `<span>${esc(c.org)}</span>` : ""}${over(c) && c.close ? `<span>報名截止 ${dot(c.close)}</span>` : ""}${c.tags.map(t => `<span class="cat">${t}</span>`).join("")}</small></div>${App.ext}</a></li>`;
+  function draw() {
+    const L = CONTESTS.filter(c => tag === "全部" || c.tags.includes(tag)), a = L.filter(c => !over(c)).sort((x, y) => (x.close || x.date || "9999").localeCompare(y.close || y.date || "9999")), b = L.filter(over).sort((x, y) => (y.close || y.date).localeCompare(x.close || x.date));
+    $("view").innerHTML = (a.length ? `<div class="sec-h"><h2>還來得及準備</h2></div><ul class="ct">${a.map(li).join("")}</ul>` : `<p class="none">這一類目前沒有還能報名的比賽。</p>`) + (b.length ? `<div class="sec-h"><h2>已截止</h2></div><p class="lead">不少比賽每年都辦，可以先看題目，明年提早準備。</p><ul class="ct past">${b.map(li).join("")}</ul>` : "");
+    App.reveal();
+  }
+  App.seg($("tags"), ["全部", ...new Set(CONTESTS.flatMap(c => c.tags))].map(t => [t, t]), tag, v => { tag = v; draw(); });
+  draw();
+}
+</script>
+</body>
+</html>
