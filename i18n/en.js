@@ -599,5 +599,9 @@ window.I18N = {
 "練球時間": "Practice",
 "聯絡": "Contact",
 "整理中": "Coming soon",
-"選課、請假、報修的入口": "Course sign-up, leave and repairs"
+"選課、請假、報修的入口": "Course sign-up, leave and repairs",
+"活動海報，可左右滑動": "Event posters, swipe sideways",
+"上一個活動": "Previous event",
+"下一個活動": "Next event",
+"有新公告": "New announcement"
 };

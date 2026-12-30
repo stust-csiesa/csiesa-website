@@ -36,6 +36,7 @@
 <script src="data/news.js"></script>
 <script>
 { const $ = id => document.getElementById(id), { esc } = App;
+  App.seenNews();
   let cat = "全部";
   App.route(id => {
     const n = NEWS.find(x => x.id === id);

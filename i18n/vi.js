@@ -599,5 +599,9 @@ window.I18N = {
 "練球時間": "Giờ tập",
 "聯絡": "Liên hệ",
 "整理中": "Đang cập nhật",
-"選課、請假、報修的入口": "Đăng ký môn, xin nghỉ, báo sửa chữa"
+"選課、請假、報修的入口": "Đăng ký môn, xin nghỉ, báo sửa chữa",
+"活動海報，可左右滑動": "Áp phích hoạt động, vuốt sang hai bên",
+"上一個活動": "Hoạt động trước",
+"下一個活動": "Hoạt động tiếp theo",
+"有新公告": "Có thông báo mới"
 };

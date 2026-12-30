@@ -217,7 +217,12 @@ function route(render) {
   go();
 }
 
-window.App = { today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip: u => visit(u, 'zoom') };
+/* 公告看過沒有，只記在這台裝置 */
+const NK = 'csiesa-news-seen';
+const unread = () => { let a = []; try { a = JSON.parse(localStorage.getItem(NK)) || []; } catch {} return window.NEWS.some(x => !a.includes(x.id)); };
+const seenNews = () => { try { localStorage.setItem(NK, JSON.stringify(window.NEWS.map(x => x.id))); } catch {} };
+
+window.App = { unread, seenNews, today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip: u => visit(u, 'zoom') };
 
 /* 每一頁的內容放上去之後要補的：圖示、同類連結、標題後面的大標誌 */
 let seen = true;

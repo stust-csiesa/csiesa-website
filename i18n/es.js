@@ -599,5 +599,9 @@ window.I18N = {
 "練球時間": "Entrenamiento",
 "聯絡": "Contacto",
 "整理中": "Próximamente",
-"選課、請假、報修的入口": "Matrícula, permisos y reparaciones"
+"選課、請假、報修的入口": "Matrícula, permisos y reparaciones",
+"活動海報，可左右滑動": "Carteles de actividades, desliza a los lados",
+"上一個活動": "Actividad anterior",
+"下一個活動": "Actividad siguiente",
+"有新公告": "Hay un aviso nuevo"
 };

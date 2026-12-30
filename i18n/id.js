@@ -599,5 +599,9 @@ window.I18N = {
 "練球時間": "Jadwal latihan",
 "聯絡": "Kontak",
 "整理中": "Segera hadir",
-"選課、請假、報修的入口": "Pilih mata kuliah, izin, lapor kerusakan"
+"選課、請假、報修的入口": "Pilih mata kuliah, izin, lapor kerusakan",
+"活動海報，可左右滑動": "Poster acara, geser ke samping",
+"上一個活動": "Acara sebelumnya",
+"下一個活動": "Acara berikutnya",
+"有新公告": "Ada pengumuman baru"
 };

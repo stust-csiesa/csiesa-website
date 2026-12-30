@@ -1,7 +1,7 @@
 /* 卡片傾斜：滑鼠碰到時依位置轉角度；手機跟著陀螺儀小幅變化，沒有陀螺儀就用按壓。
    角度依卡片大小自動縮放，大張的只動一點。要加新的卡片，把選擇器寫進 PICK。 */
 (() => {
-const PICK = '.nw,.nl li,.board,.strip .ph,.ev .ph,.evd .po,.labs li,.tms li,.tch a,.ct a,.ll a,.gate>a,.yrs a,.calc,.tally,.fcard,.dep li,.fig3 li';
+const PICK = '.nw,.nl li,.board,.evq a.on .ph,.ev .ph,.evd .po,.labs li,.tms li,.tch a,.ct a,.ll a,.gate>a,.yrs a,.calc,.tally,.fcard,.dep li,.fig3 li';
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 const touch = matchMedia('(hover:none)').matches;
 const live = new Map(); /* 卡片 → {x,y 現在, tx,ty 目標, ax,ay 最大角度} */
