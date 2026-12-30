@@ -273,7 +273,7 @@ h3{font-weight:700;font-size:17px;line-height:1.5}
 .la ol{margin-top:8px}
 .la li{display:grid;grid-template-columns:3em minmax(0,1fr)}
 .la li::before{content:attr(data-k)}
-.ltx.tr{font-family:inherit;line-height:1.8}.bar #raw .ic{width:1.2em;height:1.2em}
+.sheet .trn{margin:22px 0 0}.ltx.tr{font-family:inherit;line-height:1.8}.bar #raw .ic{width:1.2em;height:1.2em}
 .la mark{background:#F9D3B5;color:inherit;border-radius:3px;padding:0 .08em}
 .la>*{position:relative;z-index:1}
 .la.hit::before{content:"";position:absolute;inset:0 -18px;border-radius:14px;background:var(--peach);opacity:0;animation:hit 2.4s var(--io);pointer-events:none}
