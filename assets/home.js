@@ -20,7 +20,20 @@ const KEY = {
   id: ['iuran', 'Himpunan', 'kegiatan', 'kelulusan', 'Proyek', 'lomba', 'Sertifikat', 'Iuran', 'start', 'Aturan'],
   es: ['cuota', 'asociación', 'eventos', 'graduarme', 'proyecto', 'concursos', 'certificado', 'cuotas', 'start', 'reglas']
 }[I18n.lang] || [];
-const ask = i => { const t = I18n.t(Q[i][0]), k = KEY[i], p = k ? t.indexOf(k) : -1; return p < 0 ? `<b class="kw">${esc(t)}</b>` : `<span>${esc(t.slice(0, p))}</span><b class="kw">${esc(k)}</b><span>${esc(t.slice(p + k.length))}</span>`; };
+/* 日文沒有空格，這裡標出可以換行的地方 */
+const CUT = I18n.lang === 'ja' ? /(会費は|学生会って|近いうちの|卒業まで|卒業制作は|どの先生に|出られる|大会は|この|資格は|対象に|何に|何を|学生会の|ルールは|あと|必ず)/g : null;
+const wb = t => CUT ? esc(t).replace(CUT, '$1<wbr>') : esc(t);
+const ask = i => { const t = I18n.t(Q[i][0]), k = KEY[i], p = k ? t.indexOf(k) : -1; if (p < 0) return `<b class="kw">${esc(t)}</b>`; const z = t.slice(p + k.length), n = CUT && z.match(/^(は|って|の|まで)/)?.[0] || ''; return `<span>${wb(t.slice(0, p))}</span>${CUT && p ? '<wbr>' : ''}<b class="kw">${esc(k)}</b><span>${n}${n ? '<wbr>' : ''}${wb(z.slice(n.length))}</span>`; };
+/* 手機大字：十句共用一個字級。全部放得進一行就一行，不行才讓長的分成差不多長的兩行 */
+let fw = 0, fc;
+const fit = () => {
+  if (!small) { if (fw) qh.style.fontSize = ''; fw = 0; return; } if (fw === W) return; fw = W;
+  fc = document.createElement('div'); fc.className = 'fc'; fc.setAttribute('aria-hidden', 'true'); fc.innerHTML = Q.map((q, i) => `<span class="qh" translate="no">${ask(i)}</span>`).join(''); cbox.append(fc);
+  const a = [...fc.children], set = v => a.forEach(x => { x.style.fontSize = v + 'px'; }), av = qh.clientWidth - 2; let v = 38;
+  fc.classList.add('one'); set(40); v = Math.min(38, Math.floor(av / Math.max(...a.map(x => x.offsetWidth)) * 80) / 2);
+  if (v < 27) { fc.classList.remove('one'); for (v = 36; v > 22; v--) { set(v); if (a.every(x => x.offsetHeight < v * 2.7 && x.scrollWidth <= av + 2)) break; } }
+  fc.remove(); qh.style.fontSize = v + 'px';
+};
 const ar = '<svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg>';
 const mq = matchMedia('(max-width:760px)'); let small = mq.matches;
 /* 電腦版問句散在四周：[x%, y%]；手機是一排，自己慢慢往前走 */
@@ -112,13 +125,13 @@ function pick(i) {
   i = (i + Q.length) % Q.length; if (i === cur) return;
   const first = cur < 0, y0 = go2.offsetTop - cbox.offsetHeight / 2, oy = qh.offsetTop - cbox.offsetHeight / 2, og = gd.offsetTop - cbox.offsetHeight / 2;
   cbox.querySelectorAll('.gh').forEach(x => x.remove());
-  const old = first || still ? [] : [gd, qh].map((x, k) => { const c = x.cloneNode(true); c.classList.add('gh'); c.style.top = `calc(50% + ${k ? oy : og}px)`; return c; });
+  const old = first || still ? [] : [gd, qh].map((x, k) => { const c = x.cloneNode(true); c.classList.add('gh'); if (!k) c.t = x.getAnimations({ subtree: true })[0]?.currentTime; c.style.top = `calc(50% + ${k ? oy : og}px)`; return c; });
   cur = i; now.href = Q[i][1]; now.dataset.q = i; gd.innerHTML = MARK.svg(Q[i][2]); qh.innerHTML = ask(i);
   all.forEach(a => a.classList.toggle('on', +a.dataset.q === i)); pg.forEach((x, j) => x.classList.toggle('on', j === i));
   due = performance.now() + 6500; if (first) return;
   /* 圖示轉一下交棒，舊句往上退、新句從下面上來 */
   if (old.length) {
-    cbox.append(...old); const E = 'cubic-bezier(.16,1,.3,1)', out = (x, k, d) => { x.animate(k, { duration: d, easing: 'ease-in', fill: 'forwards' }).onfinish = () => x.remove(); };
+    cbox.append(...old); /* 退場的圖示停在剛剛的姿勢，不跳回起點 */ if (old[0].t) old[0].getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = old[0].t; }); const E = 'cubic-bezier(.16,1,.3,1)', out = (x, k, d) => { x.animate(k, { duration: d, easing: 'ease-in', fill: 'forwards' }).onfinish = () => x.remove(); };
     out(old[0], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'rotate(18deg) scale(.8)' }], 200); out(old[1], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-14px)' }], 170);
     gd.animate([{ opacity: 0, transform: 'rotate(-22deg) scale(.76)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 120, easing: E, fill: 'backwards' });
     qh.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 170, easing: E, fill: 'backwards' });
@@ -226,9 +239,9 @@ let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) 
   lay(); const so = new ResizeObserver(() => st.isConnected ? lay() : so.disconnect()); so.observe(st);
 }
 
-size(); slide(true); scr(); refit(); setTimeout(() => { intro = false; if (nw.isConnected) shape(); }, 1000);
-const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } size(); slide(true); scr(); refit(); wake(); }); ro.observe(cv); ro.observe($('main'));
+size(); fit(); size(); slide(true); scr(); refit(); setTimeout(() => { intro = false; if (nw.isConnected) shape(); }, 1000);
+const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } fit(); size(); slide(true); scr(); refit(); wake(); }); ro.observe(cv); ro.observe($('main'));
 setTimeout(() => { if (cv.isConnected) { size(); scr(); } }, 0);
-document.fonts?.ready.then(() => { if (!cv.isConnected) return; size(); slide(true); refit(); });
+document.fonts?.ready.then(() => { if (!cv.isConnected) return; fw = 0; fit(); size(); slide(true); refit(); });
 wake();
 })();
