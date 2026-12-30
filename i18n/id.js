@@ -603,5 +603,10 @@ window.I18N = {
 "活動海報，可左右滑動": "Poster acara, geser ke samping",
 "上一個活動": "Acara sebelumnya",
 "下一個活動": "Acara berikutnya",
-"有新公告": "Ada pengumuman baru"
+"有新公告": "Ada pengumuman baru",
+"金屬徽章設計稿": "Rancangan lencana logam",
+"金屬徽章": "Lencana logam",
+"價格": "Harga",
+"購買方式": "Cara membeli",
+"圖片是設計稿，實品照拍好後會換上。": "Gambar ini masih rancangan. Foto barang aslinya menyusul setelah difoto."
 };

@@ -603,5 +603,10 @@ window.I18N = {
 "活動海報，可左右滑動": "Carteles de actividades, desliza a los lados",
 "上一個活動": "Actividad anterior",
 "下一個活動": "Actividad siguiente",
-"有新公告": "Hay un aviso nuevo"
+"有新公告": "Hay un aviso nuevo",
+"金屬徽章設計稿": "Diseño de la insignia metálica",
+"金屬徽章": "Insignia metálica",
+"價格": "Precio",
+"購買方式": "Cómo comprar",
+"圖片是設計稿，實品照拍好後會換上。": "La imagen es el diseño. Pondremos fotos de la insignia real cuando las tengamos."
 };

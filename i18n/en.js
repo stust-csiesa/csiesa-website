@@ -603,5 +603,10 @@ window.I18N = {
 "活動海報，可左右滑動": "Event posters, swipe sideways",
 "上一個活動": "Previous event",
 "下一個活動": "Next event",
-"有新公告": "New announcement"
+"有新公告": "New announcement",
+"金屬徽章設計稿": "Metal badge design draft",
+"金屬徽章": "Metal badge",
+"價格": "Price",
+"購買方式": "How to buy",
+"圖片是設計稿，實品照拍好後會換上。": "This is the design draft. We'll add photos of the real badge once they're taken."
 };

@@ -603,5 +603,10 @@ window.I18N = {
 "活動海報，可左右滑動": "Áp phích hoạt động, vuốt sang hai bên",
 "上一個活動": "Hoạt động trước",
 "下一個活動": "Hoạt động tiếp theo",
-"有新公告": "Có thông báo mới"
+"有新公告": "Có thông báo mới",
+"金屬徽章設計稿": "Bản thiết kế huy hiệu kim loại",
+"金屬徽章": "Huy hiệu kim loại",
+"價格": "Giá",
+"購買方式": "Cách mua",
+"圖片是設計稿，實品照拍好後會換上。": "Hình là bản thiết kế. Ảnh thật sẽ được thay vào sau khi chụp."
 };
