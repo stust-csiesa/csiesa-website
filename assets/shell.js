@@ -98,19 +98,39 @@ function route(render) {
 window.App = { esc, ar, ext, btn, attr, dot, reveal, seg, who, WHO, state, when, news, newsLi, route, still };
 
 document.addEventListener('DOMContentLoaded', () => {
+  /* 最後更新時間取自伺服器給的檔案時間，推上新版就會自動變 */
+  const m = new Date(document.lastModified), upd = `${m.getFullYear()}.${pad(m.getMonth() + 1)}.${pad(m.getDate())}`;
+  const li = ([t, u]) => `<li><a href="${u}">${t}</a></li>`;
   document.body.insertAdjacentHTML('beforeend', `
-<footer class="ft"><div class="big" aria-hidden="true">${Logo.build('mark', 'mono')}</div><div class="wrap">
+<footer class="ft"><div class="wrap">
   <div class="ft-g">
     <div>${Logo.build('lockup', 'mono')}
       <address>${esc(S.address)}<br>${esc(S.office)}<br><a href="${esc(S.map)}" target="_blank" rel="noopener">在地圖上看</a></address></div>
-    <div><h2>社群</h2><ul>${S.social.map(x => `<li><a ${attr(x.url)}>${esc(x.name)}<small>${esc(x.note)}</small></a></li>`).join('')}</ul></div>
-    <div><h2>法規</h2><ul><li><a href="law.html#charter">組織章程</a></li><li><a href="law.html#org">社團組織法</a></li><li><a href="law.html#fin">財務管理辦法</a></li></ul></div>
-    <div><h2>服務</h2><ul>${[...NAV.filter(n => n[1] !== 'law.html'), ['繳會費', 'fee.html']].map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>
+    <nav class="ft-n" aria-label="網站地圖"><ul>${[...NAV.filter(n => n[1] !== 'law.html'), ['繳會費', 'fee.html']].map(li).join('')}</ul>
+      <ul>${[['法規閱讀室', 'law.html'], ['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']].map(li).join('')}</ul></nav>
+    <div class="ft-s"><h2>聯絡我們</h2><p>${S.social.map(x => `<a ${attr(x.url)} aria-label="${esc(x.name)}" title="${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.icon}"/></svg></a>`).join('')}</p><small>${esc(S.socialNote)}</small></div>
   </div>
-  <p class="fine">南臺科技大學資訊工程系學會。本站由學生自治組織維護，校務規定以學校公告為準。</p>
+  <div class="big" aria-hidden="true">${Logo.glass()}</div>
+  <div class="fine"><p>本站由學生自治組織維護，校務規定以學校公告為準。</p><p>網站內容更新到 ${upd}</p></div>
 </div></footer>`);
   /* 內頁標題後方的大標誌，進頁時畫一次 */
   document.querySelectorAll('.top .big').forEach(b => { b.innerHTML = Logo.build('mark', 'mono'); Logo.draw(b.firstElementChild, { dur: 1900 }); });
   reveal();
+
+  /* 頁尾進到畫面才畫標誌、才讓光點動；滑鼠經過時光點跟著偏一點 */
+  const ft = document.querySelector('.ft'), gl = ft.querySelector('.glass');
+  if (still || !('IntersectionObserver' in window)) return;
+  Logo.setPen(gl, 0);
+  let drawn = false;
+  new IntersectionObserver(([e]) => {
+    ft.classList.toggle('live', e.isIntersecting);
+    if (e.isIntersecting && !drawn) { drawn = true; Logo.draw(gl, { dur: 2200, delay: 150 }); setTimeout(() => ft.classList.add('lit'), 900); }
+  }, { threshold: .15 }).observe(ft);
+  ft.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = ft.getBoundingClientRect();
+    ft.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 14 + 'px');
+    ft.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * 9 + 'px');
+  });
 });
 })();

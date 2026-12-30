@@ -56,5 +56,23 @@ function draw(svg, { dur = 1500, delay = 0 } = {}) {
   };
   svg._raf = requestAnimationFrame(tick);
 }
-window.Logo = { build, draw, setPen };
+/* 頁尾的毛玻璃標誌：後面有慢慢漂的光點，標誌是四片玻璃，光點經過時在玻璃裡會散開。
+   玻璃裡的光點用放射漸層畫，不用模糊濾鏡，手機也順。 */
+const DISCS = [[104, 1262, 13], [133, 1247, 9], [152, 1268, 15], [172, 1246, 11], [119, 1284, 8]];
+function glass() {
+  const u = 'gl' + (++uid) + '-';
+  const discs = blur => DISCS.map(([x, y, r], i) => `<g class="fl fl${i}"><circle cx="${x}" cy="${y}" r="${blur ? r * 1.75 : r}" fill="${blur ? `url(#${u}b)` : `url(#${u}d)`}"/></g>`).join('');
+  const shapes = (extra) => SHAPES.map((d, i) => `<g mask="url(#${u}m${i})"><path transform="${T}" d="${d}" ${extra}/></g>`).join('');
+  const masks = PENS.map((d, i) => `<mask id="${u}m${i}" maskUnits="userSpaceOnUse" x="80" y="1228" width="110" height="60"><path class="pen" pathLength="1" transform="${T}" d="${d}" fill="none" stroke="#fff" stroke-width="86" stroke-dasharray="1 1.2"/></mask>`).join('');
+  return `<svg class="glass" viewBox="85.4 1235 91.6 46.8" aria-hidden="true"><defs>${masks}
+    <clipPath id="${u}c">${SHAPES.map(d => `<path transform="${T}" d="${d}"/>`).join('')}</clipPath>
+    <linearGradient id="${u}d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF4F1" stop-opacity=".2"/><stop offset="1" stop-color="#FBF4F1" stop-opacity=".03"/></linearGradient>
+    <radialGradient id="${u}b"><stop offset="0" stop-color="#FBF4F1" stop-opacity=".42"/><stop offset=".45" stop-color="#FBF4F1" stop-opacity=".2"/><stop offset="1" stop-color="#FBF4F1" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${u}s" gradientUnits="userSpaceOnUse" x1="190" y1="240" x2="640" y2="520"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".4" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs>
+    <g class="pl">${discs(false)}</g>
+    ${shapes('fill="#4B4029"')}
+    <g clip-path="url(#${u}c)"><g class="pl gin">${discs(true)}</g></g>
+    ${shapes(`fill="#fff" fill-opacity=".045" stroke="url(#${u}s)" stroke-width="2.4"`)}</svg>`;
+}
+window.Logo = { build, draw, setPen, glass };
 })();

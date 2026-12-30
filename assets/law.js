@@ -51,7 +51,7 @@ function search(label) {
   size(0);
 }
 function find(label, pattern) {
-  $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === label));
+  $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === label));
   if (!label) { rx = null; read(); return; }
   rx = new RegExp(pattern || esc(label).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
   search(label);
@@ -71,10 +71,10 @@ function go(first) {
   t.scrollIntoView({ behavior: first || App.still ? 'auto' : 'smooth', block: 'start' });
   if (n) { t.classList.remove('hit'); t.offsetWidth; t.classList.add('hit'); }
 }
-$('chips').innerHTML = TOPICS.map(([t]) => `<button type="button" aria-pressed="false">${t}</button>`).join('');
+$('chips').innerHTML = TOPICS.map(([t]) => `<button type="button" data-k="${t}" aria-pressed="false">${t}</button>`).join('');
 $('chips').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  const on = b.getAttribute('aria-pressed') === 'true', t = TOPICS.find(x => x[0] === b.textContent);
+  const on = b.getAttribute('aria-pressed') === 'true', t = TOPICS.find(x => x[0] === b.dataset.k);
   $('q').value = on ? '' : t[0];
   on ? find('') : find(t[0], t[1]);
 };

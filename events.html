@@ -42,7 +42,7 @@
     document.title = "活動｜南臺資工系學會";
     const live = EVENTS.filter(x => state(x).k !== "end").sort((a, b) => a.start.localeCompare(b.start)), past = EVENTS.filter(x => state(x).k === "end").sort((a, b) => b.start.localeCompare(a.start));
     const card = (x, i) => `<a class="ev rv" style="--i:${i % 4}" href="#${esc(x.id)}"><div class="ph"${x.id === last ? " style=\"view-transition-name:poster\"" : ""}><img src="${esc(x.poster)}" alt="${esc(x.title)}海報"></div><h3>${esc(x.title)}</h3><p>${when(x)}<br>${esc(x.place)}</p>${chip(x)}</a>`;
-    $("view").innerHTML = (live.length ? `<div class="sec-h"><h2>近期活動</h2></div><div class="evs" style="margin-bottom:clamp(60px,8vw,110px)">${live.map(card).join("")}</div>` : `<p class="none">目前沒有開放報名的活動。新活動會發在<a class="tl" href="news.html">公告</a>和 <a class="tl" href="${SITE.social[0].url}" target="_blank" rel="noopener">Instagram</a>。</p>`) + `<div class="sec-h"><h2>活動回顧</h2></div><div class="evs">${past.map(card).join("")}</div>`;
+    $("view").innerHTML = (live.length ? `<div class="sec-h"><h2>近期活動</h2></div><div class="evs" style="margin-bottom:clamp(60px,8vw,110px)">${live.map(card).join("")}</div>` : `<p class="none" data-t>目前沒有開放報名的活動。新活動會發在<a class="tl" href="news.html">公告</a>和 <a class="tl" href="${SITE.social[0].url}" target="_blank" rel="noopener">Instagram</a>。</p>`) + `<div class="sec-h"><h2>活動回顧</h2></div><div class="evs">${past.map(card).join("")}</div>`;
   });
 }
 </script>
