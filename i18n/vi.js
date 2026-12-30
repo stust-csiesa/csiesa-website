@@ -632,7 +632,6 @@ window.I18N = {
 "線上登記還沒開通。": "Chưa mở đăng ký trực tuyến.",
 "線上查詢還沒開放，請先私訊系學會。": "Chưa mở tra cứu trực tuyến. Hãy nhắn cho hội.",
 "帶證明正本到 C103 給財務部看一眼就好，不用上傳。我們只記減多少，不記原因。": "Chỉ cần cho Ban Tài chính xem bản gốc tại C103, không phải tải lên. Hội chỉ ghi mức giảm, không ghi lý do.",
-"減免一次算一學期，下學期再申請一次就好。": "Mỗi lần giảm tính cho một học kỳ. Học kỳ sau đăng ký lại là được.",
 "登記後帶證明到 C103，核對完就完成。": "Đăng ký xong, mang giấy tờ đến C103. Kiểm tra xong là hoàn tất.",
 "登記免繳": "Đăng ký miễn phí",
 "{0}免繳，權利跟繳費的社員一樣。": "{0}: miễn phí, quyền lợi như hội viên có đóng phí.",
@@ -726,5 +725,6 @@ window.I18N = {
 "系統沒有回應，請稍後再試。": "Hệ thống không phản hồi. Hãy thử lại sau.",
 "在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Chọn gói ở trang hội phí để xem số tiền. Nếu thuộc diện giảm phí, chọn diện của bạn là số tiền đổi ngay.",
 "{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "Từ {0} đến {1} người cùng một giá. Đủ {2} người thì mỗi người {3} Đài tệ.",
-"第 {0} 位的學號（選填）": "Mã số sinh viên người thứ {0} (không bắt buộc)"
+"第 {0} 位的學號（選填）": "Mã số sinh viên người thứ {0} (không bắt buộc)",
+"減免用在個人方案，一學期、一年、永久都可以選。": "Mức giảm áp dụng cho gói cá nhân: một học kỳ, một năm hoặc trọn đời đều được."
 };

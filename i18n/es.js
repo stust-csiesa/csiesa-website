@@ -632,7 +632,6 @@ window.I18N = {
 "線上登記還沒開通。": "El registro en línea aún no está abierto.",
 "線上查詢還沒開放，請先私訊系學會。": "La consulta en línea aún no está abierta. Escríbenos.",
 "帶證明正本到 C103 給財務部看一眼就好，不用上傳。我們只記減多少，不記原因。": "Basta con enseñar el original al Departamento de Finanzas en C103, sin subir nada. Solo anotamos la reducción, nunca el motivo.",
-"減免一次算一學期，下學期再申請一次就好。": "La reducción vale para un semestre. El próximo, vuelve a solicitarla.",
 "登記後帶證明到 C103，核對完就完成。": "Tras registrarte, trae el documento a C103. En cuanto lo revisemos, listo.",
 "登記免繳": "Registrarme sin pagar",
 "{0}免繳，權利跟繳費的社員一樣。": "{0}: gratis, con los mismos derechos que quien paga.",
@@ -726,5 +725,6 @@ window.I18N = {
 "系統沒有回應，請稍後再試。": "El sistema no responde. Inténtalo en un momento.",
 "在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Elige una modalidad en la página de cuotas para ver el importe. Si tienes derecho a reducción, selecciónala y el importe cambia al momento.",
 "{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "De {0} a {1} personas, mismo precio. Con {2}, NT${3} cada una.",
-"第 {0} 位的學號（選填）": "Número de la persona {0} (opcional)"
+"第 {0} 位的學號（選填）": "Número de la persona {0} (opcional)",
+"減免用在個人方案，一學期、一年、永久都可以選。": "La reducción vale para la cuota individual: un semestre, un año o vitalicia."
 };

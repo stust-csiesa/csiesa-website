@@ -632,7 +632,6 @@ window.I18N = {
 "線上登記還沒開通。": "Online registration isn't open yet.",
 "線上查詢還沒開放，請先私訊系學會。": "Online lookup isn't open yet. Please message us.",
 "帶證明正本到 C103 給財務部看一眼就好，不用上傳。我們只記減多少，不記原因。": "Just show the original document to the Finance Department at C103. No upload. We record only the amount, never the reason.",
-"減免一次算一學期，下學期再申請一次就好。": "A reduction covers one semester. Just apply again next semester.",
 "登記後帶證明到 C103，核對完就完成。": "After registering, bring your document to C103. Once it's checked, you're done.",
 "登記免繳": "Register, nothing to pay",
 "{0}免繳，權利跟繳費的社員一樣。": "{0}: nothing to pay, with the same rights as paying members.",
@@ -726,5 +725,6 @@ window.I18N = {
 "系統沒有回應，請稍後再試。": "No response from the system. Try again shortly.",
 "在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Choose a plan on the dues page to see the price. If you qualify for a reduction, select it and the price changes at once.",
 "{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "Same price for {0} to {1} people. With {2}, it's NT${3} each.",
-"第 {0} 位的學號（選填）": "Student ID, person {0} (optional)"
+"第 {0} 位的學號（選填）": "Student ID, person {0} (optional)",
+"減免用在個人方案，一學期、一年、永久都可以選。": "Reductions apply to the individual plan: one semester, one year or lifetime."
 };

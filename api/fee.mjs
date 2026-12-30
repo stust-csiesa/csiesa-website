@@ -46,7 +46,6 @@ const OPS = {
     const size = Number(b.size), off = b.off === null ? null : Number(b.off);
     if (![0, 1, 2].includes(size) || !(off === 0 || FEE.cuts.some(c => c[2] === off))) bad('方案不對，請重新選一次。');
     const q = FEE.quote(b.who, b.plan, size, off); if (!q) bad('方案不對，請重新選一次。');
-    if (off === null && (b.plan !== 'term' || size)) bad('方案不對，請重新選一次。');
     if (q.due !== (b.due ?? null)) throw new Fail(409, 'price', '會費剛剛更新了，請重新整理，確認新的金額。');
     const mates = (Array.isArray(b.mates) ? b.mates.slice(0, 20) : []).map(sid), [lo, hi] = [[0, 0], [1, 1], FEE.group.map(n => n - 1)][size];
     if (mates.length < lo || mates.length > hi) bad('同行同學的學號還沒填完。');
