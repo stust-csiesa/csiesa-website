@@ -15,7 +15,7 @@ const btn = (t, u, c = '') => `<a class="btn ${c} ${isExt(u) ? 'ext' : ''}" ${at
 const cpb = t => `<button class="cp" type="button" aria-label="${esc(I18n.t(t))}" title="${esc(I18n.t(t))}">${IC('content_copy')}</button>`;
 document.addEventListener('click', async e => {
   const b = e.target.closest('.cp'); if (!b) return;
-  const la = b.closest('.la'), s = la ? [la.querySelector('.no').textContent, ...[...la.querySelectorAll(':scope > div')].map(x => x.innerText.trim())].join('\n') : b.parentElement.textContent.trim();
+  const la = b.closest('.la'), s = la ? [la.querySelector('.no').textContent, ...[...la.querySelectorAll(':scope > div')].map(x => x.innerText.trim())].join('\n') : b.previousElementSibling.textContent.trim();
   try { await navigator.clipboard.writeText(s); } catch { return; }
   b.classList.add('ok'); b.innerHTML = IC('check'); if (!still) b.firstElementChild.animate([{ transform: 'scale(.3)' }, { transform: 'scale(1.25)', offset: .6 }, { transform: 'none' }], 420);
   setTimeout(() => { b.classList.remove('ok'); b.innerHTML = IC('content_copy'); }, 1600);
@@ -205,22 +205,25 @@ document.addEventListener('DOMContentLoaded', () => {
   /* 最後更新時間取自伺服器給的檔案時間，推上新版就會自動變 */
   const m = new Date(document.lastModified), upd = `${m.getFullYear()}.${pad(m.getMonth() + 1)}.${pad(m.getDate())}`;
   const li = ([t, u]) => `<li><a href="${u}">${t}</a></li>`;
+  /* 頁尾卡片：[標題, 圖示, [[名稱, 網址], …]] */
+  const FT = [
+    ['活動資訊', 'event', [['活動', 'events.html'], ['公告', 'news.html']]],
+    ['畢業門檻', 'school', [['畢業門檻', 'graduation.html'], ['證照', 'certs.html'], ['實驗室', 'labs.html'], ['比賽', 'contests.html']]],
+    ['公開資訊', 'folder_open', [['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']]],
+    ['支持我們', 'favorite', [['繳會費', 'fee.html'], ['常用連結', 'links.html']]]
+  ];
   document.body.insertAdjacentHTML('beforeend', `
 <footer class="ft"><div class="wrap">
-  <div class="ft-g">
-    <div>${Logo.build('lockup', 'mono')}
-      <address><span>${IC('location_on')}<span>${esc(S.address)} ${cpb('複製地址')}</span></span><span>${IC('meeting_room')}<span>${esc(S.office)}</span></span><span>${IC('map')}<a href="${esc(S.map)}" target="_blank" rel="noopener">在地圖上看</a></span></address></div>
-    <nav class="ft-n" aria-label="網站地圖"><ul>${NAV.slice(0, 5).map(li).join('')}</ul>
-      <ul>${[...NAV.slice(5), ['公告', 'news.html'], ['常用連結', 'links.html']].map(li).join('')}</ul>
-      <ul>${[['組織章程', 'law.html#charter'], ['社團組織法', 'law.html#org'], ['財務管理辦法', 'law.html#fin']].map(li).join('')}</ul></nav>
-    <div class="ft-s"><h2>聯絡我們</h2><p>${S.social.map(x => `<a ${attr(x.url)} aria-label="${esc(x.name)}" title="${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.icon}"/></svg><span><b>${esc(x.name)}</b></span></a>`).join('')}</p><small>${esc(S.socialNote)}</small></div>
-  </div>
+  <div class="ft-t">${Logo.build('lockup', 'mono')}<p class="ft-s">${S.social.map(x => `<a ${attr(x.url)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.icon}"/></svg>${esc(x.name)}</a>`).join('')}</p></div>
+  <nav class="ft-g" aria-label="網站地圖">${FT.map(([n, ic, l], i) => `<section><h2><button type="button" aria-expanded="false" aria-controls="ft${i}">${IC(ic)}<span>${n}</span>${IC('keyboard_arrow_down')}</button></h2><div id="ft${i}"><ul>${l.map(li).join('')}</ul></div></section>`).join('')}</nav>
+  <address><span>${IC('location_on')}${esc(S.address)}　${esc(S.office)}</span>${cpb('複製地址')}<a href="${esc(S.map)}" target="_blank" rel="noopener">在地圖上看</a></address>
   <div class="fine"><p>本站由學生自治組織維護，校務規定以學校公告為準。</p><p>網站內容更新到 ${upd}</p></div>
 </div></footer>`);
-  /* 社群：滑到哪個，反白膠囊就換到哪個並展開名稱 */
-  const soc = document.querySelector('.ft-s p'), on = a => [...soc.children].forEach(x => x.classList.toggle('on', x === a));
-  on(soc.firstElementChild);
-  for (const ev of ['pointerover', 'focusin', 'pointerdown']) soc.addEventListener(ev, e => { const a = e.target.closest('a'); if (a) on(a); });
+  /* 頁尾卡片：電腦全開，手機收起來，一次開一張 */
+  const fb = [...document.querySelectorAll('.ft-g button')], mq = matchMedia('(max-width:760px)');
+  const fold = () => fb.forEach(x => { x.disabled = !mq.matches; x.setAttribute('aria-expanded', !mq.matches); });
+  fold(); mq.addEventListener('change', fold);
+  fb.forEach(x => x.addEventListener('click', () => { const o = x.getAttribute('aria-expanded') === 'true'; fb.forEach(y => y.setAttribute('aria-expanded', y === x && !o)); }));
   /* 內頁標題後方的大標誌：進站第一次才畫，之後換頁保持不動，背景才不會閃 */
   let seen = true;
   try { seen = !!sessionStorage.getItem('csiesa-in'); sessionStorage.setItem('csiesa-in', '1'); } catch {}
