@@ -6,7 +6,7 @@ import { FEE, dbUrl, settings, sql, today } from './_fee.mjs';
 
 const ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const newCode = () => Array.from({ length: 8 }, () => ABC[randomInt(ABC.length)]).join('');
-const SID = /^[0-9A-Z]{6,12}$/;
+const SID = /^[0-9A-Z]{8,12}$/;
 const sid = v => { v = String(v ?? '').trim().toUpperCase(); if (!SID.test(v)) bad('學號不對，請檢查一次。'); return v; };
 const code = v => String(v ?? '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 12);
 
@@ -48,9 +48,8 @@ const OPS = {
     const q = FEE.quote(b.who, b.plan, size, off); if (!q) bad('方案不對，請重新選一次。');
     if (off === null && (b.plan !== 'term' || size)) bad('方案不對，請重新選一次。');
     if (q.due !== (b.due ?? null)) throw new Fail(409, 'price', '會費剛剛更新了，請重新整理，確認新的金額。');
-    if (size === 2 && !s.group) bad('團購人數還沒公布，請先私訊系學會。');
-    const mates = (Array.isArray(b.mates) ? b.mates.slice(0, 60) : []).map(sid);
-    if (mates.length !== [0, 1, s.group - 1][size]) bad('同行同學的學號還沒填完。');
+    const mates = (Array.isArray(b.mates) ? b.mates.slice(0, 20) : []).map(sid), [lo, hi] = [[0, 0], [1, 1], FEE.group.map(n => n - 1)][size];
+    if (mates.length < lo || mates.length > hi) bad('同行同學的學號還沒填完。');
     if (new Set([id, ...mates]).size !== mates.length + 1) bad('學號重複了，每個人只能填一次。');
     await limit(req, 'j', 200);
     for (let i = 0; ; i++) {
@@ -75,7 +74,7 @@ export async function GET() {
   if (!dbUrl()) return json({ ready: false });
   try {
     const s = await settings();
-    return json({ ready: true, today: today(), term: s.term, start: s.start, until: s.until, open: s.open, group: s.group, cash: s.cash });
+    return json({ ready: true, today: today(), term: s.term, start: s.start, until: s.until, open: s.open, cash: s.cash });
   } catch (e) { return fail(e); }
 }
 export async function POST(req) {

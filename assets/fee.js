@@ -40,7 +40,7 @@
     const half = P.term[0] * 2 - P.year[0];
     say($('why'), ask ? '財務部會看你的狀況個別核定，核定前不用付錢。' : c ? (q.due ? `${c[1]}減 ${c[2]}%，少繳 ${saved} 元。` : `${c[1]}免繳，權利跟繳費的社員一樣。`)
       : st.size === 1 ? `平均一人 ${q.due / 2} 元，比個人方案少 ${P[st.plan][0] - q.due / 2} 元。`
-      : st.size === 2 ? (S.group ? `${S.group} 人一團，平均一人約 ${Math.ceil(q.due / S.group)} 元。` : '這是整團的價格，成團人數請先私訊系學會。')
+      : st.size === 2 ? `${FEE.group[0]} 到 ${FEE.group[1]} 人同價，湊滿 ${FEE.group[1]} 人平均一人 ${q.due / FEE.group[1]} 元。`
       : st.plan === 'year' ? `比分兩學期繳省 ${half} 元。` : st.plan === 'life' ? '繳一次就好，之後每學期辦返社登記。' : '只繳這一學期。');
     const get = [['event', '參加收費活動有折扣'], ['local_mall', '買系學會商品有折扣'], ...(st.plan === 'term' ? [] : [['apparel', '第二學期起送一件系服']])];
     swap($('get'), () => $('get').innerHTML = get.map(([i, t]) => `<li data-k="${i}">${IC(i)}<span>${t}</span></li>`).join(''));
@@ -62,7 +62,7 @@
   $('b2').innerHTML = `<div class="fis"><label class="fi"><span>姓名</span><input id="fn" autocomplete="name" maxlength="60"></label><label class="fi"><span>學號</span><input id="fi" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"></label></div><div id="mates"></div><input class="hp" id="web" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="fe" id="e2" role="alert"></p><p class="fine2">姓名和學號只用來核對會費、開繳費證明，由系學會財務部保管，不會公開。想查看、更正或刪除，私訊系學會就可以。</p>${next()}`;
 
   const brief = i => i === 0 ? name(App.WHO, st.who) + (cut() ? `，${cut()[1]}` : '') : i === 1 ? `${name(PLAN, st.plan)}，${name(PPL, String(st.size))}` : i === 2 ? $('fi').value.trim().toUpperCase() : '';
-  const can = () => S.ready && S.open && (st.size < 2 || S.group);
+  const can = () => S.ready && S.open;
   function steps(go) {
     if (go !== undefined) { st.step = go; st.far = Math.max(st.far, go); }
     [...$('fs').children].forEach((li, i) => {
@@ -77,7 +77,7 @@
   /* 不能線上登記的時候，在要填資料的地方直接說原因和下一步 */
   function gate() {
     let g = $('gate2');
-    const why = can() ? '' : S.wait ? '讀取中…' : S.fail ? S.fail : !S.ready || (S.ready && !S.start) ? '線上登記還沒開放。先私訊系學會，會有人幫你登記。' : !S.open ? (S.today < S.start ? `${day(S.start)} 開始登記，到時候再回來。` : '這學期的繳費期限過了，下學期開學後四週內再來。') : '成團人數還沒公布。先私訊系學會，或改選個人、雙人。';
+    const why = can() ? '' : S.wait ? '讀取中…' : S.fail ? S.fail : !S.ready || (S.ready && !S.start) ? '線上登記還沒開放。先私訊系學會，會有人幫你登記。' : S.today < S.start ? `${day(S.start)} 開始登記，到時候再回來。` : '這學期的繳費期限過了，下學期開學後四週內再來。';
     $('b2').parentElement.parentElement.parentElement.classList.toggle('shut', !!why);
     [...$('b2').children].forEach(x => { if (x.id !== 'gate2') x.hidden = !!why || (x.id === 'mates' && !x.childElementCount); });
     if (!g) { $('b2').insertAdjacentHTML('afterbegin', '<div id="gate2"></div>'); g = $('gate2'); }
@@ -100,11 +100,11 @@
     mates(); pay(); ticket(); steps(); scene();
   }
   function mates() {
-    const n = st.size === 1 ? 1 : st.size === 2 ? Math.max(0, (S.group || 1) - 1) : 0, box = $('mates');
+    const n = st.size === 1 ? 1 : st.size === 2 ? FEE.group[1] - 1 : 0, box = $('mates');
     if (box.childElementCount && box.dataset.n === String(n)) return;
     const old = [...box.querySelectorAll('input')].map(x => x.value);
     box.dataset.n = n; box.hidden = !n;
-    box.innerHTML = n ? `<h3>一起繳的同學</h3><div class="fis">${Array.from({ length: n }, (_, i) => `<label class="fi"><span>第 ${i + 2} 位的學號</span><input data-m autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="${esc(old[i] || '')}"></label>`).join('')}</div>` : '';
+    box.innerHTML = n ? `<h3>一起繳的同學</h3><div class="fis">${Array.from({ length: n }, (_, i) => `<label class="fi"><span>第 ${i + 2} 位的學號${st.size === 2 && i + 2 > FEE.group[0] ? '（選填）' : ''}</span><input data-m autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" value="${esc(old[i] || '')}"></label>`).join('')}</div>` : '';
   }
   function pay() {
     const q = quote(), free = q.due === 0, ask = q.due === null;
@@ -113,9 +113,9 @@
       <p class="fe" id="e3" role="alert"></p><button type="button" class="btn" id="send">${free ? '登記免繳' : ask ? '登記，再跟財務部聊' : `登記，應繳 ${q.due} 元`}</button>`;
     $('send').onclick = send;
   }
-  const SID = /^[0-9A-Z]{6,12}$/, up = x => x.value.trim().toUpperCase();
+  const SID = /^[0-9A-Z]{8,12}$/, up = x => x.value.trim().toUpperCase();
   function check() {
-    const all = [$('fn'), $('fi'), ...$('mates').querySelectorAll('input')], bad = all.map((x, i) => i ? !SID.test(up(x)) : !x.value.trim());
+    const must = st.size === 2 ? FEE.group[0] + 1 : 3, all = [$('fn'), $('fi'), ...$('mates').querySelectorAll('input')].filter((x, i) => i < must || x.value.trim()), bad = all.map((x, i) => i ? !SID.test(up(x)) : !x.value.trim());
     all.forEach((x, i) => x.setAttribute('aria-invalid', bad[i]));
     const ids = all.slice(1).map(up), dup = new Set(ids).size !== ids.length;
     $('e2').textContent = bad[0] ? '請填姓名。' : bad.some(Boolean) ? '學號不對，請檢查一次。' : dup ? '學號重複了，每個人只能填一次。' : '';
@@ -141,7 +141,7 @@
     if (!check()) { steps(2); return; }
     busy = true; const b = $('send'), t = b.textContent; b.disabled = true; b.textContent = '登記中…'; $('e3').textContent = '';
     try {
-      const r = await api({ op: 'join', key: sendKey, who: st.who, plan: st.plan, size: st.size, off: off(), due: quote().due, name: $('fn').value, sid: up($('fi')), mates: [...$('mates').querySelectorAll('input')].map(up), web: $('web').value });
+      const r = await api({ op: 'join', key: sendKey, who: st.who, plan: st.plan, size: st.size, off: off(), due: quote().due, name: $('fn').value, sid: up($('fi')), mates: [...$('mates').querySelectorAll('input')].map(up).filter(Boolean), web: $('web').value });
       sendKey = crypto.randomUUID?.() || String(Math.random()).slice(2) + Date.now() + 'xxxxxxxx';
       if (!$('done')) { keep(r.order); return; }
       card(r, true);
@@ -224,7 +224,6 @@
       w.innerHTML = IC(S.open ? 'timer' : 'event_busy') + `<span>${S.open ? (left ? `還有 ${left} 天，${day(S.until)} 截止` : '今天是最後一天') : S.today < S.start ? `${day(S.start)} 開始登記` : '這學期已經截止'}</span>`;
       w.hidden = false;
     }
-    if (S.group) { $('mates').dataset.n = ''; }
     show();
     if (S.ready && mine[0]) { try { const r = await api({ op: 'find', ...mine[0] }); if ($('done') && $('pay') && !$('pay').hidden && st.far === 0 && r.order.term === S.term && r.order.status !== 'void') card(r); } catch {} }
   })();

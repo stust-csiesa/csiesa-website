@@ -630,9 +630,6 @@ window.I18N = {
 "線上登記還沒開放。先私訊系學會，會有人幫你登記。": "Chưa mở đăng ký trực tuyến. Hãy nhắn cho hội, sẽ có người đăng ký giúp bạn.",
 "線上登記還沒開通。": "Chưa mở đăng ký trực tuyến.",
 "線上查詢還沒開放，請先私訊系學會。": "Chưa mở tra cứu trực tuyến. Hãy nhắn cho hội.",
-"成團人數還沒公布。先私訊系學會，或改選個人、雙人。": "Chưa công bố số người của gói nhóm. Hãy nhắn cho hội, hoặc chọn gói cá nhân hay hai người.",
-"團購人數還沒公布，請先私訊系學會。": "Chưa công bố số người của gói nhóm. Hãy nhắn cho hội.",
-"這是整團的價格，成團人數請先私訊系學會。": "Giá cho cả nhóm. Hãy nhắn cho hội để hỏi số người.",
 "帶證明正本到 C103 給財務部看一眼就好，不用上傳。我們只記減多少，不記原因。": "Chỉ cần cho Ban Tài chính xem bản gốc tại C103, không phải tải lên. Hội chỉ ghi mức giảm, không ghi lý do.",
 "減免一次算一學期，下學期再申請一次就好。": "Mỗi lần giảm tính cho một học kỳ. Học kỳ sau đăng ký lại là được.",
 "登記後帶證明到 C103，核對完就完成。": "Đăng ký xong, mang giấy tờ đến C103. Kiểm tra xong là hoàn tất.",
@@ -649,7 +646,6 @@ window.I18N = {
 "一起繳的同學": "Bạn cùng đóng",
 "第 {0} 位的學號": "Mã số sinh viên người thứ {0}",
 "一個人登記、一次付清，填好同行同學的學號就行。": "Một người đăng ký và đóng cho cả nhóm, chỉ cần điền mã số sinh viên của các bạn.",
-"{0} 人一團，平均一人約 {1} 元。": "Nhóm {0} người, trung bình khoảng {1} Đài tệ mỗi người.",
 "讀滿五年分開繳要 {0} 元，永久省 {1} 元。": "Đóng riêng đủ năm năm là {0} Đài tệ, gói trọn đời tiết kiệm {1} Đài tệ.",
 "繳一次就好，之後每學期辦返社登記。": "Đóng một lần, sau đó mỗi học kỳ ghi danh lại.",
 "讀滿四年分開繳也是 {0} 元。已經不是大一的話，一年一年繳比較省。": "Đóng riêng bốn năm cũng là {0} Đài tệ. Nếu không còn là năm nhất, đóng từng năm sẽ rẻ hơn.",
@@ -727,5 +723,7 @@ window.I18N = {
 "後台出了點問題，請稍後再試。": "Đã có lỗi. Hãy thử lại sau.",
 "網路斷了，請連上後再試一次。": "Mất kết nối mạng. Hãy kết nối lại rồi thử.",
 "系統沒有回應，請稍後再試。": "Hệ thống không phản hồi. Hãy thử lại sau.",
-"在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Chọn gói ở trang hội phí để xem số tiền. Nếu thuộc diện giảm phí, chọn diện của bạn là số tiền đổi ngay."
+"在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Chọn gói ở trang hội phí để xem số tiền. Nếu thuộc diện giảm phí, chọn diện của bạn là số tiền đổi ngay.",
+"{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "Từ {0} đến {1} người cùng một giá. Đủ {2} người thì mỗi người {3} Đài tệ.",
+"第 {0} 位的學號（選填）": "Mã số sinh viên người thứ {0} (không bắt buộc)"
 };

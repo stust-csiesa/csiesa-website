@@ -47,7 +47,6 @@ const OPS = {
   async settings({ s }) {
     const v = { ...BLANK };
     if (s?.start || s?.until) { v.start = date(s.start); v.until = date(s.until); if (v.until < v.start) bad('截止日比開始日早。'); }
-    if (s?.group) { v.group = num(s.group, 60, '團購人數'); if (v.group < 3) bad('團購至少 3 個人。'); }
     v.cash = text(s?.cash, 120);
     await sql(`insert into fee_settings (k, v) values ('main', $1) on conflict (k) do update set v = excluded.v`, [v]);
     return { settings: await settings() };

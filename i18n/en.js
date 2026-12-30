@@ -630,9 +630,6 @@ window.I18N = {
 "線上登記還沒開放。先私訊系學會，會有人幫你登記。": "Online registration isn't open yet. Message us and someone will register you.",
 "線上登記還沒開通。": "Online registration isn't open yet.",
 "線上查詢還沒開放，請先私訊系學會。": "Online lookup isn't open yet. Please message us.",
-"成團人數還沒公布。先私訊系學會，或改選個人、雙人。": "The group size hasn't been announced. Message us, or choose individual or pair.",
-"團購人數還沒公布，請先私訊系學會。": "The group size hasn't been announced. Please message us.",
-"這是整團的價格，成團人數請先私訊系學會。": "Price for the whole group. Message us for the group size.",
 "帶證明正本到 C103 給財務部看一眼就好，不用上傳。我們只記減多少，不記原因。": "Just show the original document to the Finance Department at C103. No upload. We record only the amount, never the reason.",
 "減免一次算一學期，下學期再申請一次就好。": "A reduction covers one semester. Just apply again next semester.",
 "登記後帶證明到 C103，核對完就完成。": "After registering, bring your document to C103. Once it's checked, you're done.",
@@ -649,7 +646,6 @@ window.I18N = {
 "一起繳的同學": "Paying with",
 "第 {0} 位的學號": "Student ID, person {0}",
 "一個人登記、一次付清，填好同行同學的學號就行。": "One person registers and pays for everyone. Just enter the others' student IDs.",
-"{0} 人一團，平均一人約 {1} 元。": "Groups of {0}, about NT${1} each.",
 "讀滿五年分開繳要 {0} 元，永久省 {1} 元。": "Paying yearly for five years costs NT${0}. Lifetime saves NT${1}.",
 "繳一次就好，之後每學期辦返社登記。": "Pay once, then re-register each semester.",
 "讀滿四年分開繳也是 {0} 元。已經不是大一的話，一年一年繳比較省。": "Four yearly payments also come to NT${0}. If you're past your first year, paying yearly costs less.",
@@ -727,5 +723,7 @@ window.I18N = {
 "後台出了點問題，請稍後再試。": "Something went wrong. Try again shortly.",
 "網路斷了，請連上後再試一次。": "You're offline. Reconnect and try again.",
 "系統沒有回應，請稍後再試。": "No response from the system. Try again shortly.",
-"在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Choose a plan on the dues page to see the price. If you qualify for a reduction, select it and the price changes at once."
+"在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Choose a plan on the dues page to see the price. If you qualify for a reduction, select it and the price changes at once.",
+"{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "Same price for {0} to {1} people. With {2}, it's NT${3} each.",
+"第 {0} 位的學號（選填）": "Student ID, person {0} (optional)"
 };

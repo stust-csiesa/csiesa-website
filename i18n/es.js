@@ -630,9 +630,6 @@ window.I18N = {
 "線上登記還沒開放。先私訊系學會，會有人幫你登記。": "El registro en línea aún no está abierto. Escríbenos y te registramos.",
 "線上登記還沒開通。": "El registro en línea aún no está abierto.",
 "線上查詢還沒開放，請先私訊系學會。": "La consulta en línea aún no está abierta. Escríbenos.",
-"成團人數還沒公布。先私訊系學會，或改選個人、雙人。": "Aún no se ha anunciado el tamaño del grupo. Escríbenos o elige individual o dos personas.",
-"團購人數還沒公布，請先私訊系學會。": "Aún no se ha anunciado el tamaño del grupo. Escríbenos.",
-"這是整團的價格，成團人數請先私訊系學會。": "Precio de todo el grupo. Escríbenos para saber cuántos hacen falta.",
 "帶證明正本到 C103 給財務部看一眼就好，不用上傳。我們只記減多少，不記原因。": "Basta con enseñar el original al Departamento de Finanzas en C103, sin subir nada. Solo anotamos la reducción, nunca el motivo.",
 "減免一次算一學期，下學期再申請一次就好。": "La reducción vale para un semestre. El próximo, vuelve a solicitarla.",
 "登記後帶證明到 C103，核對完就完成。": "Tras registrarte, trae el documento a C103. En cuanto lo revisemos, listo.",
@@ -649,7 +646,6 @@ window.I18N = {
 "一起繳的同學": "Quién paga contigo",
 "第 {0} 位的學號": "Número de la persona {0}",
 "一個人登記、一次付清，填好同行同學的學號就行。": "Una persona registra y paga por todos. Solo hay que poner los números de los demás.",
-"{0} 人一團，平均一人約 {1} 元。": "Grupos de {0}, unos NT${1} por persona.",
 "讀滿五年分開繳要 {0} 元，永久省 {1} 元。": "Cinco años pagando cada año son NT${0}. La vitalicia ahorra NT${1}.",
 "繳一次就好，之後每學期辦返社登記。": "Pagas una vez y renuevas la inscripción cada semestre.",
 "讀滿四年分開繳也是 {0} 元。已經不是大一的話，一年一年繳比較省。": "Cuatro pagos anuales también suman NT${0}. Si ya no estás en primero, sale mejor pagar año a año.",
@@ -727,5 +723,7 @@ window.I18N = {
 "後台出了點問題，請稍後再試。": "Algo ha fallado. Inténtalo en un momento.",
 "網路斷了，請連上後再試一次。": "Sin conexión. Conéctate y vuelve a intentarlo.",
 "系統沒有回應，請稍後再試。": "El sistema no responde. Inténtalo en un momento.",
-"在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Elige una modalidad en la página de cuotas para ver el importe. Si tienes derecho a reducción, selecciónala y el importe cambia al momento."
+"在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Elige una modalidad en la página de cuotas para ver el importe. Si tienes derecho a reducción, selecciónala y el importe cambia al momento.",
+"{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "De {0} a {1} personas, mismo precio. Con {2}, NT${3} cada una.",
+"第 {0} 位的學號（選填）": "Número de la persona {0} (opcional)"
 };

@@ -630,9 +630,6 @@ window.I18N = {
 "線上登記還沒開放。先私訊系學會，會有人幫你登記。": "Pendaftaran online belum dibuka. Kirim pesan, nanti kami bantu daftarkan.",
 "線上登記還沒開通。": "Pendaftaran online belum dibuka.",
 "線上查詢還沒開放，請先私訊系學會。": "Pengecekan online belum dibuka. Silakan kirim pesan ke himpunan.",
-"成團人數還沒公布。先私訊系學會，或改選個人、雙人。": "Jumlah orang per rombongan belum diumumkan. Kirim pesan, atau pilih sendiri atau berdua.",
-"團購人數還沒公布，請先私訊系學會。": "Jumlah orang per rombongan belum diumumkan. Silakan kirim pesan.",
-"這是整團的價格，成團人數請先私訊系學會。": "Harga untuk seluruh rombongan. Kirim pesan untuk tahu jumlah orangnya.",
 "帶證明正本到 C103 給財務部看一眼就好，不用上傳。我們只記減多少，不記原因。": "Cukup tunjukkan dokumen asli ke Departemen Keuangan di C103, tidak perlu unggah. Kami hanya mencatat potongannya, bukan alasannya.",
 "減免一次算一學期，下學期再申請一次就好。": "Keringanan berlaku satu semester. Semester depan ajukan lagi.",
 "登記後帶證明到 C103，核對完就完成。": "Setelah daftar, bawa dokumen ke C103. Selesai begitu dicek.",
@@ -649,7 +646,6 @@ window.I18N = {
 "一起繳的同學": "Teman yang ikut",
 "第 {0} 位的學號": "NIM orang ke-{0}",
 "一個人登記、一次付清，填好同行同學的學號就行。": "Satu orang mendaftar dan membayar sekaligus. Cukup isi NIM teman-temannya.",
-"{0} 人一團，平均一人約 {1} 元。": "{0} orang per rombongan, sekitar NT${1} per orang.",
 "讀滿五年分開繳要 {0} 元，永久省 {1} 元。": "Bayar tahunan selama lima tahun NT${0}. Seumur hidup hemat NT${1}.",
 "繳一次就好，之後每學期辦返社登記。": "Bayar sekali, lalu daftar ulang tiap semester.",
 "讀滿四年分開繳也是 {0} 元。已經不是大一的話，一年一年繳比較省。": "Bayar tahunan empat tahun juga NT${0}. Kalau sudah bukan tahun pertama, bayar per tahun lebih murah.",
@@ -727,5 +723,7 @@ window.I18N = {
 "後台出了點問題，請稍後再試。": "Terjadi masalah. Coba lagi nanti.",
 "網路斷了，請連上後再試一次。": "Koneksi terputus. Sambungkan lalu coba lagi.",
 "系統沒有回應，請稍後再試。": "Sistem tidak merespons. Coba lagi nanti.",
-"在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Pilih paket di halaman iuran untuk melihat jumlahnya. Jika berhak atas keringanan, pilih kategorinya dan jumlahnya langsung berubah."
+"在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Pilih paket di halaman iuran untuk melihat jumlahnya. Jika berhak atas keringanan, pilih kategorinya dan jumlahnya langsung berubah.",
+"{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "{0} sampai {1} orang harganya sama. Kalau {2} orang, NT${3} per orang.",
+"第 {0} 位的學號（選填）": "NIM orang ke-{0} (opsional)"
 };

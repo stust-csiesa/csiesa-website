@@ -43,7 +43,7 @@ export const today = () => new Date(Date.now() + 288e5).toISOString().slice(0, 1
 /* 八月到隔年一月是第一學期 */
 export const termOf = d => { const [y, m] = d.split('-').map(Number); return m >= 8 ? `${y - 1911}-1` : m === 1 ? `${y - 1912}-1` : `${y - 1912}-2`; };
 
-export const BLANK = { start: '', until: '', group: null, cash: '' };
+export const BLANK = { start: '', until: '', cash: '' };
 export async function settings() {
   const [r] = await sql(`select v from fee_settings where k = 'main'`);
   const s = { ...BLANK, ...(r?.v || {}) }, d = today();

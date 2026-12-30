@@ -109,13 +109,13 @@ const MORE = {
 };
 function set() {
   const s = D.settings;
-  $('body').innerHTML = `<form class="fset" id="sf" novalidate><div class="two2">${field('開學日', `<input type="date" name="start" value="${s.start}">`)}${field('最後一天', `<input type="date" name="until" value="${s.until}">`, '開學後四週內')}</div>${field('團購幾個人成團', `<input type="number" inputmode="numeric" name="group" min="3" max="60" value="${s.group ?? ''}">`, '沒填的話，團購不能線上登記')}${field('收款時間', `<input name="cash" maxlength="120" value="${esc(s.cash)}" placeholder="例如：週一到週四 12:00–13:00，C103">`, '會顯示給登記完的學生')}<p class="err" id="se" role="alert"></p><div class="acts"><button class="btn" type="submit">儲存</button></div></form>`;
+  $('body').innerHTML = `<form class="fset" id="sf" novalidate><div class="two2">${field('開學日', `<input type="date" name="start" value="${s.start}">`)}${field('最後一天', `<input type="date" name="until" value="${s.until}">`, '開學後四週內')}</div>${field('收款時間', `<input name="cash" maxlength="120" value="${esc(s.cash)}" placeholder="例如：週一到週四 12:00–13:00，C103">`, '會顯示給登記完的學生')}<p class="err" id="se" role="alert"></p><div class="acts"><button class="btn" type="submit">儲存</button></div></form>`;
   const f = $('sf');
   /* 填開學日就自動帶出四週後的最後一天 */
   f.start.onchange = () => { if (f.start.value) f.until.value = new Date(Date.parse(f.start.value) + 27 * 864e5).toISOString().slice(0, 10); };
   f.onsubmit = async e => {
     e.preventDefault(); if (busy) return; busy = true; $('se').textContent = '';
-    try { await api({ op: 'settings', s: { start: f.start.value, until: f.until.value, group: f.group.value, cash: f.cash.value } }); await load(); toast('存好了，會費頁馬上照這份顯示。'); } catch (x) { if (x.code === 'login') start(); else $('se').textContent = x.message; }
+    try { await api({ op: 'settings', s: { start: f.start.value, until: f.until.value, cash: f.cash.value } }); await load(); toast('存好了，會費頁馬上照這份顯示。'); } catch (x) { if (x.code === 'login') start(); else $('se').textContent = x.message; }
     busy = false;
   };
 }
