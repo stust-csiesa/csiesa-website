@@ -592,5 +592,7 @@ window.I18N = {
 "從這裡開始": "Start here",
 "第一次來？照這個順序看，五分鐘就懂系學會能幫你什麼。": "First time here? Follow this order and you'll know what we can do for you in five minutes.",
 "還是不知道？直接問我們": "Still not sure? Just ask us",
-"用 Instagram 私訊，中文、英文都可以。": "Message us on Instagram in Chinese or English."
+"用 Instagram 私訊，中文、英文都可以。": "Message us on Instagram in Chinese or English.",
+"讓卡片跟著手機傾斜": "Let cards tilt with your phone",
+"校務規定以學校公告為準": "University announcements prevail on university rules"
 };

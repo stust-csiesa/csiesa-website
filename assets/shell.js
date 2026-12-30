@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="ft-t">${Logo.build('lockup', 'mono')}<p class="ft-s">${S.social.map(x => `<a ${attr(x.url)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.icon}"/></svg>${esc(x.name)}</a>`).join('')}</p></div>
   <nav class="ft-g" aria-label="網站地圖">${FT.map(([n, ic, l], i) => `<section><h2><button type="button" aria-expanded="false" aria-controls="ft${i}">${IC(ic)}<span>${n}</span>${IC('keyboard_arrow_down')}</button></h2><div id="ft${i}"><ul>${l.map(li).join('')}</ul></div></section>`).join('')}</nav>
   <address><span>${IC('location_on')}${esc(S.address)}　${esc(S.office)}</span>${cpb('複製地址')}<a href="${esc(S.map)}" target="_blank" rel="noopener">在地圖上看</a></address>
-  <div class="fine"><p>本站由學生自治組織維護，校務規定以學校公告為準。</p><p>網站內容更新到 ${upd}</p></div>
+  <div class="fine"><p class="col" translate="no">@Southern Taiwan University of Science and Technology. CSIE Student Association <span>${S.social.map((x, i) => `<a ${attr(x.url)}>${'①②③④⑤'[i]}${esc(x.name)}</a>`).join(" ")}</span></p><p>校務規定以學校公告為準｜網站內容更新到 ${upd}</p></div>
 </div></footer>`);
   /* 頁尾卡片：電腦全開，手機收起來，一次開一張 */
   const fb = [...document.querySelectorAll('.ft-g button')], mq = matchMedia('(max-width:760px)');
