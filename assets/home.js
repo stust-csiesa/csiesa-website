@@ -176,23 +176,36 @@ box.addEventListener('click', e => {
 addEventListener('pageshow', e => { if (e.persisted) rush = 0; });
 
 /* ── 最新公告：固定在畫面左下角，同一塊在「公告條／小鈕／卡片」之間變形。
-   寬、高、圓角都用 transition，中途反向會從當下的樣子接著走 ── */
+   只有兩個進度值：fp 是收合（0 整條、1 小鈕），手機上直接綁捲動位置；kp 是展開成卡片。
+   大小每一格自己算，不用 CSS transition：tilt.js 會改 transition-property，手機一動就會讓過場消失 ── */
 const dotn = App.unread() ? '<i class="nd" role="img" aria-label="有新公告"></i>' : '', top2 = App.news().slice(0, 2), nw = $('nw'), FK = 'csiesa-news-fold', nid = top2[0]?.id || '';
 nw.innerHTML = `<button class="nb" type="button" aria-expanded="false" aria-label="最新公告">${IC('campaign')}<b>${esc(top2[0]?.title || '最新公告')}</b>${dotn}</button><div class="nc"><header><h2>最新公告${dotn}</h2><a class="tl" href="news.html">全部公告</a><button class="nf" type="button" aria-label="收合公告">${IC('chevron_left')}</button></header><ul>${top2.map(x => `<li><a href="news.html#${esc(x.id)}"><time datetime="${x.date}">${dot(x.date)}</time><b>${esc(x.title)}</b></a></li>`).join('')}</ul></div>`;
 /* 手動收合會記住，直到有新的一則公告 */
 const nb = nw.firstElementChild, nc = nw.lastElementChild; let fold = false, nopen = false; try { fold = localStorage.getItem(FK) === nid; } catch {}
 const keep = v => { fold = v; try { v ? localStorage.setItem(FK, nid) : localStorage.removeItem(FK); } catch {} };
-/* 手機剛開頁一律先露出整條，停一下再收，看得出它去了哪裡。
-   手機往下滑時網址列會收起、觸發重新量尺寸，那時不能跳過動畫，只有寬度真的變了才直接到位 */
-let intro = small, lw = 0;
-const refit = () => { const f = lw !== W; lw = W; shape(f); };
-const shape = snap => {
-  const m = nopen || (!small && !fold) ? 'card' : (intro && small) || (!fold && scrollY <= 90) ? 'bar' : 'btn', full = W - 2 * nw.offsetLeft, cw = small ? full : Math.min(330, full);
-  if (snap) nw.classList.add('snap'); nw.style.setProperty('--nw', cw + 'px');
-  nw.dataset.m = m; nb.inert = m === 'card'; nc.inert = m !== 'card'; nb.setAttribute('aria-expanded', m === 'card');
-  nw.style.width = (m === 'btn' ? 52 : cw) + 'px'; nw.style.height = (m === 'card' ? nc.offsetHeight : 52) + 'px';
-  if (snap) { void nw.offsetWidth; nw.classList.remove('snap'); }
+const REACH = 220; let fp = 0, fv = 0, kp = 0, kv = 0, nraf = 0, nl = 0, idle = 0, rest = null, finger = false, intro = small && scrollY > 0, bw = 0, ch = 0;
+const nmeas = () => { bw = W - 2 * nw.offsetLeft; const cw = small ? bw : Math.min(330, bw); nw.style.setProperty('--nw', cw + 'px'); ch = nc.offsetHeight; bw = cw; };
+const card = () => nopen || (!small && !fold);
+/* 收合的目標：手機看捲了多少（停住放手後靠到近的一端），手動收過就一直是小鈕 */
+const aim = () => !small || (fold && !intro) ? 1 : intro ? 0 : rest ?? Math.min(1, Math.max(0, scrollY / REACH));
+const ndraw = () => {
+  const e = 1 - (1 - fp) ** 1.5, k = kp, w = bw + (52 - bw) * e, S = nw.style, c = v => Math.max(0, Math.min(1, v)).toFixed(3);
+  S.width = (w + (bw - w) * k).toFixed(1) + 'px'; S.height = (52 + (ch - 52) * k).toFixed(1) + 'px'; S.borderRadius = (26 - 2 * k).toFixed(1) + 'px';
+  nb.style.opacity = c(1 - k * 2.2); nc.style.opacity = c(k * 1.8 - .8); nb.children[1].style.opacity = c(1 - fp * 1.7);
+  const d = nb.querySelector('.nd'); if (d) { d.style.right = (18 - 7 * e).toFixed(1) + 'px'; d.style.top = (22 - 11 * e).toFixed(1) + 'px'; }
 };
+/* 臨界阻尼：跟得上手指，也不會過頭 */
+const ease = (x, v, to, w, dt) => { const z = x - to, b = v + w * z, e = Math.exp(-w * dt); return [to + (z + b * dt) * e, (v - w * b * dt) * e]; };
+const nstep = t => {
+  nraf = 0; if (!nw.isConnected) return; const dt = Math.min(.034, Math.max(.001, (t - nl) / 1000)); nl = t;
+  if (small && !finger && rest == null && t - idle > 180) { const p = scrollY / REACH; if (p > 0 && p < 1) rest = Math.round(p); }
+  const a = aim(), b = +card(); [fp, fv] = ease(fp, fv, a, rest == null && small && !fold ? 13 : 7, dt); [kp, kv] = ease(kp, kv, b, 9, dt);
+  const done = Math.abs(fp - a) + Math.abs(kp - b) + Math.abs(fv) + Math.abs(kv) < .004; if (done) { fp = a; kp = b; fv = kv = 0; }
+  ndraw(); if (!done || (small && rest == null && a > 0 && a < 1 && !finger)) nraf = requestAnimationFrame(nstep);
+};
+const shape = () => { const c = card(); nw.dataset.m = c ? 'card' : aim() < .5 ? 'bar' : 'btn'; nb.inert = c; nc.inert = !c; nb.setAttribute('aria-expanded', c); if (!nraf) { nl = performance.now(); nraf = requestAnimationFrame(nstep); } };
+const refit = () => { nmeas(); ndraw(); shape(); };
+addEventListener('touchstart', () => { finger = true; }, { passive: true }); for (const k of ['touchend', 'touchcancel']) addEventListener(k, () => { finger = false; idle = performance.now(); if (nw.isConnected) shape(); }, { passive: true });
 nb.onclick = () => { if (nw.dataset.s) return; nopen = small; keep(false); shape(); };
 nc.querySelector('.nf').onclick = () => { nopen = false; keep(true); shape(); };
 const nshut = () => { if (nopen) { nopen = false; shape(); } };
@@ -201,8 +214,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') nshut(); });
 /* 手指往左撥也能收 */
 { let x0 = 0, y0 = 0; nw.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; delete nw.dataset.s; }, { passive: true });
   nw.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (dx < -36 && Math.abs(e.changedTouches[0].clientY - y0) < 40 && nw.dataset.m !== 'btn') { nw.dataset.s = 1; setTimeout(() => delete nw.dataset.s, 400); nopen = false; keep(true); shape(); } }); }
-let deep = false;
-const scr = () => { const y = scrollY; nw.style.translate = `0 ${-Math.max(0, y + innerHeight - footY)}px`; if (y > 90 !== deep) { deep = y > 90; if (small) shape(); } wake(); };
+const scr = () => { const y = scrollY; nw.style.translate = `0 ${-Math.max(0, y + innerHeight - footY)}px`; if (small) { idle = performance.now(); rest = null; shape(); } wake(); };
 let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) > 60) { nshut(); sy = scrollY; } scr(); }, { passive: true });
 
 /* ── 活動卡：拖曳、點旁邊那張、按箭頭都會換；平順滑過去、慢慢停下，不過頭也不回彈，隨時可以打斷。
@@ -239,7 +251,7 @@ let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) 
   lay(); const so = new ResizeObserver(() => st.isConnected ? lay() : so.disconnect()); so.observe(st);
 }
 
-size(); fit(); size(); slide(true); scr(); refit(); setTimeout(() => { intro = false; if (nw.isConnected) shape(); }, 1000);
+size(); fit(); size(); slide(true); scr(); refit(); if (!small) fp = 1; if (card()) kp = 1; ndraw(); setTimeout(() => { intro = false; if (nw.isConnected) shape(); }, 900);
 const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } fit(); size(); slide(true); scr(); refit(); wake(); }); ro.observe(cv); ro.observe($('main'));
 setTimeout(() => { if (cv.isConnected) { size(); scr(); } }, 0);
 document.fonts?.ready.then(() => { if (!cv.isConnected) return; fw = 0; fit(); size(); slide(true); refit(); });
