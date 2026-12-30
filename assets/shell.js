@@ -23,6 +23,9 @@ document.currentScript.insertAdjacentHTML('beforebegin', `
   <a class="brand" href="index.html" aria-label="南臺資工系學會首頁">${Logo.build('lockup')}</a>
   <button class="mbtn" aria-expanded="false" aria-controls="nav" aria-label="選單"><i></i><i></i></button>
   <nav class="nav" id="nav" aria-label="主選單">${NAV.map(([t, u], i) => `<a href="${u}" style="--i:${i}"${cur(u)}>${t}</a>`).join('')}<a class="pay" href="fee.html" style="--i:5"${cur('fee.html')}>繳會費</a></nav>
+  <div class="lang"><button class="lgb" type="button" aria-expanded="false" aria-controls="lgm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4.2 5.6 4.2 9S15 18.4 12 21c-3-2.6-4.2-5.6-4.2-9S9 5.6 12 3z"/></svg><span class="sr">語言</span></button>
+    <div class="lgm" id="lgm"><ul>${I18n.LANGS.map(([k, n, en, code], i) => `<li style="--i:${i}"><button type="button" data-l="${k}"${k === I18n.lang ? ' aria-current="true"' : ''}><b lang="${code || k}">${n}</b>${n === en ? '' : `<small>${en}</small>`}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li>`).join('')}</ul>
+      <p>機器翻譯僅供參考，以中文原文為準。<br>Machine translation, for reference only.</p></div></div>
 </div></header>`);
 
 const brand = document.querySelector('.brand');
@@ -30,6 +33,15 @@ if (brand.matches(':hover') === false) brand.addEventListener('pointerenter', e 
 const mb = document.querySelector('.mbtn');
 const menu = on => { root.classList.toggle('open', on); mb.setAttribute('aria-expanded', on); };
 mb.onclick = () => menu(!root.classList.contains('open'));
+
+/* 語言選單 */
+const lg = document.querySelector(".lang"), lgb = lg.firstElementChild;
+const langs = on => { lg.classList.toggle('on', on); lgb.setAttribute('aria-expanded', on); };
+lgb.onclick = () => { menu(false); langs(!lg.classList.contains('on')); };
+lg.lastElementChild.onclick = e => { const b = e.target.closest('button'); if (!b) return; langs(false); if (b.dataset.l !== I18n.lang) I18n.pick(b.dataset.l); };
+document.addEventListener('pointerdown', e => { if (!lg.contains(e.target)) langs(false); });
+lg.addEventListener('focusout', e => { if (e.relatedTarget && !lg.contains(e.relatedTarget)) langs(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && lg.classList.contains('on')) { langs(false); lgb.focus(); } });
 addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('open')) { menu(false); mb.focus(); } });
 matchMedia('(min-width:981px)').addEventListener('change', () => menu(false));
 

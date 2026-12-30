@@ -15,6 +15,16 @@
 
 直接在 GitHub 網頁上改也可以：打開檔案、按鉛筆圖示、改完按 Commit changes。
 
+## 語言
+
+頁首的地球圖示可以切換八種語言。網頁和 `data/` 只寫中文，外語放在 `i18n/`，一種語言一個檔，每行左邊是中文原句、右邊是翻譯。
+
+- 新公告沒有翻譯也能發：外語版會顯示中文，並附一個 Google 翻譯的連結。
+- 要補翻譯，在 `i18n/en.js` 等檔案加一行 `"中文原句": "translation",`，左邊要和網站上的中文一模一樣。
+- 改了網站上的中文句子，`i18n/` 裡對應的左邊也要一起改。
+- 法規條文只提供中文。
+- 想直接給某個語言的連結，網址後面加 `?lang=en`（`ja`、`ko`、`vi`、`th`、`id`、`es`）。
+
 ## 頁面
 
 `index.html` 首頁、`news.html` 公告、`events.html` 活動、`fee.html` 會費、`graduation.html` 畢業門檻、`law.html` 法規閱讀室、`links.html` 常用連結。
@@ -31,4 +41,4 @@ python3 -m http.server 8000
 
 ## 字型
 
-`assets/fonts/` 是 LINE Seed TW 切片後的版本（SIL Open Font License 1.1，授權文字在同資料夾）。
+`assets/fonts/` 是 LINE Seed TW 切片後的版本（SIL Open Font License 1.1，授權文字在同資料夾）。日文、韓文、泰文用同系列的 LINE Seed，越南文用 Be Vietnam Pro，都在 `assets/fonts/i18n/`，只收了翻譯用到的字；之後新增的字會改用裝置內建字型。

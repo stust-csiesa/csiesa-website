@@ -14,6 +14,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/i18n.js"></script>
 <script src="data/site.js"></script>
 <script src="assets/logo.js"></script>
 </head>
@@ -28,7 +29,7 @@
 { const $ = id => document.getElementById(id), { esc } = App;
   const G = [...SITE.links, { group: "社群", items: SITE.social.map(s => [s.name, `${s.handle}，${s.note}`, s.url]) }];
   const draw = q => {
-    const r = G.map(g => ({ ...g, items: g.items.filter(i => !q || (g.group + i[0] + i[1]).toLowerCase().includes(q)) })).filter(g => g.items.length);
+    const r = G.map(g => ({ ...g, items: g.items.filter(i => !q || [g.group, i[0], i[1]].map(x => x + I18n.t(x)).join(" ").toLowerCase().includes(q)) })).filter(g => g.items.length);
     $("g").innerHTML = r.map((g, k) => `<section class="rv${q ? " in" : ""}" style="--i:${k % 2}"><h2>${esc(g.group)}</h2><ul class="ll">${g.items.map(([t, s, u]) => `<li><a ${App.attr(u)}><b>${esc(t)}</b><small>${esc(s)}</small>${App.ext}</a></li>`).join("")}</ul></section>`).join("");
     $("no").hidden = r.length > 0;
     App.reveal();
