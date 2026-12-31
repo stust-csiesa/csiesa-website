@@ -575,11 +575,11 @@ window.I18N = {
 "上一個活動": "Acara sebelumnya",
 "下一個活動": "Acara berikutnya",
 "有新公告": "Ada pengumuman baru",
-"金屬徽章示意圖": "Gambar 3D lencana logam",
+"金屬徽章設計稿": "Rancangan lencana logam",
 "金屬徽章": "Lencana logam",
 "價格": "Harga",
 "購買方式": "Cara membeli",
-"圖片是 3D 示意圖，實品照拍好後會換上。": "Ini gambar 3D sebagai ilustrasi. Foto aslinya akan dipasang setelah selesai difoto.",
+"圖片是設計稿，實品照拍好後會換上。": "Gambar ini masih rancangan. Foto barang aslinya menyusul setelah difoto.",
 "邊選邊看金額，選完直接登記。這裡是系學會會費，<1>學雜費請到彰化銀行繳費網</1>。": "Lihat jumlahnya sambil memilih, lalu langsung daftar. Ini iuran himpunan. <1>Uang kuliah dibayar lewat Bank Chang Hwa</1>.",
 "你的身分": "Tentang kamu",
 "符合的話可以少繳": "Kalau sesuai, iuranmu lebih murah",
@@ -760,5 +760,12 @@ window.I18N = {
 "迷因組長": "Ketua Tim Meme",
 "數位組長": "Ketua Tim Digital",
 "數位組員": "Anggota Tim Digital",
-"系議員": "Wakil jurusan di dewan mahasiswa"
+"系議員": "Wakil jurusan di dewan mahasiswa",
+"前一年": "Tahun sebelumnya",
+"後一年": "Tahun berikutnya",
+"選你入學的學年度，下載教務處的 Excel 檔。": "Pilih tahun masuk, lalu unduh file Excel dari bagian akademik.",
+"下載課程時序表": "Unduh rencana kuliah",
+"上課和請假": "Kuliah dan izin",
+"最常用": "Paling sering dipakai",
+"分類": "Kategori"
 };

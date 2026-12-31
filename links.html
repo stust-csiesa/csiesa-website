@@ -30,21 +30,33 @@
 <body>
 <script src="assets/shell.js"></script>
 <main id="main">
-<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>常用連結</h1><p class="lead">學校系統和系上資源的入口。</p>
-<label class="find"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg><input id="q" type="search" placeholder="找選課、請假、報修" aria-label="搜尋連結" autocomplete="off"></label></div></div>
-<section class="sec"><div class="wrap"><div class="lg-grid" id="g"></div><p id="no" hidden>沒有符合的連結，換個字試試。</p></div></section>
+<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>常用連結</h1><p class="lead">學校系統和系上資源的入口。</p></div></div>
+<div class="tools"><div class="wrap"><label class="find"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg><input id="q" type="search" placeholder="找選課、請假、報修" aria-label="搜尋連結" autocomplete="off"></label></div></div>
+<section class="sec"><div class="wrap">
+  <ul class="ltop" id="top6" aria-label="最常用"></ul>
+  <div class="lbar"><div class="scr"><div id="grp" role="group" aria-label="分類"></div></div></div>
+  <ul class="ll" id="g"></ul>
+  <div id="no" hidden><p>沒有符合的連結，換個字試試。</p><div class="acts" id="ask"></div></div>
+</div></section>
 </main>
 <script>
 { const $ = id => document.getElementById(id), { esc } = App;
-  const G = [...SITE.links, { group: "社群", items: SITE.social.map(s => [s.name, `${s.handle}，${s.note}`, s.url, s.icon]) }];
-  const draw = q => {
-    const r = G.map(g => ({ ...g, items: g.items.filter(i => !q || [g.group, i[0], i[1]].map(x => x + I18n.t(x)).join(" ").toLowerCase().includes(q)) })).filter(g => g.items.length);
-    App.swap($("g"), () => $("g").innerHTML = r.map((g, k) => `<section class="rv" data-k="${g.group}" style="--i:${k % 2}"><h2>${esc(g.group)}</h2><ul class="ll">${g.items.map(([t, s, u, n]) => `<li data-k="${esc(t)}"><a ${App.attr(u)}>${IC(n) || `<i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n}"/></svg></i>`}<b>${esc(t)}</b><small>${esc(s)}</small>${App.ext}</a></li>`).join("")}</ul></section>`).join(""), ":scope > section, .ll > li");
-    $("no").hidden = r.length > 0;
-    App.reveal();
+  const G = [...SITE.links, { group: "社群", icon: "forum", items: SITE.social.map(s => [s.name, `${s.handle}，${s.note}`, s.url, s.icon, "追蹤 私訊 聯絡 social"]) }];
+  const all = G.flatMap(g => g.items.map(i => [...i, g.group])), ic = n => IC(n) || `<i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n}"/></svg></i>`;
+  const li = i => `<li data-k="${esc(i[0])}"><a ${App.attr(i[2])}>${ic(i[3])}<b>${esc(i[0])}</b><small>${esc(i[1])}</small>${App.ext}</a></li>`;
+  $("top6").innerHTML = SITE.linkTop.map(n => all.find(i => i[0] === n)).filter(Boolean).map(i => `<li><a ${App.attr(i[2])}>${ic(i[3])}<b>${esc(i[0])}</b><small>${esc(i[1])}</small></a></li>`).join("");
+  let now = G[0].group, q = "";
+  const draw = () => {
+    const r = q ? all.filter(i => [i[0], i[1], i[4], i[5]].map(x => x + " " + I18n.t(x)).join(" ").toLowerCase().includes(q)) : G.find(g => g.group === now).items;
+    App.swap($("g"), () => $("g").innerHTML = r.map(li).join(""));
+    $("no").hidden = r.length > 0; $("top6").hidden = !!q;
   };
-  $("q").addEventListener("input", e => draw(e.target.value.trim().toLowerCase()));
-  draw("");
+  const tab = App.seg($("grp"), G.map(g => [g.group, g.group, g.icon]), now, v => { now = v; $("q").value = q = ""; draw(); });
+  $("ask").innerHTML = App.btn("用 Instagram 私訊", SITE.social[0].url);
+  /* 搜尋時找全部分類，所以分類鈕先放開；清空就回到剛剛那一類 */
+  $("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); tab(q ? "" : now, true); draw(); });
+  $("q").addEventListener("keydown", e => { if (e.key === "Enter") $("g").querySelector("a")?.click(); });
+  draw();
 }
 </script>
 </body>

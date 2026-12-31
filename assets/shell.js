@@ -141,6 +141,40 @@ function seg(el, opts, val, fn) {
   return set;
 }
 
+/* 會越來越多的年次、屆數：一顆欄位，左右箭頭一次換一個，數字像滾輪一樣滑過去；點開是可以捲的清單（手機從底部出來）。
+   list 由新到舊，unit 是數字後面的字。頁面捲動不會被攔，只有清單打開時才在清單裡捲 */
+function pick(el, { list, val, unit = '', label = '' }, fn) {
+  el.classList.add('pk');
+  const id = 'pk' + (pick.n = (pick.n || 0) + 1), arr = (d, t) => `<button type="button" class="pa" data-d="${d}" aria-label="${t}">${IC('chevron_left')}</button>`;
+  el.innerHTML = `${arr(1, '前一年')}<button type="button" class="pv" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}"><span class="sr">${esc(label)}</span><span class="pn"><b></b></span><span>${esc(unit)}</span>${IC('keyboard_arrow_down')}</button>${arr(-1, '後一年')}<div class="pl" hidden><div class="ps" id="${id}" role="listbox" aria-label="${esc(label)}">${list.map(v => `<button type="button" role="option" tabindex="-1" data-v="${esc(v)}"><b>${esc(v)}</b><span>${esc(unit)}</span>${IC('check')}</button>`).join('')}</div></div>`;
+  const pv = el.querySelector('.pv'), pn = el.querySelector('.pn'), pl = el.querySelector('.pl'), ps = pl.firstElementChild, op = [...ps.children], arrs = [...el.querySelectorAll('.pa')], at = () => list.indexOf(val);
+  const edge = () => { ps.classList.toggle('up', ps.scrollTop > 4); ps.classList.toggle('dn', ps.scrollTop < ps.scrollHeight - ps.clientHeight - 4); };
+  const paint = () => { op.forEach(o => o.setAttribute('aria-selected', o.dataset.v === val)); arrs[0].disabled = at() >= list.length - 1; arrs[1].disabled = at() <= 0; };
+  const set = (v, quiet) => {
+    if (v === val && pn.textContent) return; const d = list.indexOf(v) < at() ? 1 : -1, a = pn.lastElementChild, first = !a.textContent; val = v; paint();
+    if (first || still) a.textContent = v; else {
+      const b = document.createElement('b'), o = { duration: 380, easing: OUT, fill: 'both' }; b.textContent = v; [...pn.children].slice(0, -1).forEach(x => x.remove()); pn.append(b);
+      b.animate([{ transform: `translateY(${d * 100}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], o); a.setAttribute('aria-hidden', 'true'); a.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${d * -100}%)`, opacity: 0 }], o).finished.then(() => a.remove(), () => a.remove());
+    }
+    if (!quiet) fn(v);
+  };
+  const away = e => { if (!el.contains(e.target)) shut(); };
+  const shut = back => { if (pl.hidden) return; pv.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', away); if (back) pv.focus({ preventScroll: true }); if (still) { pl.hidden = true; return; } const s = matchMedia('(max-width:760px)').matches; ps.animate([{ opacity: 1, transform: 'none' }, { opacity: s ? 1 : 0, transform: s ? 'translateY(100%)' : 'translateY(-6px)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(a => { if (pv.getAttribute('aria-expanded') === 'false') pl.hidden = true; a.cancel(); }, () => {}); };
+  const open = () => { pl.hidden = false; pv.setAttribute('aria-expanded', 'true'); const c = op[at()]; ps.scrollTop = c.offsetTop - (ps.clientHeight - c.offsetHeight) / 2; edge(); c.focus({ preventScroll: true }); document.addEventListener('pointerdown', away); };
+  pv.onclick = () => pl.hidden || pv.getAttribute('aria-expanded') === 'false' ? open() : shut();
+  arrs.forEach(b => { b.onclick = () => set(list[at() + +b.dataset.d]); });
+  ps.onclick = e => { const o = e.target.closest('[data-v]'); if (o) { set(o.dataset.v); shut(true); } };
+  pl.addEventListener('click', e => { if (e.target === pl) shut(); });
+  ps.addEventListener('scroll', edge, { passive: true });
+  el.addEventListener('keydown', e => {
+    const k = e.key, i = op.indexOf(document.activeElement);
+    if (k === 'Escape') { if (!pl.hidden) { e.stopPropagation(); shut(true); } } else if (k === 'Tab' && !pl.hidden) shut();
+    else if (i < 0) { if (document.activeElement === pv && (k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); open(); } }
+    else { const n = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: op.length - 1 }[k]; if (n != null) { e.preventDefault(); op[Math.max(0, Math.min(op.length - 1, n))].focus(); } }
+  });
+  set(val, true); return set;
+}
+
 /* 換內容：留下來的項目滑到新位置，離開的淡出，新來的浮上來。項目用 data-k 認 */
 const OUT = 'cubic-bezier(.16,1,.3,1)';
 const near = r => r.bottom > -200 && r.top < innerHeight + 300;
@@ -224,7 +258,7 @@ const NK = 'csiesa-news-seen';
 const unread = () => { let a = []; try { a = JSON.parse(localStorage.getItem(NK)) || []; } catch {} return window.NEWS.some(x => !a.includes(x.id)); };
 const seenNews = () => { try { localStorage.setItem(NK, JSON.stringify(window.NEWS.map(x => x.id))); } catch {} };
 
-window.App = { mail, unread, seenNews, today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip: u => visit(u, 'zoom') };
+window.App = { mail, unread, seenNews, today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, pick, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip: u => visit(u, 'zoom') };
 
 /* 每一頁的內容放上去之後要補的：圖示、同類連結、標題後面的大標誌 */
 let seen = true;

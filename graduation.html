@@ -30,14 +30,14 @@
 <body>
 <script src="assets/shell.js"></script>
 <main id="main">
-<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>畢業盤點</h1><p class="lead">選學制和入學年度，把做完的打勾，馬上看到還差哪幾項。</p>
-<div class="gsel"><div id="who" role="group" aria-label="學制"></div><div class="scr"><div id="year" role="group" aria-label="入學學年度"></div></div></div></div></div>
+<div class="top"><div class="big" aria-hidden="true"></div><div class="wrap"><h1>畢業盤點</h1><p class="lead">選學制和入學年度，把做完的打勾，馬上看到還差哪幾項。</p></div></div>
+<div class="tools"><div class="wrap"><div class="gsel"><div id="who" role="group" aria-label="學制"></div><div id="year"></div></div></div></div>
 <section class="sec"><div class="wrap certs">
   <div class="tally" id="tally" aria-live="polite"><p id="tl">做完的項目</p><div class="pt" id="pt"></div><p id="tm"></p><ul class="left" id="left"></ul><button type="button" id="clr" hidden>清除勾選</button></div>
   <div><ul class="gl" id="gl"></ul><p class="src" id="nt"></p></div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>正式文件</h2></div><div class="gate" id="gate"></div></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>課程時序表</h2><p class="lead">點你入學的學年度，會下載教務處的 Excel 檔。</p></div><div class="yrs rv" id="yrs"></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>課程時序表</h2><p class="lead">選你入學的學年度，下載教務處的 Excel 檔。</p></div><div class="gsel rv"><div id="yr2"></div><a class="btn" id="xls"></a></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>專業證照怎麼過</h2></div><ul class="pts rv" id="pts"></ul></div></section>
 <section class="band"><div class="wrap"><h2>最後以系上審查為準</h2><div><p>這份盤點由系學會整理，勾選只記在你這台裝置上，不會送出。規定依入學年度不同，畢業前請向系辦公室或註冊組確認。</p><div class="acts"><a class="btn ext" href="https://csie.stust.edu.tw" target="_blank" rel="noopener">資工系網站<svg class="ar ext" viewBox="0 -960 960 960" aria-hidden="true"><path d="m242-246-42-42 412-412H234v-60h480v480h-60v-378L242-246Z"/></svg></a></div></div></div></section>
 </main>
@@ -48,11 +48,14 @@
     uni: [["適用對象", "110 學年度起入學的日間部四技學生。"], ["要拿多少", "系上認可證照累積 2 點以上，才能通過四年級下學期的「專業證照」0 學分必修。"], ["算哪段時間", "一年級 8 月 1 日到四年級 5 月 31 日之間取得的證照。入學前的乙級以上技術士證，要在開學兩週內登記。"], ["何時登記", "發證日起一個月內向系上登記；寒暑假取得的，開學後兩週內登記。"]],
     five: [["適用對象", "107 學年度起入學的五專學生。"], ["要拿什麼", "取得系上認可的專業證照，通過五年級下學期的「專業證照」0 學分必修。"], ["算哪段時間", "一年級 8 月 1 日到五年級 5 月 31 日之間取得的證照。"], ["何時登記", "發證日起一個月內，帶證照正本和影本到系辦公室；寒暑假取得的，開學後兩週內登記。"]]
   };
+  /* 年份都從資料來，新的一屆加進 data/grad.js、data/site.js 就會自己出現 */
+  const sheet = () => { const u = SITE.grad[w].years[my.year]; $("xls").hidden = !u; if (u) { $("xls").href = u; $("xls").target = "_blank"; $("xls").rel = "noopener"; $("xls").innerHTML = IC("download") + "下載課程時序表"; } };
+  const YRS = GRAD.years.map(String).sort((a, b) => b - a);
   function show(w, first) {
     const g = SITE.grad[w], d = w === "uni";
     const c = (u, k, t, s, b, i) => `<a class="${k}" ${App.attr(u)}>${IC(i)}<b>${t}</b><span>${s}</span><em>${b}${App.ext}</em></a>`;
     $("gate").innerHTML = c(g.rule, "o", "專業證照規定", d ? "四技要累積 2 點，這份是正式條文。" : "五專的正式條文，含登記方式。", "打開 PDF", "gavel") + c(g.list, "p", "認可證照清單", "考之前先查：這張證照系上認不認、算幾點。", "打開 PDF", "fact_check") + c(g.course, "", "教務處課程頁", "歷年課程時序，包含更早入學的學年度。", "前往教務處", "table_chart");
-    App.swap($("yrs"), () => $("yrs").innerHTML = Object.keys(g.years).sort((a, b) => b - a).map(y => `<a ${App.attr(g.years[y])}><b>${y}</b><small>學年度入學</small></a>`).join(""));
+    sheet();
     App.swap($("pts"), () => $("pts").innerHTML = PTS[w].map(([a, b], i) => `<li data-k="${w + a}"><b>${IC(["person", "workspace_premium", "date_range", "edit_calendar"][i])}${a}</b><span>${b}</span></li>`).join(""));
     if (App.still) return;
     [...$("gate").children].forEach((e, i) => e.animate([{ opacity: 0, transform: `translateY(${first ? 50 : 26}px)` }, { opacity: 1, transform: "none" }], { duration: 900, delay: i * 80, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
@@ -62,7 +65,7 @@
   const { esc } = App, KEY = "csiesa-grad", tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   let w = App.who.get(), my = { year: "", credit: {}, done: {} }, own = [];
   try { my = Object.assign(my, JSON.parse(localStorage.getItem(KEY))); } catch {}
-  if (!GRAD.years.includes(+my.year)) my.year = "114";
+  if (!GRAD.years.includes(+my.year)) my.year = YRS[0];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(my)); } catch {} };
   const mineCert = () => { try { const s = new Set((JSON.parse(localStorage.getItem("csiesa-certs")) || {})[w] || []); return CERTS[w].list.filter(c => s.has(c[0] + c[1])); } catch { return []; } };
   const list = () => GRAD.items.filter(x => x.who.includes(w) && (!x.from || +my.year >= x.from));
@@ -100,7 +103,7 @@
   $("left").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const t = $("gl").querySelector(`[data-k="${a.dataset.to}"]`); t.scrollIntoView({ behavior: App.still ? "instant" : "smooth", block: "center" }); t.classList.remove("hit"); t.offsetWidth; t.classList.add("hit"); };
   $("clr").onclick = () => { GRAD.items.forEach(x => delete my.done[w + x.k]); delete my.credit[w]; save(); draw(); };
   App.seg($("who"), App.WHO, w, v => { w = v; App.who.set(v); show(v); draw(); });
-  App.seg($("year"), GRAD.years.map(y => [String(y), String(y)]), my.year, v => { my.year = v; save(); draw(); });
+  const yp = [$("year"), $("yr2")].map((el, i, all) => App.pick(el, { list: YRS, val: my.year, unit: "學年度入學", label: "入學學年度" }, v => { my.year = v; save(); yp[1 - i](v, true); draw(); sheet(); }));
   show(w, true); draw();
   addEventListener("pageshow", e => { if (e.persisted) draw(); });
 }
