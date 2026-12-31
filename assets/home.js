@@ -163,7 +163,7 @@ box.addEventListener('focusin', e => { const a = e.target.closest('[data-q]'); i
 box.addEventListener('click', e => {
   const a = e.target.closest('[data-q]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
   e.preventDefault(); pick(+a.dataset.q); rush = performance.now(); wake();
-  setTimeout(() => App.whip(a.href), still ? 0 : 150);
+  App.whip(a.href);
 });
 addEventListener('pageshow', e => { if (e.persisted) rush = 0; });
 
@@ -256,6 +256,9 @@ document.fonts?.ready.then(() => { if (!cv.isConnected) return; fw = 0; fit(); s
    標誌一筆畫完、字升起；標誌散成一格格像素，飛過去拼成中間的圖示；漩渦同時由裡往外打開，問句和其他東西再依序出現。
    點一下、捲動或按鍵都會跳過 ── */
 const root = document.documentElement;
+/* 離開首頁：橘點往外衝；從別頁回來：漩渦由裡往外打開 */
+App.rush = () => { rush = performance.now(); wake(); };
+if (!still && document.readyState === 'complete') { reveal = 0; const t0 = performance.now(), f = t => { const p = Math.min(1, Math.max(0, (t - t0) / 1300)); reveal = 1 - (1 - p) ** 2.6; wake(); if (p < 1 && cv.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 if (root.classList.contains('intro')) opens();
 async function opens() {
   const show = () => root.classList.remove('intro');

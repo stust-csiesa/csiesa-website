@@ -796,5 +796,6 @@ window.I18N = {
 "課業與畢業": "Study and graduation",
 "系上生活": "Campus life",
 "組長": "Lead",
-"組員": "Member"
+"組員": "Member",
+"載入中": "Loading"
 };

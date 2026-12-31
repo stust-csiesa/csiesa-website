@@ -796,5 +796,6 @@ window.I18N = {
 "課業與畢業": "Kuliah dan kelulusan",
 "系上生活": "Kehidupan kampus",
 "組長": "Ketua tim",
-"組員": "Anggota"
+"組員": "Anggota",
+"載入中": "Memuat"
 };

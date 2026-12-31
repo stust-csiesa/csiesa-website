@@ -269,15 +269,16 @@ const newsLi = (n, i = 0) => `<li class="rv" data-k="${esc(n.id)}" style="--i:${
 
 /* 有列表也有單篇的頁面：網址 # 後面是代號就顯示單篇 */
 function route(render) {
-  let first = true;
-  const go = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const run = () => { render(id); reveal(); if (!first) scrollTo({ top: 0, behavior: 'instant' }); };
-    if (!first && document.startViewTransition) document.startViewTransition(run); else run();
-    first = false;
+  const id = () => decodeURIComponent(location.hash.slice(1));
+  const go = async () => {
+    if (history.state?.i == null) { ix++; keep(0); }
+    const y = history.state?.y || 0, n = ++turn, dir = id() ? 1 : -1;
+    await depart(dir); if (n !== turn) return;
+    render(id()); scrollTo({ top: y, behavior: 'instant' }); settle(); window.Field?.enter(); arrive(dir);
   };
+  routed = true; bag.push(() => { routed = false; });
   addEventListener('hashchange', go);
-  go();
+  render(id()); reveal();
 }
 
 /* 公告看過沒有，只記在這台裝置 */
@@ -285,7 +286,7 @@ const NK = 'csiesa-news-seen';
 const unread = () => { let a = []; try { a = JSON.parse(localStorage.getItem(NK)) || []; } catch {} return window.NEWS.some(x => !a.includes(x.id)); };
 const seenNews = () => { try { localStorage.setItem(NK, JSON.stringify(window.NEWS.map(x => x.id))); } catch {} };
 
-window.App = { mail, unread, seenNews, today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, pick, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip: u => visit(u, 'zoom') };
+window.App = { mail, unread, seenNews, today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, pick, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip: u => visit(u) };
 
 /* 每一頁的內容放上去之後要補的：圖示、同類連結、上方的顆粒 */
 function dress() {
@@ -325,31 +326,75 @@ for (const ev of ['pointerover', 'touchstart', 'focusin']) document.addEventList
 addEventListener('load', () => { if (!navigator.connection?.saveData) setTimeout(() => (window.requestIdleCallback || setTimeout)(async () => { for (const [u] of NAV.flatMap(g => g[2].map(x => [x[1]]))) await load(key(new URL(u, location))).catch(() => {}); }), 1200); });
 
 /* 每頁自己加在視窗上的監聽和計時器，離開時一起收掉 */
-let bag = [];
+let bag = [], routed = false;
 const own = { add: window.addEventListener, dadd: document.addEventListener, int: window.setInterval };
 const track = () => {
-  window.addEventListener = (t, f, o) => { own.add.call(window, t, f, o); bag.push(() => window.removeEventListener(t, f, o)); };
-  document.addEventListener = (t, f, o) => { own.dadd.call(document, t, f, o); bag.push(() => document.removeEventListener(t, f, o)); };
-  window.setInterval = (...a) => { const n = own.int.apply(window, a); bag.push(() => clearInterval(n)); return n; };
+  /* 共用程式（顆粒、傾斜）也在這段時間執行，它們的監聽要一直留著，不能跟著第一頁收掉 */
+  const shared = () => SHARED.test(document.currentScript?.src || '');
+  window.addEventListener = (t, f, o) => { own.add.call(window, t, f, o); if (!shared()) bag.push(() => window.removeEventListener(t, f, o)); };
+  document.addEventListener = (t, f, o) => { own.dadd.call(document, t, f, o); if (!shared()) bag.push(() => document.removeEventListener(t, f, o)); };
+  window.setInterval = (...a) => { const n = own.int.apply(window, a); if (!shared()) bag.push(() => clearInterval(n)); return n; };
 };
 const untrack = () => { window.addEventListener = own.add; delete document.addEventListener; window.setInterval = own.int; };
 
 let turn = 0, at = key(location);
 history.scrollRestoration = 'manual';
-const keep = () => { try { history.replaceState({ ...history.state, y: scrollY }, ''); } catch {} };
-let kt; addEventListener('scroll', () => { clearTimeout(kt); kt = setTimeout(keep, 120); }, { passive: true });
-async function visit(href, kind = '', back = false) {
-  const u = new URL(href, location), path = key(u), n = ++turn;
+let ix = history.state?.i ?? 0, moving = false; /* ix 是第幾步，用來分辨上一頁還是下一頁 */
+const keep = y => { if (moving) return; try { history.replaceState({ ...history.state, y: y ?? scrollY, i: history.state?.i ?? ix }, ''); } catch {} };
+let kt; addEventListener('scroll', () => { clearTimeout(kt); kt = setTimeout(() => keep(), 120); }, { passive: true });
+/* ── 過場 ── 舊內容往一邊退場、新內容從另一邊接進來；上方的底色和顆粒一直都在，顆粒直接變成下一頁的圖形。
+   方向照選單順序：往後面的頁面走向左，往前面的走向右；瀏覽器的上一頁、下一頁照先後。進出首頁是往裡、往外。 */
+const ORDER = NAV.flatMap(g => g[2].map(x => x[1].split('#')[0])), nth = p => ORDER.indexOf(p.split('/').pop());
+const LEAVE = 'cubic-bezier(.5,0,.85,.5)', ENTER = 'cubic-bezier(.16,1,.3,1)';
+/* 要動的是看得到的一塊一塊，固定在畫面上的（首頁漩渦、公告）只淡入淡出 */
+const blocks = () => { const a = []; for (const x of document.getElementById('main').children) { if (/^(SCRIPT|STYLE)$/.test(x.tagName) || x.matches('.sw,.nw')) continue; if (x.matches('.top')) a.push(...x.querySelectorAll(':scope>.wrap>*')); else a.push(x); } return a.filter(x => { const r = x.getBoundingClientRect(); return r.height && r.top < innerHeight && r.bottom > 0; }); };
+const fixed = () => [...document.querySelectorAll('#main>.sw,#main>.nw,.ft')];
+let gone = [];
+/* 退場：0.2 秒，點下去馬上開始，不等資料 */
+function depart(dir) {
+  if (gone.length) return wait(still ? 0 : 120); /* 還在退場又點了別的：接著退，不重來 */
+  const home = !!document.getElementById('home'), t = still ? 160 : home ? 300 : 200, o = { duration: t, easing: LEAVE, fill: 'forwards' }; if (home) App.rush?.();
+  gone = [...blocks().map(x => x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: still ? 'none' : x.id === 'home' ? 'scale(1.07)' : `translateX(${dir * -30}px)` }], o)), ...fixed().map(x => x.animate([{ opacity: getComputedStyle(x).opacity }, { opacity: 0 }], { ...o, easing: 'linear' }))];
+  return new Promise(r => setTimeout(r, t));
+}
+/* 進場：標題先到，下面一塊接一塊 */
+function arrive(dir) {
+  gone.forEach(a => a.cancel()); gone = []; const f = fixed().map(x => x.animate([{ opacity: 0 }, { opacity: getComputedStyle(x).opacity }], { duration: 520, delay: x.matches('.sw') ? 0 : 160, easing: 'ease-out', fill: 'backwards' }));
+  blocks().forEach((x, i) => x.animate([{ opacity: 0, transform: still ? 'none' : x.id === 'home' ? 'scale(.95)' : `translateX(${dir * 46}px)` }, { opacity: 1, transform: 'none' }], { duration: still ? 200 : 680, delay: still ? 0 : Math.min(i, 5) * 60, easing: ENTER, fill: 'backwards' }));
+  return f;
+}
+/* 整頁重新載入時也要接得起來：先淡出，新的一頁開場時淡入 */
+const hard = (href, back) => { try { sessionStorage.setItem('csiesa-fade', back ? ix : ix + 1); } catch {} if (href === location.href) location.reload(); else location.href = href; };
+let faded = null; try { faded = sessionStorage.getItem('csiesa-fade'); sessionStorage.removeItem('csiesa-fade'); } catch {}
+if (faded != null) { ix = history.state?.i ?? +faded; keep(); root.classList.add('cm'); }
+let tip = null;
+const waiting = on => {
+  if (!on) { tip?.remove(); tip = null; root.classList.remove('wt'); return; }
+  scrollTo({ top: 0, behavior: 'instant' }); window.Field?.load?.(); root.classList.add('wt');
+  tip ??= document.createElement('p'); tip.className = 'ldt'; tip.setAttribute('role', 'status'); tip.textContent = '載入中'; document.body.append(tip);
+};
+const wait = ms => new Promise(r => setTimeout(r, ms));
+/* 看得到的直接就位，下面的捲到再進場 */
+const settle = () => {
+  document.querySelectorAll('#main .rv:not(.in)').forEach(x => { if (x.getBoundingClientRect().top < innerHeight) { x.style.transition = 'none'; x.classList.add('in'); requestAnimationFrame(() => requestAnimationFrame(() => { x.style.transition = ''; })); } });
+  reveal();
+};
+async function visit(href, step = 0) {
+  const u = new URL(href, location), path = key(u), n = ++turn, back = !!step;
   if (!ours(u) || I18n.temp) { location.href = href; return; }
-  await Promise.race([fresh(), new Promise(r => setTimeout(r, 350))]);
-  if (old) { location.href = href; return; }
-  let pg; try { pg = await load(path); } catch { location.href = href; return; }
-  if (n !== turn) return;
-  if (!back) { clearTimeout(kt); keep(); }
-  const y = back ? history.state?.y || 0 : 0, main = document.getElementById('main');
+  const y = back ? history.state?.y || 0 : 0, main = document.getElementById('main'), dir = step || Math.sign(nth(path) - nth(at)) || 1;
+  if (!back) { clearTimeout(kt); keep(); } moving = true; menu(false);
+  let pg, bad = false; const got = Promise.all([load(path), Promise.race([fresh(), wait(350)])]).then(r => { pg = r[0]; }, () => { bad = true; });
+  if (path.endsWith('/index.html')) window.Field?.leave?.(still ? 160 : 200);
+  await depart(dir); if (n !== turn) return;
+  /* 退完場資料還沒到：顆粒聚成一圈轉，至少轉一下再散開，不會閃一下就沒了 */
+  if (!pg && !bad) { await Promise.race([got, wait(120)]); if (n !== turn) return; }
+  if (!pg && !bad) { waiting(true); const t = performance.now(); await Promise.race([got, wait(15000)]); if (n !== turn) return; await wait(Math.max(0, 700 - performance.now() + t)); if (n !== turn) return; }
+  if (!pg || old) { hard(u.href, back); return; }
+  waiting(false);
   const put = () => {
     bag.splice(0).forEach(f => f());
-    if (!back) history.pushState({ y: 0 }, '', u);
+    if (!back) history.pushState({ y: 0, i: ++ix }, '', u);
     at = path; locate();
     document.title = pg.doc.title;
     const d = document.querySelector('meta[name=description]'), d2 = pg.doc.querySelector('meta[name=description]'); if (d && d2) d.content = d2.content;
@@ -364,23 +409,21 @@ async function visit(href, kind = '', back = false) {
     dress();
     const to = !back && u.hash && document.getElementById(decodeURIComponent(u.hash.slice(1)));
     if (to) to.scrollIntoView({ behavior: 'instant' }); else if (back || !u.hash) scrollTo({ top: y, behavior: 'instant' });
-    /* 看得到的直接就位，下面的捲到再進場 */
-    main.querySelectorAll('.rv:not(.in)').forEach(x => { if (x.getBoundingClientRect().top < innerHeight) { x.style.transition = 'none'; x.classList.add('in'); requestAnimationFrame(() => requestAnimationFrame(() => { x.style.transition = ''; })); } });
-    reveal();
+    settle();
     main.tabIndex = -1; main.focus({ preventScroll: true });
   };
-  if (!document.startViewTransition) { put(); if (!still) { root.classList.add(kind ? 'whip' : 'fadein'); setTimeout(() => root.classList.remove('whip', 'fadein'), 500); } return; }
-  root.dataset.go = kind || 'fade';
-  const v = document.startViewTransition(put); v.ready.catch(() => {});
-  v.finished.finally(() => { if (n === turn) delete root.dataset.go; }).catch(() => {});
+  try { put(); } finally { moving = false; }
+  arrive(dir);
 }
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href]');
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !inner(a)) return;
   if (key(a) === at && a.hash) { keep(); return; } /* 同一頁的 # 交給瀏覽器 */
-  e.preventDefault(); visit(a.href);
+  e.preventDefault(); if (key(a) === at && !a.hash && !location.hash) { scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' }); menu(false); return; } visit(a.href);
 });
-own.add.call(window, 'popstate', () => { if (key(location) !== at) visit(location.href, '', true); else { const y = history.state?.y; if (y != null) setTimeout(() => scrollTo({ top: y, behavior: 'instant' }), 60); } });
+/* 從瀏覽器的快取回來時，把退場的樣子還原 */
+own.add.call(window, 'pageshow', e => { if (e.persisted) { gone.forEach(a => a.cancel()); gone = []; moving = false; waiting(false); } });
+own.add.call(window, 'popstate', () => { if (key(location) !== at) { const i = history.state?.i ?? 0, d = i < ix ? -1 : 1; ix = i; visit(location.href, d); } else { if (moving) { turn++; moving = false; ix = history.state?.i ?? ix; waiting(false); window.Field?.enter(); arrive(1); } ix = history.state?.i ?? ix; const y = history.state?.y; if (y != null && !routed) setTimeout(() => scrollTo({ top: y, behavior: 'instant' }), 60); } });
 if (history.state?.y && performance.getEntriesByType('navigation')[0]?.type !== 'navigate') own.add.call(window, 'load', () => scrollTo({ top: history.state.y, behavior: 'instant' }));
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -396,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </div></footer>`);
   dress();
   reveal();
+  if (faded != null) { root.classList.remove('cm'); arrive(1); }
 });
 track(); /* 從這裡到載入完成，是這一頁自己的程式 */
 })();

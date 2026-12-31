@@ -796,5 +796,6 @@ window.I18N = {
 "課業與畢業": "Học tập và tốt nghiệp",
 "系上生活": "Đời sống sinh viên",
 "組長": "Trưởng nhóm",
-"組員": "Thành viên"
+"組員": "Thành viên",
+"載入中": "Đang tải"
 };

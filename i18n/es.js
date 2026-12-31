@@ -796,5 +796,6 @@ window.I18N = {
 "課業與畢業": "Estudios y graduación",
 "系上生活": "Vida en el departamento",
 "組長": "Responsable",
-"組員": "Miembro"
+"組員": "Miembro",
+"載入中": "Cargando"
 };
