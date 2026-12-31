@@ -53,6 +53,8 @@ h3{font-weight:700;font-size:17px;line-height:1.5}
 .hd.sc::before,.hd:has(.op)::before,.open .hd::before{opacity:1}.open .hd::before{background:var(--cream)}
 main:not(:has(>.top:not([hidden]),>.hm,>.sw)){padding-top:76px}
 .hd .wrap{display:flex;align-items:center;gap:24px;height:76px}
+/* 頁首不跟內文對齊，標誌和選單各自靠到螢幕兩側；地球按鈕外圈有 11px 留白，往右補回來 */
+@media (min-width:981px){.hd .wrap{max-width:none;padding-inline:clamp(22px,2.4vw,48px)}.hd .lang{margin-right:-11px}}
 /* 左上角回首頁的標誌永遠靜止，換頁時也不動 */
 .brand{display:flex;align-items:center;flex:none}
 .logo .ltxt{fill:currentColor}
