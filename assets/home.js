@@ -55,27 +55,28 @@ function gl(cv, vs, fs) {
 const cv = document.createElement('canvas'); cv.className = 'sw'; cv.setAttribute('aria-hidden', 'true'); box.before(cv);
 const S = gl(cv, `
 attribute vec4 a; /* 圈的半徑、角度、這一圈的轉速、點的大小 */
-uniform vec2 V,C,P,M; uniform vec2 J; uniform float T,D,K,A,Z; uniform vec4 B[3];
+uniform vec2 V,C,P,M; uniform vec2 J; uniform float T,D,K,A,Z,I,X; uniform vec4 B[3];
 varying float s,c,o; varying vec3 h;
 void main(){
   /* J 是捲動進度：x 從問句到活動，整片轉開、散開、放平，點變大變淡；y 從活動到頁尾，再慢慢收攏、變細變深 */
   float g=1.+.34*J.x-.2*J.y;
-  float th=a.y+T*a.z+J.x*(.55+a.x*.0007)+J.y*(.4+a.x*.0004), w=.5+.5*sin(th*3.+a.x*.0135-T*1.25), q=a.x*(1.+K*1.6)*g;
+  float th=a.y+T*a.z+J.x*(.55+a.x*.0007)+J.y*(.4+a.x*.0004), w=.5+.5*sin(th*3.+a.x*.0135-T*1.25), q=a.x*(1.+K*1.6)*g*(1.-.42*(1.-I)*(1.-I));
   vec2 p=C+vec2(cos(th)*1.18,sin(th)*(.86-.16*J.x+.08*J.y))*q+M*a.x*.03;
   vec2 d=p-P; float l=length(d); if(l<150.&&l>0.) p+=d/l*sin(l/150.*3.1416)*7.;
   float f=.45+.55*smoothstep(40.,150.,p.y);
   for(int i=0;i<3;i++){ vec2 k=max(abs(p-B[i].xy)-B[i].zw,0.); float s0=smoothstep(-10.,Z,length(k)); f*=s0*s0; }
   c=a.w*(.42+.58*w*w)*(1.+.75*J.x-.85*J.y); o=f*A*min(1.,c/.6)*(1.-.12*J.x+.12*J.y); c=max(c,.6);
+  o*=1.-smoothstep(I*1.4-.4,I*1.4,a.x/X); /* 開場時由裡往外一圈圈打開 */
   h=mix(vec3(.965,.686,.416),vec3(.937,.518,.329),clamp((p.x/V.x+p.y/V.y)*.5,0.,1.));
   s=2.*c+3.; gl_PointSize=s*D; gl_Position=o<.012?vec4(3.,3.,0.,1.):vec4(p/V*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
 }`, `varying float s,c,o; varying vec3 h; void main(){ float d=length(gl_PointCoord-.5)*s, k=o*(1.-smoothstep(c-.5,c+.5,d)); gl_FragColor=vec4(h*k,k); }`);
 let W, H, DPR, cap = 2, N = 0, B0 = [0, 0, 0, 0], B1 = [0, 0, 0, 0], B2 = B1, hero = 0, footY = 1e6;
-let gap = 0, key = '';
+let gap = 0, key = '', RM = 1, reveal = 1;
 function build() {
   const r0 = small ? 122 : Math.min(330, W * .25), cy = B0[1], R = Math.hypot(W / 2 / 1.18, Math.max(cy, H + 90 - cy + hero * .12) / .86) + 20, k = [small, r0 | 0, R / 60 | 0].join(); if (k === key) return; key = k;
   gap = small ? 9.5 : 12.5; const P = [];
   for (let q = r0, i = 0; q < R; q += gap * (1 + (q - r0) / 2600), i++) { const n = Math.round(Math.PI * 2 * q / (gap * 1.1)), big = Math.min(1, .5 + (q - r0) / (R - r0) * .75) * gap * .3; for (let j = 0; j < n; j++) P.push(q, j / n * Math.PI * 2 + i * .13, .05 * (i % 2 ? 1 : .6), big); }
-  N = P.length / 4; S.buf('a', 4, new Float32Array(P));
+  RM = R; N = P.length / 4; S.buf('a', 4, new Float32Array(P));
 }
 const cbox = box.querySelector('.c'), now = box.querySelector('.now'), gd = box.querySelector('.gd'), qh = box.querySelector('.qh'), go2 = box.querySelector('.go2');
 const doc = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + scrollY + r.height / 2, r.width / 2, r.height / 2]; };
@@ -109,7 +110,7 @@ function draw(n) {
   const { g, U } = S, y = scrollY, k = rush ? Math.min(1, (n - rush) / 260) ** 2 : 0, cy = B0[1] - y * .12, e = Math.max(0, Math.min(1, (footY - y - H * .45) / (H * .5)));
   g.uniform2f(U('V'), W, H); g.uniform2f(U('C'), W / 2, cy); g.uniform2f(U('P'), px, py); g.uniform2f(U('M'), mx, my);
   g.uniform2f(U('J'), ea(jy / e0), ea((jy - e0) / (e1 - e0)));
-  g.uniform1f(U('Z'), small ? 90 : 150);
+  g.uniform1f(U('Z'), small ? 90 : 150); g.uniform1f(U('I'), reveal); g.uniform1f(U('X'), RM);
   g.uniform1f(U('T'), T); g.uniform1f(U('D'), DPR); g.uniform1f(U('K'), k); g.uniform1f(U('A'), e * (1 - .1 * Math.min(1, y / hero)));
   g.uniform4fv(U('B'), [B0[0], B0[1] - y, B0[2], B0[3], B1[0], B1[1] - y, B1[2], B1[3], B2[0], B2[1] - y, B2[2], B2[3]]);
   g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.POINTS, 0, N);
@@ -143,8 +144,8 @@ function pick(i) {
   all.forEach(a => { if (+a.dataset.q === i) glow(a); else a.classList.remove('lit'); }); tabs.forEach(x => x?.classList.remove('lit')); glow(tabs[i]);
 }
 /* 每兩秒換一句（BEAT）；滑鼠停在問句上、手指按著的時候不換 */
-let due = performance.now() + 2600, press = false;
-const auto = () => { const n = performance.now(); if (box.querySelector('[data-q]:hover') && !small) hold = n + 2500; if (n > due && !press && !document.hidden && n > hold && scrollY < innerHeight * .6 && !document.documentElement.classList.contains('open')) pick(cur + 1); };
+let due = performance.now() + 2600, press = false, opening = false;
+const auto = () => { const n = performance.now(); if (opening) return; if (box.querySelector('[data-q]:hover') && !small) hold = n + 2500; if (n > due && !press && !document.hidden && n > hold && scrollY < innerHeight * .6 && !document.documentElement.classList.contains('open')) pick(cur + 1); };
 pick(0);
 document.fonts?.load(`700 40px ${getComputedStyle(qh).fontFamily}`, Q.map(q => q[0]).join('')).catch(() => {});
 if (!still) setInterval(auto, 100);
@@ -251,5 +252,68 @@ size(); fit(); size(); scr(); refit(); fp = aim(); if (card()) kp = 1; ndraw();
 const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } fit(); size(); scr(); refit(); wake(); }); ro.observe(cv); ro.observe($('main'));
 setTimeout(() => { if (cv.isConnected) { size(); scr(); } }, 0);
 document.fonts?.ready.then(() => { if (!cv.isConnected) return; fw = 0; fit(); size(); refit(); });
+/* ── 進站開場（index.html 的 head 決定要不要播，標記是 html.intro）──
+   標誌一筆畫完、字升起；標誌散成一格格像素，飛過去拼成中間的圖示；漩渦同時由裡往外打開，問句和其他東西再依序出現。
+   點一下、捲動或按鍵都會跳過 ── */
+const root = document.documentElement;
+if (root.classList.contains('intro')) opens();
+async function opens() {
+  const show = () => root.classList.remove('intro');
+  if (!S || !PX || scrollY > 20) return show();
+  opening = true; reveal = 0;
+  const el = document.createElement('div'); el.className = 'itr'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = Logo.build('lockup') + '<canvas></canvas>'; document.body.append(el);
+  const lg = el.firstChild, cv2 = el.lastChild, x = cv2.getContext('2d'), lw = lg.getBoundingClientRect().width, u = lw / 278;
+  /* 標誌放在圖示和問句的中間，左右置中 */
+  const gr = gd.firstElementChild.getBoundingClientRect(), lx = (W - lw) / 2, ly = gr.top + gr.height * .5 - 28 * u + (small ? 20 : 30);
+  lg.style.left = lx + 'px'; lg.style.top = ly + 'px'; Logo.setPen(lg, 0);
+  let done = false; const ends = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'];
+  const finish = quick => {
+    if (done) return; done = true; ends.forEach(k => removeEventListener(k, skip)); opening = false; due = performance.now() + 2400;
+    gd.innerHTML = icon(Q[cur][2]); /* 圖示從第一格開始動，剛好接上拼好的樣子 */
+    if (quick) { el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }); setTimeout(() => el.remove(), 450); /* 多留一下，跳過的那一下才不會點到底下的按鈕 */ gd.animate([{ opacity: 0 }, { opacity: 1 }], 260); parts(0); } else { gd.style.opacity = 1; el.remove(); }
+    if (reveal < 1) { const r0 = reveal, t0 = performance.now(), f = t => { const p = Math.min(1, (t - t0) / 700); reveal = r0 + (1 - r0) * (1 - (1 - p) ** 3); wake(); if (p < 1) requestAnimationFrame(f); }; if (quick) requestAnimationFrame(f); }
+  };
+  const skip = e => { if (e.type !== 'scroll' || scrollY > 20) finish(true); }; ends.forEach(k => addEventListener(k, skip, { passive: true }));
+  /* 問句、按鈕、膠囊、公告、頁首依序淡入 */
+  let shown = false; const parts = d => {
+    if (shown) return; shown = true; gd.style.opacity = done ? 1 : 0; show(); const E = 'cubic-bezier(.22,.8,.24,1)', f = (n, dl, y) => n && n.animate([{ opacity: 0, ...(y ? { transform: `translateY(${y}px)` } : {}) }, { opacity: 1, ...(y ? { transform: 'none' } : {}) }], { duration: 700, delay: d + dl, easing: E, fill: 'backwards' });
+    f(qh, 0, 14); f(go2, 110, 10); all.forEach((a, i) => f(a, 220 + i * 70)); f(nw, 380); f(document.querySelector('.hd'), 300); f(document.querySelector('.hev'), 300); f(document.querySelector('.ft'), 300);
+  };
+  /* 標誌和圖示都換成格子 */
+  const grid = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const k = c.getContext('2d', { willReadFrequently: true }); paint(k); const d = k.getImageData(0, 0, w, h).data, o = []; for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 40) o.push([i % w, i / w | 0, d[i * 4], d[i * 4 + 1], d[i * 4 + 2], d[i * 4 + 3] / 255]); return o; };
+  let cells = null; const COL = 46;
+  try {
+    const im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(Logo.build('mark').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="916" height="468" ')); await im.decode();
+    const a = grid(COL, Math.round(COL * 46.8 / 91.6), k => k.drawImage(im, 0, 0, COL, Math.round(COL * 46.8 / 91.6))), b = grid(32, 32, k => { const p = PX.icon[Q[cur][2]]; k.fill(new Path2D(p[0])); if (p[1]) k.fill(new Path2D(p[1])); });
+    const by = (p, q) => p[0] - q[0] || p[1] - q[1]; a.sort(by); b.sort(by); const n = Math.max(a.length, b.length), pk = (l, i) => l[Math.floor(i * l.length / n)];
+    cells = Array.from({ length: n }, (_, i) => [pk(a, i), pk(b, i), (pk(a, i)[0] / COL) * .3 + (i * .618 % 1) * .12, (i * .7548 % 1) - .5]);
+  } catch {}
+  if (done) return;
+  const ms = 91.6 * u / COL, mx0 = lx + 1.4 * u, my0 = ly + 5 * u, is = gr.width / 32, pad = 40;
+  const bx = Math.floor(Math.min(mx0, gr.left) - pad), by0 = Math.floor(Math.min(my0, gr.top) - pad), bw2 = Math.ceil(Math.max(mx0 + 91.6 * u, gr.right) + pad) - bx, bh2 = Math.ceil(Math.max(my0 + 46.8 * u, gr.bottom) + pad) - by0, dp = Math.min(2, devicePixelRatio || 1);
+  cv2.width = bw2 * dp; cv2.height = bh2 * dp; cv2.style.cssText = `left:${bx}px;top:${by0}px;width:${bw2}px;height:${bh2}px`;
+  const io5 = p => p < .5 ? 8 * p ** 4 : 1 - (2 - 2 * p) ** 4 / 2, cl = v => Math.max(0, Math.min(1, v));
+  const paint = p => {
+    x.setTransform(dp, 0, 0, dp, -bx * dp, -by0 * dp); x.clearRect(bx, by0, bw2, bh2);
+    for (const [a, b, dl, r] of cells) {
+      const e = io5(cl((p - dl) / .58)), s = ms + (is - ms) * e, arc = Math.sin(e * Math.PI), X = mx0 + a[0] * ms + (gr.left + b[0] * is - mx0 - a[0] * ms) * e + arc * r * 26, Y = my0 + a[1] * ms + (gr.top + b[1] * is - my0 - a[1] * ms) * e - arc * (10 + r * 34), z = s * (1 - .28 * arc), c = cl(e * 1.6);
+      x.globalAlpha = a[5] + (1 - a[5]) * c; x.fillStyle = `rgb(${a[2] + (63 - a[2]) * c | 0},${a[3] + (53 - a[3]) * c | 0},${a[4] + (32 - a[4]) * c | 0})`; x.fillRect(X + (s - z) / 2, Y + (s - z) / 2, z + .4 * (1 - arc), z + .4 * (1 - arc));
+    }
+  };
+  const DRAW = 950, GO = 1620, FLY = 1150; Logo.draw(lg, { dur: DRAW });
+  const txt = lg.querySelector('.ltxt'), marks = [...lg.children].filter(n => n.tagName === 'g' && n !== txt); let t0 = 0, st = 0;
+  const step = t => {
+    if (done) return; t0 ||= t; const k = t - t0;
+    if (k >= GO && cells) {
+      if (!st) { st = 1; txt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' }); marks.forEach(m => m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' })); }
+      paint(cl((k - GO) / FLY));
+    } else if (k >= GO) return finish(true);
+    if (k > GO + 150) { const p = cl((k - GO - 150) / 1700); reveal = 1 - (1 - p) ** 2.6; wake(); }
+    if (k > GO + 620) { parts(0); el.style.pointerEvents = 'none'; }
+    if (k >= GO + FLY && st === 1) { st = 2; const keep = reveal; finish(false); const t1 = t; const f = n => { const p = cl((n - t0 - GO - 150) / 1700); reveal = Math.max(keep, 1 - (1 - p) ** 2.6); wake(); if (p < 1 && t1) requestAnimationFrame(f); }; requestAnimationFrame(f); return; }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 wake();
 })();

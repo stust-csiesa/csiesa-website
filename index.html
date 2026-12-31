@@ -21,6 +21,11 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/i18n.js"></script>
+<script>
+/* 進站開場：直接開首頁或重新整理才播。換語言、按上一頁、系統設定減少動態時不播；萬一出錯，六秒後一定會露出首頁 */
+{ const d = document.documentElement.classList, n = performance.getEntriesByType("navigation")[0];
+  if (!d.contains("l-in") && !(n && n.type === "back_forward") && !matchMedia("(prefers-reduced-motion: reduce)").matches) { d.add("intro"); setTimeout(() => d.remove("intro"), 6000); } }
+</script>
 <script src="assets/icons.js"></script>
 <script src="data/site.js"></script>
 <script src="assets/logo.js"></script>

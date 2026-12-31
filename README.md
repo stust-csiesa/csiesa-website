@@ -70,7 +70,7 @@ https://csiesa-website.vercel.app/admin 用系學會的 Google 帳號登入，�
 
 `index.html` 首頁、`news.html` 公告、`events.html` 活動、`fee.html` 會費、`graduation.html` 畢業盤點、`finance.html` 財報、`about.html` 關於我們（團隊、加入）、`teams.html` 系上球隊、`goods.html` 小物、`law.html` 法規閱讀室、`labs.html` 實驗室、`certs.html` 證照、`contests.html` 比賽、`links.html` 常用連結、`start.html` 從這裡開始。
 
-首頁的問句清單在 `assets/home.js` 最上面的 `Q`，樣式在 `assets/home.css`。 中央的大圖示在 `assets/marks.js`，照標誌的弧帶畫；全站小圖示仍用 `assets/icons.js`。公告的未讀圓點只記在訪客自己的裝置。
+首頁的問句清單在 `assets/home.js` 最上面的 `Q`，樣式在 `assets/home.css`。 中央的大圖示在 `assets/marks.js`，照標誌的弧帶畫；全站小圖示仍用 `assets/icons.js`。公告的未讀圓點只記在訪客自己的裝置。進站開場在 `assets/home.js` 最下面的 `opens`，播不播由 `index.html` 開頭那段決定；拿掉那段就沒有開場。
 
 主選單（檔案裡的 `NAV`）、頁首、頁尾在 `assets/shell.js`，卡片傾斜在 `assets/tilt.js`，標誌與標誌動畫在 `assets/logo.js`，樣式在 `assets/style.css`。
 
