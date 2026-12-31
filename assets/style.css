@@ -213,6 +213,8 @@ main:not(:has(>.top:not([hidden]),>.hm,>.sw)){padding-top:76px}
 .evd h1{margin:16px 0 26px}
 .fac{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px 18px;padding:22px 0;border-block:1px solid var(--hair);margin-bottom:24px}
 .fac dt{color:var(--ink2)}.fac dd{font-weight:700}
+.fac .gm{display:inline-block;margin-left:12px;color:var(--ink2);white-space:nowrap}.fac dd a{font-weight:700}
+.fl-h{font-size:18px;margin:30px 0 12px}.fl{list-style:none;margin:0;padding:0;display:grid;gap:9px}.fl.t{grid-template-columns:auto minmax(0,1fr);column-gap:18px}.fl.t li{display:contents}.fl time{grid-column:1;font-weight:700;font-variant-numeric:tabular-nums}.fl.t span{grid-column:2}
 .evd .acts{margin-top:28px}.evd .acts .btn{margin-top:0}
 .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:clamp(36px,5vw,72px)}
 .pics img{width:100%;height:clamp(220px,25vw,330px);object-fit:cover;border-radius:18px}
@@ -335,8 +337,8 @@ main:has(.fs){overflow-anchor:none}
 /* 年次欄位 */
 .pk{position:relative;display:inline-flex;align-items:center;background:rgba(63,53,32,.08);border-radius:999px;padding:5px;max-width:100%}
 .pk button{border-radius:999px;transition:background .25s,opacity .25s}.pa{width:44px;height:44px;flex:none;display:grid;place-items:center}.pa:last-of-type .ic,.pa[data-d="-1"] .ic{transform:scaleX(-1)}.pa:disabled{opacity:.28}
-.pv{display:flex;align-items:center;gap:7px;height:44px;padding:0 12px 0 18px;background:var(--paper);white-space:nowrap;font-size:15.5px}
-.pv .ic{width:22px;height:22px;transition:transform .35s var(--out)}.pv[aria-expanded=true] .ic{transform:rotate(180deg)}
+.pk .pv{display:flex;align-items:center;gap:7px;height:44px;padding:0 12px 0 18px;background:var(--paper);white-space:nowrap;font-size:15.5px}
+.pk .pv .ic{width:22px;height:22px;transition:transform .35s var(--out)}.pk .pv[aria-expanded=true] .ic{transform:rotate(180deg)}
 .pn{display:inline-grid;overflow:clip;overflow-clip-margin:2px;font-size:19px;line-height:1.5;font-variant-numeric:tabular-nums}.pn b{grid-area:1/1}
 .pl{position:absolute;z-index:15;top:calc(100% + 8px);left:0;min-width:100%}.pl[hidden]{display:none}
 .ps{max-height:min(316px,60vh);overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:24px;background:var(--paper);box-shadow:0 18px 50px -12px rgba(63,53,32,.34);scrollbar-width:thin;scrollbar-color:rgba(63,53,32,.3) transparent;animation:pkin .28s var(--out)}

@@ -65,6 +65,10 @@
     {
       "source": "/admin-fee",
       "destination": "/admin-fee.html"
+    },
+    {
+      "source": "/e/:id",
+      "destination": "/api/event?id=:id"
     }
   ]
 }

@@ -48,6 +48,8 @@ https://csiesa-website.vercel.app/admin 用系學會的 Google 帳號登入，�
 | 畢業規定變動 | `data/grad.js`，各入學年度的門檻都在裡面 |
 | 更新法規全文 | `data/laws.js` |
 
+每場活動的分享網址是 `https://csiesa-website.vercel.app/e/代號`，貼到 LINE 或 Instagram 會顯示那一場的海報，點進去就是活動頁。後面加 `.ics` 是行事曆檔，加 `.gcal` 會開 Google 日曆。程式在 `api/event.mjs`，不用設定任何東西。分享用的橫式圖後台會自動做；手動加活動沒放 `share` 就直接用海報。
+
 每個檔案開頭都有欄位說明。活動的「報名中／即將舉行／已結束」照日期自動切換，不用手動改。
 
 直接在 GitHub 網頁上改也可以：打開檔案、按鉛筆圖示、改完按 Commit changes。

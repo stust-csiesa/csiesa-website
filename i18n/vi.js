@@ -797,5 +797,14 @@ window.I18N = {
 "系上生活": "Đời sống sinh viên",
 "組長": "Trưởng nhóm",
 "組員": "Thành viên",
-"載入中": "Đang tải"
+"載入中": "Đang tải",
+"費用": "Phí tham gia",
+"名額": "Số lượng",
+"限 {0} 人": "Tối đa {0} người",
+"報名截止": "Hạn đăng ký",
+"流程": "Chương trình",
+"加入行事曆": "Thêm vào lịch",
+"分享": "Chia sẻ",
+"已複製連結": "Đã sao chép liên kết",
+"免費": "Miễn phí"
 };

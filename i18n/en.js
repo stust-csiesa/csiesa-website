@@ -797,5 +797,14 @@ window.I18N = {
 "系上生活": "Campus life",
 "組長": "Lead",
 "組員": "Member",
-"載入中": "Loading"
+"載入中": "Loading",
+"費用": "Cost",
+"名額": "Capacity",
+"限 {0} 人": "{0} people",
+"報名截止": "Sign up by",
+"流程": "Schedule",
+"加入行事曆": "Add to calendar",
+"分享": "Share",
+"已複製連結": "Link copied",
+"免費": "Free"
 };

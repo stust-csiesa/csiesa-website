@@ -39,6 +39,18 @@
 <script>
 { const $ = id => document.getElementById(id), { esc, state, when } = App;
   const chip = e => { const s = state(e); return `<span class="st ${s.k}">${IC(s.i)}${s.t}</span>`; };
+  /* 校內的地點帶到學校那一棟，校外用地點名稱找 */
+  const spot = e => { const m = e.place.match(/^([A-Z])(?: ?棟|\d{3})/); return e.map || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(m ? `南臺科技大學 ${m[1]}棟` : /圖書館|校內|南臺|三連堂/.test(e.place) ? "南臺科技大學" : e.place); };
+  const reach = t => t ? esc(t).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+|@([\w.]*\w)/g, (m, u) => u ? `<a href="https://www.instagram.com/${u}/" target="_blank" rel="noopener" translate="no">${m}</a>` : `<a href="mailto:${m}" translate="no">${m}</a>`) : `<a href="${SITE.social[0].url}" target="_blank" rel="noopener" translate="no">@stust_csie_sa</a>`;
+  /* iPhone 和 Mac 用行事曆檔，其他開 Google 日曆。LINE 裡面打不開行事曆檔，請它換到瀏覽器開；Instagram 裡面也改用 Google 日曆 */
+  const cal = e => { const u = navigator.userAgent, a = /iPhone|iPad|Macintosh/.test(u) && !/Instagram|FBA[NV]/.test(u); return `<a class="btn soft" href="e/${esc(e.id)}.${a ? "ics" : "gcal"}${/ Line\//.test(u) ? "?openExternalBrowser=1" : ""}"${a ? "" : ` target="_blank" rel="noopener"`}>${IC("edit_calendar")}加入行事曆</a>`; };
+  const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { const x = document.createElement("textarea"); x.value = t; x.style.cssText = "position:fixed;opacity:0"; document.body.append(x); x.select(); const ok = document.execCommand("copy"); x.remove(); return ok; } };
+  const send = async (b, e) => {
+    const url = `${location.origin}/e/${e.id}`;
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title: e.title, url }); return; } catch (x) { if (x.name === "AbortError") return; } }
+    if (!await copy(url)) return;
+    const was = b.innerHTML; if (b.dataset.ok) return; b.dataset.ok = 1; b.innerHTML = `${IC("check")}已複製連結`; setTimeout(() => { b.innerHTML = was; delete b.dataset.ok; }, 1800);
+  };
   let last = "";
   App.route(id => {
     const e = EVENTS.find(x => x.id === id);
@@ -47,7 +59,9 @@
       last = id;
       const s = state(e);
       document.title = e.title + "｜南臺資工系學會";
-      $("view").innerHTML = `<a class="back" href="#">${App.ar}全部活動</a><article class="evd"><div class="po"><img src="${esc(e.poster)}" alt="${esc(e.title)}海報"></div><div>${chip(e)}<h1>${esc(e.title)}</h1><dl class="fac"><dt>${IC("calendar_month")}日期</dt><dd>${when(e)}</dd>${e.time ? `<dt>${IC("schedule")}時間</dt><dd>${esc(e.time)}</dd>` : ""}<dt>${IC("location_on")}地點</dt><dd>${esc(e.place)}</dd><dt>${IC("groups")}主辦</dt><dd>${esc(e.host)}</dd></dl><p class="lead">${esc(e.text)}</p><div class="acts">${s.t === "報名中" ? App.btn("填報名表", e.form) : ""}${s.k === "end" ? "" : App.btn("到 Instagram 看更新", SITE.social[0].url, "soft")}</div></div></article>${e.photos ? `<div class="pics">${e.photos.map((p, i) => `<img class="rv" style="--i:${i}" loading="lazy" src="${esc(p)}" alt="${esc(e.title)}現場照片">`).join("")}</div>` : ""}`;
+      const end = s.k === "end", open = s.t === "報名中", row = (i, t, v) => v ? `<dt>${IC(i)}${t}</dt><dd>${v}</dd>` : "";
+      $("view").innerHTML = `<a class="back" href="#">${App.ar}全部活動</a><article class="evd"><div class="po"><img src="${esc(e.poster)}" alt="${esc(e.title)}海報"></div><div>${chip(e)}<h1>${esc(e.title)}</h1><dl class="fac">${row("calendar_month", "日期", when(e)) + row("schedule", "時間", esc(e.time)) + row("location_on", "地點", `<span>${esc(e.place)}</span>${end ? "" : `<a class="gm" href="${esc(spot(e))}" target="_blank" rel="noopener">在地圖上看</a>`}`) + row("payments", "費用", esc(e.fee)) + row("group", "名額", e.quota && `限 ${+e.quota} 人`) + row("timer", "報名截止", open && App.dot(e.formClose || e.start)) + row("groups", "主辦", esc(e.host)) + row("forum", "聯絡", !end && reach(e.contact))}</dl><p class="lead">${esc(e.text)}</p>${e.flow ? `<h2 class="fl-h">流程</h2><ol class="fl${e.flow.some(l => l[0]) ? " t" : ""}">${e.flow.map(([t, x]) => `<li>${t ? `<time>${esc(t)}</time>` : ""}<span>${esc(x)}</span></li>`).join("")}</ol>` : ""}<div class="acts">${open ? App.btn("填報名表", e.form) : ""}${end ? "" : cal(e)}<button class="btn soft" type="button" id="send">${IC("share")}分享</button></div></div></article>${e.photos ? `<div class="pics">${e.photos.map((p, i) => `<img class="rv" style="--i:${i}" loading="lazy" src="${esc(p)}" alt="${esc(e.title)}現場照片">`).join("")}</div>` : ""}`;
+      $("send").onclick = x => send(x.currentTarget, e);
       return;
     }
     document.title = "活動｜南臺資工系學會";

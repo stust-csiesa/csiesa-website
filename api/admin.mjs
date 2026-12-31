@@ -50,6 +50,7 @@ function url(v, what, inner) {
   try { const u = new URL(v); decodeURI(v); if (/^https?:$/.test(u.protocol) && /\./.test(u.hostname)) return v; } catch {}
   return bad(`${what}要是完整的網址，例如 https://forms.gle/…`);
 }
+const count = v => { if (v === undefined || v === '') return ''; if (!Number.isInteger(v) || v < 1 || v > 99999) bad('名額要填 1 以上的整數。'); return v; };
 const ID = /^[A-Za-z0-9][\w-]{0,59}$/, IMG = /^img\/[\w./-]+\.(webp|jpg|jpeg|png)$/i, UP = /^blob:([0-9a-f]{40})\.(webp|jpg)$/;
 function clean(kind, x, add) {
   if (!x || typeof x !== 'object') bad('內容是空的。');
@@ -69,8 +70,10 @@ function clean(kind, x, add) {
   };
   const o = {
     id: x.id, title: str(x.title, 60, '活動名稱', true), start: day(x.start, '開始', true), end: day(x.end, '結束'), time: str(x.time, 40, '時間'),
-    place: str(x.place, 60, '地點', true), poster: x.poster ? image(x.poster) : 'img/poster-none.webp',
-    form: url(x.form, '報名表單'), formClose: day(x.formClose, '報名截止'), host: str(x.host, 40, '主辦', true),
+    place: str(x.place, 60, '地點', true), map: url(x.map, '地圖連結'), fee: str(x.fee, 60, '費用'), quota: count(x.quota), poster: x.poster ? image(x.poster) : 'img/poster-none.webp',
+    share: x.poster && x.share ? image(x.share) : '',
+    form: url(x.form, '報名表單'), formClose: day(x.formClose, '報名截止'), host: str(x.host, 40, '主辦', true), contact: str(x.contact, 80, '聯絡人'),
+    flow: (Array.isArray(x.flow) ? x.flow : []).slice(0, 30).map(l => [str(l?.[0], 20, '流程的時間'), str(l?.[1], 80, '流程')]).filter(l => l[1]),
     photos: (Array.isArray(x.photos) ? x.photos : []).slice(0, 12).map(image), text: str(x.text, 1500, '活動介紹', true)
   };
   if (o.end && o.end < o.start) bad('結束日期比開始日期早。');

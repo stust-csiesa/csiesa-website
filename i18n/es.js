@@ -797,5 +797,14 @@ window.I18N = {
 "系上生活": "Vida en el departamento",
 "組長": "Responsable",
 "組員": "Miembro",
-"載入中": "Cargando"
+"載入中": "Cargando",
+"費用": "Precio",
+"名額": "Plazas",
+"限 {0} 人": "{0} plazas",
+"報名截止": "Inscripción hasta",
+"流程": "Programa",
+"加入行事曆": "Añadir al calendario",
+"分享": "Compartir",
+"已複製連結": "Enlace copiado",
+"免費": "Gratis"
 };

@@ -797,5 +797,14 @@ window.I18N = {
 "系上生活": "Kehidupan kampus",
 "組長": "Ketua tim",
 "組員": "Anggota",
-"載入中": "Memuat"
+"載入中": "Memuat",
+"費用": "Biaya",
+"名額": "Kuota",
+"限 {0} 人": "Maksimal {0} orang",
+"報名截止": "Batas pendaftaran",
+"流程": "Susunan acara",
+"加入行事曆": "Tambahkan ke kalender",
+"分享": "Bagikan",
+"已複製連結": "Tautan disalin",
+"免費": "Gratis"
 };

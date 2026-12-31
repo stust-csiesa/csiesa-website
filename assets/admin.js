@@ -178,8 +178,12 @@ function edit(kind, id) {
     <fieldset class="f"><legend>海報<small>直式最好看，不放會用預設圖</small></legend><div class="up" id="poster"></div></fieldset>
     <div class="two2">${field('start', '開始日期', o.start, { type: 'date' })}${field('end', '結束日期', o.end, { type: 'date', s: '單日不填' })}</div>
     <div class="two2">${field('time', '時間', o.time, { max: 40, p: '13:00–16:00' })}${field('place', '地點', o.place, { max: 60, p: 'M 棟地下室' })}</div>
+    ${field('map', '地圖連結', o.map, { type: 'url', s: '校外地點才需要，校內會自動帶到學校', p: 'https://maps.app.goo.gl/…' })}
+    <div class="two2">${field('fee', '費用', o.fee, { max: 60, p: '免費，或社員 50 元' })}${field('quota', '名額', o.quota, { type: 'number', s: '不限就不填', p: '80' })}</div>
     ${field('host', '主辦', o.host, { max: 40 })}
     ${field('text', '活動介紹', o.text, { area: 1, max: 1500, p: '這是什麼活動、適合誰、要帶什麼。' })}
+    ${field('flow', '流程', (o.flow || []).map(l => l.filter(Boolean).join(' ')).join('\n'), { area: 1, s: '一行一項，時間寫在最前面', p: '13:00 報到\n13:30 開場' })}
+    ${field('contact', '聯絡人', o.contact, { max: 80, s: '會公開，不填就是系學會的 Instagram', p: '活動部 @stust_csie_sa' })}
     ${field('form', '報名表單網址', o.form, { type: 'url', s: '填了才會出現報名按鈕', p: 'https://forms.gle/…' })}
     ${field('formClose', '報名截止日', o.formClose, { type: 'date', s: '不填就開放到活動當天' })}
     <fieldset class="f"><legend>活動照片<small>辦完再補，最多 12 張</small></legend><div class="up wide" id="photos"></div></fieldset>`}
@@ -205,7 +209,7 @@ function edit(kind, id) {
 /* 表單 → 內容 */
 function take() {
   const o = cur.item;
-  $('form').querySelectorAll('[data-f]').forEach(x => { const k = x.dataset.f, v = x.value.trim(); if (k === 'body') o.body = v.split(/\n+/).map(s => s.trim()).filter(Boolean); else if (v) o[k] = v; else if (['title', 'start', 'place', 'text', 'host', 'date'].includes(k)) o[k] = ''; else delete o[k]; });
+  $('form').querySelectorAll('[data-f]').forEach(x => { const k = x.dataset.f, v = x.value.trim(); if (k === 'body') o.body = v.split(/\n+/).map(s => s.trim()).filter(Boolean); else if (k === 'flow') { o.flow = v.split('\n').map(s => s.trim()).filter(Boolean).map(s => { const m = s.match(/^(\d{1,2}[:：]\d{2}(?:\s*[-–~～]\s*\d{1,2}[:：]\d{2})?)\s*(.+)$/); return m ? [m[1], m[2]] : ['', s]; }); if (!o.flow.length) delete o.flow; } else if (v) o[k] = k === 'quota' ? +v : v; else if (['title', 'start', 'place', 'text', 'host', 'date'].includes(k)) o[k] = ''; else delete o[k]; });
   if (cur.kind === 'news') {
     o.links = [...$('links').children].map(r => [...r.querySelectorAll('[data-l]')].map(x => x.value.trim())).filter(l => l[0] || l[1]);
     if ($('pin').checked) o.pin = true; else delete o.pin;
@@ -218,7 +222,7 @@ async function flush() {
   clearTimeout(st);
   if (!cur?.dirty) return;
   const c = cur; c.dirty = false;
-  const used = new Set([c.item.poster, ...(c.item.photos || [])]);
+  const used = new Set([c.item.poster, c.item.share, ...(c.item.photos || [])]);
   const d = { key: c.key, kind: c.kind, was: c.was, item: structuredClone(c.item), imgs: Object.fromEntries(Object.entries(c.imgs).filter(([k]) => used.has(k)).map(([k, v]) => [k, { blob: v.blob }])), at: Date.now() };
   drafts = [d, ...drafts.filter(x => x.key !== d.key)];
   try { await store('readwrite', s => s.put(d)); if (cur === c && $('sv')) $('sv').textContent = '草稿已存在這台裝置'; } catch { if (cur === c && $('sv')) $('sv').textContent = '這台裝置存不了草稿，請直接發布'; }
@@ -233,7 +237,7 @@ function preview() {
   const o = cur.item;
   $('pv').innerHTML = cur.kind === 'news'
     ? `<article class="art"><p class="m"><time>${dot(o.date)}</time>　${o.cat ? catc(o.cat) : ''}</p><h1>${esc(o.title || '標題')}</h1>${(o.body || []).map(p => `<p>${esc(p)}</p>`).join('')}<div class="acts">${(o.links || []).map(([t, u], i) => btn(t, fix(u), i)).join('')}</div></article>`
-    : `<article class="evd"><div class="po"><img src="${esc(src(o.poster, cur.imgs))}" alt=""></div><div>${o.start ? chip(o) : ''}<h1>${esc(o.title || '活動名稱')}</h1><dl class="fac"><dt>${ic('calendar_month')}日期</dt><dd>${o.start ? when(o) : ''}</dd>${o.time ? `<dt>${ic('schedule')}時間</dt><dd>${esc(o.time)}</dd>` : ''}<dt>${ic('location_on')}地點</dt><dd>${esc(o.place)}</dd><dt>${ic('groups')}主辦</dt><dd>${esc(o.host)}</dd></dl><p class="lead">${esc(o.text)}</p>${o.start && state(o)[1] === '報名中' ? `<div class="acts">${btn('填報名表', fix(o.form))}</div>` : ''}</div></article>${o.photos?.length ? `<div class="pics">${o.photos.map(p => `<img src="${esc(src(p, cur.imgs))}" alt="">`).join('')}</div>` : ''}`;
+    : `<article class="evd"><div class="po"><img src="${esc(src(o.poster, cur.imgs))}" alt=""></div><div>${o.start ? chip(o) : ''}<h1>${esc(o.title || '活動名稱')}</h1><dl class="fac"><dt>${ic('calendar_month')}日期</dt><dd>${o.start ? when(o) : ''}</dd>${o.time ? `<dt>${ic('schedule')}時間</dt><dd>${esc(o.time)}</dd>` : ''}<dt>${ic('location_on')}地點</dt><dd>${esc(o.place)}</dd>${o.fee ? `<dt>${ic('payments')}費用</dt><dd>${esc(o.fee)}</dd>` : ''}${o.quota ? `<dt>${ic('group')}名額</dt><dd>限 ${+o.quota} 人</dd>` : ''}<dt>${ic('groups')}主辦</dt><dd>${esc(o.host)}</dd><dt>${ic('forum')}聯絡</dt><dd>${esc(o.contact || '@stust_csie_sa')}</dd></dl><p class="lead">${esc(o.text)}</p>${o.flow ? `<h2 class="fl-h">流程</h2><ol class="fl${o.flow.some(l => l[0]) ? ' t' : ''}">${o.flow.map(([t, v]) => `<li>${t ? `<time>${esc(t)}</time>` : ''}<span>${esc(v)}</span></li>`).join('')}</ol>` : ''}${o.start && state(o)[1] === '報名中' ? `<div class="acts">${btn('填報名表', fix(o.form))}</div>` : ''}</div></article>${o.photos?.length ? `<div class="pics">${o.photos.map(p => `<img src="${esc(src(p, cur.imgs))}" alt="">`).join('')}</div>` : ''}`;
 }
 
 /* 圖片：縮小、轉檔，順便去掉拍攝地點等資訊 */
@@ -249,6 +253,20 @@ async function shrink(file) {
   if (!r) throw new Oops(`「${file.name}」處理失敗，請換一張。`);
   return r;
 }
+/* 分享用的橫式圖：完整海報放中間，兩側接海報邊緣的顏色 */
+async function wide(blob) {
+  const b = await createImageBitmap(blob), c = document.createElement('canvas'), x = c.getContext('2d'), W = c.width = 1200, H = c.height = 630;
+  const f = Math.min(W / b.width, H / b.height), w = b.width * f, h = b.height * f, l = (W - w) / 2, e = Math.max(1, Math.round(b.width * .02));
+  const s = document.createElement('canvas'), y = s.getContext('2d', { willReadFrequently: true }); s.width = e; s.height = b.height;
+  for (const [sx, dx] of [[0, 0], [b.width - e, W / 2]]) {
+    y.drawImage(b, sx, 0, e, b.height, 0, 0, e, b.height);
+    const g = x.createLinearGradient(0, 0, 0, H), n = 4;
+    for (let i = 0; i < n; i++) { const t = Math.floor(b.height * i / n), d = y.getImageData(0, t, e, Math.max(1, Math.floor(b.height / n))).data, m = [0, 0, 0]; for (let j = 0; j < d.length; j += 4) for (let k = 0; k < 3; k++) m[k] += d[j + k]; g.addColorStop((i + .5) / n, `rgb(${m.map(v => Math.round(v * 4 / d.length))})`); }
+    x.fillStyle = g; x.fillRect(dx, 0, W / 2, H);
+  }
+  x.imageSmoothingQuality = 'high'; x.drawImage(b, l, (H - h) / 2, w, h); b.close();
+  return new Promise((ok, no) => c.toBlob(r => r ? ok(r) : no(new Oops('海報處理失敗，請換一張。')), 'image/jpeg', .86));
+}
 function pics() {
   const o = cur.item, c = cur;
   const fig = (p, i, w) => `<figure><img src="${esc(src(p, cur.imgs))}" alt=""><button type="button" data-rm="${w}" data-i="${i}" aria-label="拿掉這張圖">${ic('close')}</button></figure>`;
@@ -262,14 +280,14 @@ function pics() {
     let err;
     for (const f of w === 'poster' ? files.slice(0, 1) : files) {
       if (w === 'photos' && (o.photos ||= []).length >= 12) { err = '照片最多 12 張，多的沒有加進去。'; break; }
-      try { const blob = await shrink(f), k = `new:${crypto.randomUUID()}`; c.imgs[k] = { blob }; if (w === 'poster') o.poster = k; else o.photos.push(k); } catch (e) { err = e.message; }
+      try { const blob = await shrink(f), k = `new:${crypto.randomUUID()}`; c.imgs[k] = { blob }; if (w === 'poster') { const s = `new:${crypto.randomUUID()}`; c.imgs[s] = { blob: await wide(blob) }; o.poster = k; o.share = s; } else o.photos.push(k); } catch (e) { err = e.message; }
     }
     if (err) toast(ic('warning') + esc(err), 7000); else $('toast').hidden = true;
     if (cur === c) { pics(); touch(); }
   };
   for (const box of [$('poster'), $('photos')]) {
     box.onchange = e => { e.stopPropagation(); got(e.target.closest('[data-w]').dataset.w, e.target.files); };
-    box.onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; if (b.dataset.rm === 'poster') delete o.poster; else o.photos.splice(+b.dataset.i, 1); pics(); touch(); };
+    box.onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; if (b.dataset.rm === 'poster') { delete o.poster; delete o.share; } else o.photos.splice(+b.dataset.i, 1); pics(); touch(); };
     box.ondragover = e => { e.preventDefault(); box.querySelector('.addp')?.classList.add('over'); };
     box.ondragleave = () => box.querySelector('.addp')?.classList.remove('over');
     box.ondrop = e => { e.preventDefault(); got(box.id, e.dataTransfer.files); };
@@ -284,6 +302,7 @@ function lack(o, kind) {
   const need = kind === 'news' ? [['title', '標題'], ['date', '發布日期']] : [['title', '活動名稱'], ['start', '開始日期'], ['place', '地點'], ['host', '主辦'], ['text', '活動介紹']];
   for (const [k, t] of need) if (!o[k]) return [`還沒填${t}`, k];
   if (kind === 'news') { if (!o.body.length) return ['還沒寫內文', 'body']; const i = o.links.findIndex(l => !l[0] || !l[1]); if (i >= 0) return [`第 ${i + 1} 個按鈕的文字和網址都要填`]; }
+  else if (o.quota !== undefined && !(Number.isInteger(o.quota) && o.quota > 0)) return ['名額要填 1 以上的整數', 'quota'];
   else if (o.end && o.end < o.start) return ['結束日期比開始日期早', 'end'];
 }
 async function publish() {
@@ -296,9 +315,10 @@ async function publish() {
   busy = true; $('go').disabled = true; $('form').inert = true;
   let ok = false;
   try {
-    const item = structuredClone(o), all = [...new Set([item.poster, ...(item.photos || [])])].filter(p => p?.startsWith('new:')), map = {};
+    const item = structuredClone(o), all = [...new Set([item.poster, item.share, ...(item.photos || [])])].filter(p => p?.startsWith('new:')), map = {};
     for (const [i, p] of all.entries()) { toast(`<i class="spin"></i>上傳圖片 ${i + 1}／${all.length}`); map[p] = c.imgs[p].ref ||= (await api({ op: 'image', data: await b64(c.imgs[p].blob) })).ref; }
     if (item.poster) item.poster = map[item.poster] || item.poster;
+    if (item.share) item.share = map[item.share] || item.share;
     if (item.photos) item.photos = item.photos.map(p => map[p] || p);
     ok = await run('發布中', async () => {
       const r = await api({ op: 'save', kind, item, was: c.was }), done = r[kind].find(x => x.id === item.id);
