@@ -209,6 +209,33 @@ function swap(el, fn, sel = ':scope > *') {
     }
   });
 }
+/* 最後一行不要只剩一兩個字：先請瀏覽器把各行排平均，還不行就把右邊收一點點。
+   在畫面畫出來之前量好，內容、語言、寬度變了會重新量 */
+const tidied = new Set(), INL = /^(inline|contents|ruby)$/;
+const short = el => {
+  const r = document.createRange(); r.selectNodeContents(el); const q = [...r.getClientRects()].filter(b => b.width > 1); if (q.length < 2) return false;
+  const top = Math.min(...q.map(b => b.top)), bot = Math.max(...q.map(b => b.bottom)), fs = parseFloat(getComputedStyle(el).fontSize), end = q.filter(b => b.bottom > bot - fs * .7), l = Math.min(...end.map(b => b.left)), w = Math.max(...end.map(b => b.right)) - l;
+  return bot - top > fs * 2.1 && w < fs * 3.3;
+};
+let tq = 0;
+const tidy = () => {
+  tq = 0; tidied.forEach(x => { x.style.textWrap = x.style.paddingInlineEnd = ''; }); tidied.clear();
+  const seen = new Set(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; const bad = [];
+  while (n = w.nextNode()) {
+    if (n.data.trim().length < 2) continue; let b = n.parentElement; if (b.closest('script,style,svg,.gone,.hgh,.fc,.nb,.sr,.qh,textarea,option')) continue;
+    while (b && INL.test(getComputedStyle(b).display)) b = b.parentElement;
+    if (!b || seen.has(b)) continue; seen.add(b); if (b.offsetHeight > 30 && short(b)) bad.push(b);
+  }
+  for (const b of bad) {
+    tidied.add(b); b.style.textWrap = 'balance'; if (!short(b)) continue; b.style.textWrap = '';
+    const p = parseFloat(getComputedStyle(b).paddingRight) || 0, fs = parseFloat(getComputedStyle(b).fontSize), lim = Math.min(b.clientWidth * .42, fs * 8); let ok = false;
+    for (let d = fs * .5; d <= lim; d += fs * .5) { b.style.paddingInlineEnd = p + d + 'px'; if (!short(b)) { ok = true; break; } } if (!ok) b.style.paddingInlineEnd = '';
+  }
+};
+const tidySoon = () => { if (!tq) tq = requestAnimationFrame(tidy); };
+new MutationObserver(tidySoon).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+{ let ww = innerWidth; addEventListener('resize', () => { if (innerWidth !== ww) { ww = innerWidth; tidySoon(); } }); document.fonts?.ready.then(tidySoon); document.addEventListener('toggle', tidySoon, true); }
+
 /* 換一句話 */
 function say(el, html) {
   if (el._say === html) return;

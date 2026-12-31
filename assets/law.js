@@ -34,7 +34,7 @@ const fmtTr = s => rx ? esc(s.replace(REF, '$3')).replace(rx, m => `<mark>${m}</
 const plain = (a, no) => [no, a.lead, ...a.items, a.tail].join('\n');
 const art = (a, d) => {
   const t = raw ? null : trOf(a, d), x = t || a, f = t ? fmtTr : s => fmt(s, d), id = `${d.id}-${a.n}`;
-  return `<div class="la" id="${id}" data-k="${id}${t ? 't' : ''}"${TR && !t ? ' lang="zh-Hant-TW"' : ''}><a class="no" href="#${id}" title="${esc(I18n.t('這一條的連結'))}">${t ? t.no : `第${a.no}條`}</a><div>${f(x.lead)}${x.items.length ? `<ol>${x.items.map((s, i) => `<li data-k="${t ? i + 1 + '.' : cn(i) + '、'}"><span>${f(s)}</span></li>`).join('')}</ol>` : ''}${x.tail ? `<p>${f(x.tail)}</p>` : ''}</div>${App.cpb('複製這一條')}</div>`;
+  return `<div class="la" id="${id}" data-k="${id}${t ? 't' : ''}"${TR && !t ? ' lang="zh-Hant-TW"' : ''}><a class="no" href="#${id}" title="${esc(I18n.t('這一條的連結'))}">${t ? t.no : `第${a.no}條`}</a><div>${x.lead ? `<p>${f(x.lead)}</p>` : ''}${x.items.length ? `<ol>${x.items.map((s, i) => `<li data-k="${t ? i + 1 + '.' : cn(i) + '、'}"><span>${f(s)}</span></li>`).join('')}</ol>` : ''}${x.tail ? `<p>${f(x.tail)}</p>` : ''}</div>${App.cpb('複製這一條')}</div>`;
 };
 const head = s => esc(raw ? s : I18n.t(s)), cls = () => raw ? 'ltx' : 'ltx tr';
 const flip = () => TR ? `<button class="btn soft" type="button" id="raw">${IC('language')}${raw ? '看譯文' : '看中文原文'}</button>` : '';
