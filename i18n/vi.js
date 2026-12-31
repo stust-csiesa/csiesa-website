@@ -584,7 +584,7 @@ window.I18N = {
 "金屬徽章": "Huy hiệu kim loại",
 "價格": "Giá",
 "購買方式": "Cách mua",
-"圖片是 3D 示意圖，實品照拍好後會換上。": "Đây là hình 3D minh họa. Ảnh thật sẽ được thay vào sau khi chụp xong.",
+"圖片是設計稿，實品照拍好後會換上。": "Hình là bản thiết kế. Ảnh thật sẽ được thay vào sau khi chụp.",
 "邊選邊看金額，選完直接登記。這裡是系學會會費，<1>學雜費請到彰化銀行繳費網</1>。": "Chọn đến đâu thấy số tiền đến đó, rồi đăng ký ngay tại đây. Đây là hội phí của hội sinh viên khoa. <1>Học phí đóng qua Ngân hàng Chang Hwa</1>.",
 "你的身分": "Bạn là ai",
 "符合的話可以少繳": "Nếu thuộc diện này, bạn được giảm phí",
@@ -765,5 +765,12 @@ window.I18N = {
 "迷因組長": "Trưởng nhóm Meme",
 "數位組長": "Trưởng nhóm Kỹ thuật số",
 "數位組員": "Thành viên nhóm Kỹ thuật số",
-"系議員": "Đại biểu của khoa"
+"系議員": "Đại biểu của khoa",
+"前一年": "Năm trước",
+"後一年": "Năm sau",
+"選你入學的學年度，下載教務處的 Excel 檔。": "Chọn năm nhập học rồi tải file Excel của Phòng Đào tạo.",
+"下載課程時序表": "Tải bảng chương trình học",
+"上課和請假": "Học và xin nghỉ",
+"最常用": "Dùng nhiều nhất",
+"分類": "Phân loại"
 };

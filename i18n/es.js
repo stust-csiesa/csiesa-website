@@ -584,7 +584,7 @@ window.I18N = {
 "金屬徽章": "Insignia metálica",
 "價格": "Precio",
 "購買方式": "Cómo comprar",
-"圖片是 3D 示意圖，實品照拍好後會換上。": "Es una imagen 3D orientativa. La cambiaremos por fotos reales cuando las tengamos.",
+"圖片是設計稿，實品照拍好後會換上。": "La imagen es el diseño. Pondremos fotos de la insignia real cuando las tengamos.",
 "邊選邊看金額，選完直接登記。這裡是系學會會費，<1>學雜費請到彰化銀行繳費網</1>。": "Ve el importe mientras eliges y regístrate aquí mismo. Esta es la cuota de la asociación. <1>La matrícula se paga por el banco Chang Hwa</1>.",
 "你的身分": "Tu situación",
 "符合的話可以少繳": "Si cumples alguna, pagas menos",
@@ -765,5 +765,12 @@ window.I18N = {
 "迷因組長": "Responsable de Memes",
 "數位組長": "Responsable de Digital",
 "數位組員": "Equipo Digital",
-"系議員": "Representante en el consejo estudiantil"
+"系議員": "Representante en el consejo estudiantil",
+"前一年": "Año anterior",
+"後一年": "Año siguiente",
+"選你入學的學年度，下載教務處的 Excel 檔。": "Elige tu año de ingreso y descarga el Excel de Asuntos Académicos.",
+"下載課程時序表": "Descargar el plan de cursos",
+"上課和請假": "Clases y ausencias",
+"最常用": "Más usados",
+"分類": "Categorías"
 };

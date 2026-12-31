@@ -13,27 +13,30 @@ window.SITE = {
   ],
 
   /* 常用連結：[名稱, 說明, 網址, 圖示]，圖示名稱見 assets/icons.js */
+/* 常用連結。每一筆：[名稱, 說明, 網址, 圖示, 別名]，別名只用來搜尋，不會顯示。
+     linkTop 是最上面那排，寫連結名稱就好，想換順序或換別的直接改 */
+  linkTop: ["選課系統", "請假系統", "學雜費", "系學會會費", "宿舍報修", "資工系網站"],
   links: [
-    { group: "課業", items: [
-      ["選課系統", "選課、查成績", "https://course.stust.edu.tw/CourSel/Pages/NextCourse.aspx", "edit_calendar"],
-      ["請假系統", "請假，消除缺曠課", "https://portal.stust.edu.tw/abs_stu/checkin.asp", "event_busy"],
-      ["缺曠查詢", "家長也看得到這一頁", "https://portal.stust.edu.tw/family", "person_search"],
-      ["證書一覽表", "查看已登錄的證照", "https://portal.stust.edu.tw/ecert", "workspace_premium"],
-      ["社團系統", "看社團學分", "https://portal.stust.edu.tw/studclub", "groups"],
+    { group: "上課和請假", icon: "menu_book", items: [
+      ["選課系統", "選課、查成績", "https://course.stust.edu.tw/CourSel/Pages/NextCourse.aspx", "edit_calendar", "成績 分數 課表 加退選 退選 加選 學分 grades course"],
+      ["請假系統", "請假，消除缺曠課", "https://portal.stust.edu.tw/abs_stu/checkin.asp", "event_busy", "假單 病假 事假 公假 曠課 leave absence"],
+      ["缺曠查詢", "家長也看得到這一頁", "https://portal.stust.edu.tw/family", "person_search", "曠課 出席 點名 缺席 家長 attendance"],
+      ["證書一覽表", "查看已登錄的證照", "https://portal.stust.edu.tw/ecert", "workspace_premium", "證照 證書 certificate"],
+      ["社團系統", "看社團學分", "https://portal.stust.edu.tw/studclub", "groups", "社團 club"],
     ] },
-    { group: "繳費", items: [
-      ["系學會會費", "選方案、登記繳費", "fee.html", "payments"],
-      ["會費繳費狀態", "查自己繳了沒", "fee.html#status", "receipt_long"],
-      ["學雜費", "彰化銀行繳費單", "https://ebill.chb.com.tw/eBill/cs/student_login", "account_balance"],
+    { group: "繳費", icon: "payments", items: [
+      ["系學會會費", "選方案、登記繳費", "fee.html", "payments", "繳錢 會費 系費 減免 fee"],
+      ["會費繳費狀態", "查自己繳了沒", "fee.html#status", "receipt_long", "收據 證明 登記碼 查詢"],
+      ["學雜費", "彰化銀行繳費單", "https://ebill.chb.com.tw/eBill/cs/student_login", "account_balance", "學費 註冊 繳費單 彰銀 收據 tuition"],
     ] },
-    { group: "住宿", items: [
-      ["宿舍報修", "燈壞、水管、冷氣", "https://aura.stust.edu.tw/dorm_fix/Login.aspx", "build"],
-      ["宿網設定", "宿舍網路怎麼接", "https://dorm-osa.stust.edu.tw/tc/node/NetworkSettings", "wifi"],
+    { group: "住宿", icon: "bed", items: [
+      ["宿舍報修", "燈壞、水管、冷氣", "https://aura.stust.edu.tw/dorm_fix/Login.aspx", "build", "維修 修理 壞掉 漏水 電燈 repair dorm"],
+      ["宿網設定", "宿舍網路怎麼接", "https://dorm-osa.stust.edu.tw/tc/node/NetworkSettings", "wifi", "網路 上網 斷網 wifi internet"],
     ] },
-    { group: "系上與系學會", items: [
-      ["資工系網站", "系辦公告、師資、課程", "https://csie.stust.edu.tw", "language"],
-      ["新生開學懶人導航", "時程、校園地圖、開學清單", "https://petertsai67.github.io/freshman-guide/", "explore"],
-      ["系學會展示館", "一年辦了什麼、怎麼運作", "https://stust-csiesa.github.io/csiesa-showcase/", "photo_library"],
+    { group: "系上與系學會", icon: "school", items: [
+      ["資工系網站", "系辦公告、師資、課程", "https://csie.stust.edu.tw", "language", "系網 老師 教授 系辦"],
+      ["新生開學懶人導航", "時程、校園地圖、開學清單", "https://petertsai67.github.io/freshman-guide/", "explore", "新生 開學 地圖 freshman"],
+      ["系學會展示館", "一年辦了什麼、怎麼運作", "https://stust-csiesa.github.io/csiesa-showcase/", "photo_library", "照片 成果 活動 相簿"],
     ] },
   ],
 

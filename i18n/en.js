@@ -584,7 +584,7 @@ window.I18N = {
 "金屬徽章": "Metal badge",
 "價格": "Price",
 "購買方式": "How to buy",
-"圖片是 3D 示意圖，實品照拍好後會換上。": "This is a 3D preview. We'll add photos of the real badge once they're taken.",
+"圖片是設計稿，實品照拍好後會換上。": "This is the design draft. We'll add photos of the real badge once they're taken.",
 "邊選邊看金額，選完直接登記。這裡是系學會會費，<1>學雜費請到彰化銀行繳費網</1>。": "See the price as you choose, then register right here. These are student association dues. <1>Pay tuition through Chang Hwa Bank</1>.",
 "你的身分": "About you",
 "符合的話可以少繳": "Any of these lowers your dues",
@@ -765,5 +765,12 @@ window.I18N = {
 "迷因組長": "Memes lead",
 "數位組長": "Digital lead",
 "數位組員": "Digital team",
-"系議員": "Student council representative"
+"系議員": "Student council representative",
+"前一年": "Previous year",
+"後一年": "Next year",
+"選你入學的學年度，下載教務處的 Excel 檔。": "Pick the year you entered and download the Excel file from Academic Affairs.",
+"下載課程時序表": "Download the curriculum table",
+"上課和請假": "Classes and leave",
+"最常用": "Most used",
+"分類": "Categories"
 };
