@@ -124,7 +124,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) wake
 if (matchMedia('(hover:hover)').matches) { document.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; tx = px / W * 2 - 1; ty = py / H * 2 - 1; }, { passive: true }); document.addEventListener('pointerleave', () => { px = py = -999; tx = ty = 0; }); }
 
 /* ── 換一句 ── */
-let cur = -1, hold = 0;
+const BEAT = 2000; let cur = -1, hold = 0;
 const all = [...box.querySelectorAll('.qr [data-q]')], pg = [...box.querySelector('.pg').children];
 const tabs = Q.map(q => { const f = q[1].split(/[?#]/)[0]; return [...document.querySelectorAll('.ng')].find(g => [...g.querySelectorAll('a')].some(a => a.getAttribute('href').split('#')[0] === f))?.querySelector('.nt'); });
 const glow = el => { if (!el || still) return; el.classList.remove('lit'); void el.offsetWidth; el.classList.add('lit'); };
@@ -135,15 +135,15 @@ function pick(i) {
   const old = first || still ? [] : [gd, qh].map((x, k) => { const c = x.cloneNode(true); c.classList.add('hgh'); if (!k) c.t = x.getAnimations({ subtree: true })[0]?.currentTime; c.style.top = `calc(50% + ${k ? oy : og}px)`; return c; });
   cur = i; now.href = Q[i][1]; now.dataset.q = i; gd.innerHTML = MARK.svg(Q[i][2]); qh.innerHTML = ask(i);
   all.forEach(a => a.classList.toggle('on', +a.dataset.q === i)); pg.forEach((x, j) => x.classList.toggle('on', j === i));
-  due = performance.now() + 6500; if (first) return;
+  due = performance.now() + (first ? 2600 : BEAT); if (first) return;
   /* 圖示轉一下交棒，舊句往上退、新句從下面上來 */
   if (old.length) {
     cbox.append(...old); /* 退場的圖示停在剛剛的姿勢，不跳回起點 */ if (old[0].t) old[0].getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = old[0].t; }); const E = 'cubic-bezier(.16,1,.3,1)', out = (x, k, d) => { x.animate(k, { duration: d, easing: 'ease-in', fill: 'forwards' }).onfinish = () => x.remove(); };
-    out(old[0], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'rotate(18deg) scale(.8)' }], 200); out(old[1], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-14px)' }], 170);
-    gd.animate([{ opacity: 0, transform: 'rotate(-22deg) scale(.76)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 120, easing: E, fill: 'backwards' });
-    qh.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 170, easing: E, fill: 'backwards' });
+    out(old[0], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'rotate(10deg) scale(.88)' }], 140); out(old[1], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }], 120);
+    gd.animate([{ opacity: 0, transform: 'rotate(-10deg) scale(.88)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 50, easing: E, fill: 'backwards' });
+    qh.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 290, delay: 60, easing: E, fill: 'backwards' });
   }
-  const dy = y0 - (go2.offsetTop - cbox.offsetHeight / 2); if (dy && !still) go2.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,.8,.24,1)' });
+  const dy = y0 - (go2.offsetTop - cbox.offsetHeight / 2); if (dy && !still) go2.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.22,.8,.24,1)' });
   all.forEach(a => { if (+a.dataset.q === i) glow(a); else a.classList.remove('lit'); }); tabs.forEach(x => x?.classList.remove('lit')); glow(tabs[i]);
   slide();
 }
@@ -156,14 +156,14 @@ function slide(snap) {
   rgo = c.reduce((a, b) => Math.abs(b - rx) < Math.abs(a - rx) ? b : a); if (snap || still) rx = rgo;
   /* 前後各要有字可看：一律停在中間那段 */
   if (rgo > -half * .5) { rgo -= half; rx -= half; } if (rgo < -half * 1.5) { rgo += half; rx += half; }
-  cancelAnimationFrame(rraf); const f = () => { rx += (rgo - rx) * .045; row.style.transform = `translate3d(${rx.toFixed(2)}px,0,0)`; if (Math.abs(rgo - rx) > .2) rraf = requestAnimationFrame(f); }; f();
+  cancelAnimationFrame(rraf); let rt = performance.now() - 16; const f = () => { const n = performance.now(); rx += (rgo - rx) * (1 - Math.exp(-6.5 * Math.min(.05, (n - rt) / 1000))); rt = n; row.style.transform = `translate3d(${rx.toFixed(2)}px,0,0)`; if (Math.abs(rgo - rx) > .2) rraf = requestAnimationFrame(f); }; f();
 }
-/* 每句停 6.5 秒；滑鼠停在問句上、手指按著的時候不換 */
-let due = performance.now() + 6500, press = false;
+/* 每兩秒換一句（BEAT）；滑鼠停在問句上、手指按著的時候不換 */
+let due = performance.now() + 2600, press = false;
 const auto = () => { const n = performance.now(); if (box.querySelector('[data-q]:hover') && !small) hold = n + 2500; if (n > due && !press && !document.hidden && n > hold && scrollY < innerHeight * .6 && !document.documentElement.classList.contains('open')) pick(cur + 1); };
 pick(0);
 document.fonts?.load(`700 40px ${getComputedStyle(qh).fontFamily}`, Q.map(q => q[0]).join('')).catch(() => {});
-if (!still) setInterval(auto, 500);
+if (!still) setInterval(auto, 100);
 box.addEventListener('pointerover', e => { const a = e.target.closest('[data-q]'); if (!a || e.pointerType !== 'mouse') return; hold = performance.now() + 4000; pick(+a.dataset.q); });
 box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && e.target.closest('[data-q]')) hold = performance.now() + 4000; }, { passive: true });
 box.addEventListener('focusin', e => { const a = e.target.closest('[data-q]'); if (a && a.matches(':focus-visible')) { hold = performance.now() + 9000; pick(+a.dataset.q); } });
