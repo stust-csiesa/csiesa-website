@@ -144,7 +144,7 @@ const OPS = {
 
 export async function GET(req) {
   const missing = NEED.filter(k => !env(k));
-  if (missing.length) return json({ missing });
+  if (missing.length) return json({ missing, build: env('VERCEL_GIT_COMMIT_SHA').slice(0, 7), on: env('VERCEL_ENV') }); /* build：看設定有沒有趕上這次部署 */
   if (!signedIn(req)) return json({ client: env('GOOGLE_CLIENT_ID') });
   try { const { news, events, trash } = await read(); return json({ ok: true, news, events, trash }); } catch (e) { return fail(e); }
 }
