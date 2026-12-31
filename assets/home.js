@@ -23,7 +23,12 @@ const KEY = {
 /* 日文沒有空格，這裡標出可以換行的地方 */
 const CUT = I18n.lang === 'ja' ? /(会費は|学生会って|近いうちの|卒業まで|卒業制作は|どの先生に|出られる|大会は|この|資格は|対象に|何に|何を|学生会の|ルールは|あと|必ず)/g : null;
 const wb = t => CUT ? esc(t).replace(CUT, '$1<wbr>') : esc(t);
-const ask = i => { const t = I18n.t(Q[i][0]), k = KEY[i], p = k ? t.indexOf(k) : -1; if (p < 0) return `<b class="kw">${esc(t)}</b>`; const z = t.slice(p + k.length), n = CUT && z.match(/^(は|って|の|まで)/)?.[0] || ''; return `<span>${wb(t.slice(0, p))}</span>${CUT && p ? '<wbr>' : ''}<b class="kw">${esc(k)}</b><span>${n}${n ? '<wbr>' : ''}${wb(z.slice(n.length))}</span>`; };
+/* 像素風：圖示全部語言都用，大字只有中文用（字是外框，旁邊留一份真的文字給螢幕閱讀器和搜尋）。要換回來改 assets/pixel.js 的 on */
+const PX = window.PIXEL?.on ? PIXEL : null, pz = PX && I18n.lang === 'zh';
+const gly = t => [...t].map(c => c === ' ' ? '<i class="ps2"></i>' : PX.glyph[c] ? `<svg viewBox="0 -880 ${PX.glyph[c][0]} 1000" style="width:${PX.glyph[c][0] / 1000}em"><path d="${PX.glyph[c][1]}"/></svg>` : esc(c)).join('');
+const pask = i => { const t = Q[i][0], k = KEY[i], p = t.indexOf(k), w = t.includes(' ') ? s => s.split(/(?<= )/).map(x => `<span class="nb2">${gly(x)}</span>`).join('') : gly; return `<span class="sr">${esc(t)}</span><span class="pxt" aria-hidden="true">${w(t.slice(0, p))}<b class="kw">${gly(k)}</b>${w(t.slice(p + k.length))}</span>`; };
+const icon = n => PX?.icon[n] ? `<svg class="pxi" viewBox="0 0 32 32">${PX.icon[n].map((d, i) => `<path${i ? ` class="f" style="--k:${i - 1}"` : ''} d="${d}"/>`).join('')}</svg>` : MARK.svg(n);
+const ask = i => { if (pz) return pask(i); const t = I18n.t(Q[i][0]), k = KEY[i], p = k ? t.indexOf(k) : -1; if (p < 0) return `<b class="kw">${esc(t)}</b>`; const z = t.slice(p + k.length), n = CUT && z.match(/^(は|って|の|まで)/)?.[0] || ''; return `<span>${wb(t.slice(0, p))}</span>${CUT && p ? '<wbr>' : ''}<b class="kw">${esc(k)}</b><span>${n}${n ? '<wbr>' : ''}${wb(z.slice(n.length))}</span>`; };
 /* 手機大字：十句共用一個字級。全部放得進一行就一行，不行才讓長的分成差不多長的兩行 */
 let fw = 0, fc;
 const fit = () => {
@@ -133,14 +138,14 @@ function pick(i) {
   const first = cur < 0, y0 = go2.offsetTop - cbox.offsetHeight / 2, oy = qh.offsetTop - cbox.offsetHeight / 2, og = gd.offsetTop - cbox.offsetHeight / 2;
   cbox.querySelectorAll('.hgh').forEach(x => x.remove());
   const old = first || still ? [] : [gd, qh].map((x, k) => { const c = x.cloneNode(true); c.classList.add('hgh'); if (!k) c.t = x.getAnimations({ subtree: true })[0]?.currentTime; c.style.top = `calc(50% + ${k ? oy : og}px)`; return c; });
-  cur = i; now.href = Q[i][1]; now.dataset.q = i; gd.innerHTML = MARK.svg(Q[i][2]); qh.innerHTML = ask(i);
+  cur = i; now.href = Q[i][1]; now.dataset.q = i; gd.innerHTML = icon(Q[i][2]); qh.innerHTML = ask(i);
   all.forEach(a => a.classList.toggle('on', +a.dataset.q === i)); pg.forEach((x, j) => x.classList.toggle('on', j === i));
   due = performance.now() + (first ? 2600 : BEAT); if (first) return;
   /* 圖示轉一下交棒，舊句往上退、新句從下面上來 */
   if (old.length) {
     cbox.append(...old); /* 退場的圖示停在剛剛的姿勢，不跳回起點 */ if (old[0].t) old[0].getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = old[0].t; }); const E = 'cubic-bezier(.16,1,.3,1)', out = (x, k, d) => { x.animate(k, { duration: d, easing: 'ease-in', fill: 'forwards' }).onfinish = () => x.remove(); };
-    out(old[0], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'rotate(10deg) scale(.88)' }], 140); out(old[1], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }], 120);
-    gd.animate([{ opacity: 0, transform: 'rotate(-10deg) scale(.88)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 50, easing: E, fill: 'backwards' });
+    out(old[0], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: PX ? 'translateY(-8px)' : 'rotate(10deg) scale(.88)' }], 140); out(old[1], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }], 120);
+    gd.animate([{ opacity: 0, transform: PX ? 'translateY(10px)' : 'rotate(-10deg) scale(.88)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 50, easing: E, fill: 'backwards' });
     qh.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 290, delay: 60, easing: E, fill: 'backwards' });
   }
   const dy = y0 - (go2.offsetTop - cbox.offsetHeight / 2); if (dy && !still) go2.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.22,.8,.24,1)' });

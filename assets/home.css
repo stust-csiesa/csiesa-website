@@ -25,6 +25,12 @@
 .mk-explore .p0{animation-name:m-cmp}@keyframes m-cmp{from{transform:rotate(-22deg)}to{transform:rotate(38deg)}}
 .mk-gavel .p1{animation:m-gav 2s infinite}@keyframes m-gav{0%,8%{transform:none;animation-timing-function:cubic-bezier(.4,0,.3,1)}52%,60%{transform:rotate(13deg);animation-timing-function:cubic-bezier(.5,0,.4,1)}96%,100%{transform:none}}
 .kw{font-weight:700;white-space:nowrap}
+/* 像素風的字和圖示：大小取格子的整數倍，邊才會利；重點用反白，四角各缺一格 */
+.pxt svg{display:inline-block;height:1em;vertical-align:-.12em;fill:currentColor;overflow:visible}.ps2{display:inline-block;width:.32em}.nb2{white-space:nowrap}
+.pxt .kw{display:inline-block;--n:.075em;margin:0 .12em;padding:.09em .1em .11em;line-height:1;background:var(--ink);color:var(--cream);clip-path:polygon(var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)),0 var(--n),var(--n) var(--n))}.pxt .kw svg{vertical-align:top}.pxt .kw:first-child{margin-left:0}
+.gd:has(.pxi){--g:128px}@media (min-width:1200px) and (min-height:720px){.gd:has(.pxi){--g:160px}}
+.gd .pxi{shape-rendering:crispEdges}.pxi .f{visibility:hidden;animation:pxf 2s calc(var(--k)*.25s - 2s) step-end infinite}@keyframes pxf{0%{visibility:visible}12.5%,100%{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.pxi .f[style*=":0"]{visibility:visible}}
 .hgh{position:absolute;left:0;right:0;pointer-events:none}.qh.hgh{padding:0 10px}
 .go2{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-top:14px}.go2 .ar{width:22px;height:22px;transition:transform .5s var(--out)}
 @media (hover:hover){a:hover .go2 .ar{transform:translateX(6px)}}
@@ -74,7 +80,7 @@ main>.hev{position:relative;padding-block:clamp(40px,5vw,76px) calc(150px + var(
 @media (max-width:760px){
   .hm{min-height:540px;max-height:860px}
   .hm .c{top:calc(50% - 46px);width:min(94vw,440px)}.now{padding:10px 4px}
-  .gd{--g:clamp(104px,32vw,136px);margin-bottom:14px}.qh{font-size:32px}
+  .gd{--g:clamp(104px,32vw,136px);margin-bottom:14px}.gd:has(.pxi){--g:112px}.qh{font-size:32px}
   .go2{margin-top:18px;padding:11px 18px 11px 22px;border-radius:999px;background:var(--peach);font-size:15px}
   .pg{display:flex;justify-content:center;gap:7px;position:absolute;left:0;right:0;bottom:168px}.pg i{width:5px;height:5px}
   .hm .qs{position:absolute;left:0;right:0;bottom:60px;padding:44px 0;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);mask:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
