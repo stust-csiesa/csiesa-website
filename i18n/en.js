@@ -787,5 +787,10 @@ window.I18N = {
 "看最近的活動": "See the events",
 "看錢花去哪": "See where the money goes",
 "看會費方案": "See the dues plans",
-"看畢業還差多少": "See what you need to graduate"
+"看畢業還差多少": "See what you need to graduate",
+"專業選修學程": "Elective track",
+"兩個應用學程選一個，修滿裡面的 18 學分，每一門課都列在時序表裡。": "Pick one of two applied tracks and earn 18 credits from it. Its courses are listed in the curriculum table.",
+"可以選哪兩個": "The two tracks",
+"人工智慧與多媒體應用學程": "AI and Multimedia Applications",
+"行動與雲端網路應用學程": "Mobile and Cloud Networking Applications"
 };

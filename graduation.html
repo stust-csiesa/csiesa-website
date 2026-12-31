@@ -69,7 +69,7 @@
   if (!GRAD.years.includes(+my.year)) my.year = YRS[0];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(my)); } catch {} };
   const mineCert = () => { try { const s = new Set((JSON.parse(localStorage.getItem("csiesa-certs")) || {})[w] || []); return CERTS[w].list.filter(c => s.has(c[0] + c[1])); } catch { return []; } };
-  const list = () => GRAD.items.filter(x => x.who.includes(w) && (!x.from || +my.year >= x.from));
+  const list = () => GRAD.items.filter(x => x.who.includes(w) && (!x.from || +my.year >= x.from) && (!x.to || +my.year <= x.to));
   const pick = v => Array.isArray(v) || typeof v === "string" ? v : v[w];
   const pts = () => own.reduce((a, c) => a + c[3], 0);
   const ok = x => x.type === "credit" ? +(my.credit[w] || 0) >= GRAD.need[w] : x.type === "cert" ? (w === "uni" ? pts() >= 2 : own.length > 0) : !!my.done[w + x.k];

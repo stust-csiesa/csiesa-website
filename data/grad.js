@@ -1,6 +1,6 @@
 /* 畢業盤點的項目。每一項都抄自學校或系上的正式文件（2026-12-31 查），規定改了這裡要一起改。
    k     代號，不可改（同學的勾選記在這個代號下）
-   who   適用學制 uni 四技、five 五專；from 從哪一個入學年度開始算
+   who   適用學制 uni 四技、five 五專；from、to 從哪一個入學年度算到哪一個
    type  credit 填學分、cert 從證照頁自動算、check 自己打勾
    more  [小標, [一行一點]]，可以展開的說明
    go    站內下一步 [文字, 網址]；src 依據 [文件名稱, 網址] */
@@ -18,6 +18,8 @@ window.GRAD = {
       by: { five110: "五專最低 220 學分，外系選修最多承認 12 學分。" },
       src: ["教務處課程時序表", "course"] },
     { k: "cross", icon: "hub", type: "check", who: ["uni"], from: 112, t: "跨領域學分學程", d: "完成一個跨領域學分學程，或選修兩門以上外系課程。", src: ["教務處課程時序表", "course"] },
+    { k: "track", icon: "account_tree", type: "check", who: ["uni"], to: 111, t: "專業選修學程", d: "兩個應用學程選一個，修滿裡面的 18 學分，每一門課都列在時序表裡。",
+      more: ["可以選哪兩個", ["人工智慧與多媒體應用學程", "行動與雲端網路應用學程"]], src: ["教務處課程時序表", "course"] },
     { k: "cert", icon: "workspace_premium", type: "cert", who: ["uni", "five"], t: "專業證照",
       d: { uni: "系上認可的證照累積 2 點。", five: "一張系上認可的證照。" }, go: ["勾選我的證照", "certs.html"], src: ["專業證照規定", "rule"] },
     { k: "lang", icon: "language", type: "check", who: ["uni"], t: "外語能力檢定", d: "下面過一項就可以，成績單要送到雙語教學推動中心登記。",

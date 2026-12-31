@@ -787,5 +787,10 @@ window.I18N = {
 "看最近的活動": "Xem các hoạt động",
 "看錢花去哪": "Xem tiền được dùng vào đâu",
 "看會費方案": "Xem các gói hội phí",
-"看畢業還差多少": "Xem còn thiếu gì để tốt nghiệp"
+"看畢業還差多少": "Xem còn thiếu gì để tốt nghiệp",
+"專業選修學程": "Nhóm môn tự chọn chuyên ngành",
+"兩個應用學程選一個，修滿裡面的 18 學分，每一門課都列在時序表裡。": "Chọn một trong hai nhóm ứng dụng và học đủ 18 tín chỉ trong nhóm đó. Các môn được liệt kê trong bảng chương trình học.",
+"可以選哪兩個": "Hai nhóm có thể chọn",
+"人工智慧與多媒體應用學程": "Ứng dụng trí tuệ nhân tạo và đa phương tiện",
+"行動與雲端網路應用學程": "Ứng dụng mạng di động và đám mây"
 };

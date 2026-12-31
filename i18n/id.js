@@ -787,5 +787,10 @@ window.I18N = {
 "看最近的活動": "Lihat kegiatan",
 "看錢花去哪": "Lihat uangnya dipakai ke mana",
 "看會費方案": "Lihat pilihan iuran",
-"看畢業還差多少": "Lihat apa yang kurang untuk lulus"
+"看畢業還差多少": "Lihat apa yang kurang untuk lulus",
+"專業選修學程": "Jalur mata kuliah pilihan",
+"兩個應用學程選一個，修滿裡面的 18 學分，每一門課都列在時序表裡。": "Pilih satu dari dua jalur terapan dan selesaikan 18 SKS di dalamnya. Mata kuliahnya tercantum di tabel kurikulum.",
+"可以選哪兩個": "Dua jalur yang tersedia",
+"人工智慧與多媒體應用學程": "Aplikasi Kecerdasan Buatan dan Multimedia",
+"行動與雲端網路應用學程": "Aplikasi Jaringan Seluler dan Cloud"
 };
