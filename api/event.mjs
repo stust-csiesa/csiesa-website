@@ -52,3 +52,5 @@ export async function GET(req) {
   if (kind === 'ics') return new Response(ics(e), { headers: { ...h, 'content-type': 'text/calendar; charset=utf-8', 'content-disposition': `inline; filename="${e.id}.ics"` } });
   return new Response(page(e), { headers: { ...h, 'content-type': 'text/html; charset=utf-8' } });
 }
+/* 有些抓預覽的程式會先只問檔頭 */
+export async function HEAD(req) { const r = await GET(req); return new Response(null, { status: r.status, headers: r.headers }); }
