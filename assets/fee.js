@@ -55,34 +55,55 @@
 
   /* ── 步驟 ── */
   const TITLE = ['你的身分', '方案', '你的資料', '確認登記'];
-  $('fs').innerHTML = TITLE.map((t, i) => `<li><button type="button" class="fh" data-s="${i}" aria-expanded="false"><i>${i + 1}</i><b>${t}</b><span></span></button><div class="fb"><div><div class="in2" id="b${i}"></div></div></div></li>`).join('');
-  const next = (t = '下一步') => `<button type="button" class="btn" data-next>${t}</button>`;
-  $('b0').innerHTML = `<div><div id="who" role="group" aria-label="學制"></div></div><div><h3>符合的話可以少繳</h3><div class="cuts" id="cuts" role="group" aria-label="減免">${FEE.cuts.map(([k, t, o, i]) => `<button type="button" data-c="${k}" aria-pressed="false">${IC(i)}<span>${t}</span><em>${o === null ? '個別核定' : o === 100 ? '免繳' : `減 ${o}%`}</em></button>`).join('')}</div></div><div id="proof"></div>${next()}`;
-  $('b1').innerHTML = `<div class="plans" id="plans" role="group" aria-label="方案"></div><div id="ppl" role="group" aria-label="幾個人一起"></div><p class="hint" id="tip"></p>${next()}`;
-  $('b2').innerHTML = `<div class="fis"><label class="fi"><span>姓名</span><input id="fn" autocomplete="name" maxlength="60"></label><label class="fi"><span>學號</span><input id="fi" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"></label></div><div id="mates"></div><input class="hp" id="web" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="fe" id="e2" role="alert"></p><p class="fine2">姓名和學號只用來核對會費、開繳費證明，由系學會財務部保管，不會公開。想查看、更正或刪除，私訊系學會就可以。</p>${next()}`;
+  $('fs').innerHTML = TITLE.map((t, i) => `<li hidden><button type="button" class="fh" data-s="${i}">${IC('check')}<b>${t}</b><span></span><em>修改</em></button><div class="fb"><div class="nth"><div aria-hidden="true">${TITLE.map((_, j) => `<i${j <= i ? ' class="y"' : ''}></i>`).join('')}</div><p>第 ${i + 1} 步，共 ${TITLE.length} 步</p></div><h2 tabindex="-1">${t}</h2><div class="in2" id="b${i}"></div></div></li>`).join('');
+  $('b0').innerHTML = `<div><div id="who" role="group" aria-label="學制"></div></div><div><h3>符合的話可以少繳</h3><div class="cuts" id="cuts" role="group" aria-label="減免">${FEE.cuts.map(([k, t, o, i]) => `<button type="button" data-c="${k}" aria-pressed="false">${IC(i)}<span>${t}</span><em>${o === null ? '個別核定' : o === 100 ? '免繳' : `減 ${o}%`}</em></button>`).join('')}</div></div><div id="proof"></div>`;
+  $('b1').innerHTML = `<div class="plans" id="plans" role="group" aria-label="方案"></div><div id="ppl" role="group" aria-label="幾個人一起"></div><p class="hint" id="tip"></p>`;
+  $('b2').innerHTML = `<div class="fis"><label class="fi"><span>姓名</span><input id="fn" autocomplete="name" maxlength="60"></label><label class="fi"><span>學號</span><input id="fi" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"></label></div><div id="mates"></div><input class="hp" id="web" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="fe" id="e2" role="alert"></p><p class="fine2">姓名和學號只用來核對會費、開繳費證明，由系學會財務部保管，不會公開。想查看、更正或刪除，私訊系學會就可以。</p>`;
 
-  const brief = i => i === 0 ? name(App.WHO, st.who) + (cut() ? `，${cut()[1]}` : '') : i === 1 ? `${name(PLAN, st.plan)}，${name(PPL, String(st.size))}` : i === 2 ? $('fi').value.trim().toUpperCase() : '';
+  const brief = i => i === 0 ? name(App.WHO, st.who) + (cut() ? `，${cut()[1]}` : '') : i === 1 ? `${name(PLAN, st.plan)}，${name(PPL, String(st.size))}${off() === null ? '' : `，${quote().due} 元`}` : i === 2 ? $('fi').value.trim().toUpperCase() : '';
   const can = () => S.ready && S.open;
+  /* 畫面上只有做完的（收成一行）和現在這一步，後面的先不顯示 */
   function steps(go) {
+    const fs = $('fs'), h0 = fs.offsetHeight, moved = go !== undefined && go !== st.step;
     if (go !== undefined) { st.step = go; st.far = Math.max(st.far, go); }
-    [...$('fs').children].forEach((li, i) => {
-      const on = i === st.step, ok = !on && i < st.far;
-      li.className = on ? 'on' : ok ? 'ok' : '';
-      const h = li.firstElementChild; h.setAttribute('aria-expanded', on); h.disabled = i > st.far;
-      h.children[0].innerHTML = ok ? IC('check') : i + 1;
-      h.children[2].textContent = ok ? brief(i) : '';
+    [...fs.children].forEach((li, i) => {
+      li.className = i === st.step ? 'on' : 'ok'; li.hidden = i > st.step;
+      say(li.querySelector('.fh span'), i < st.step ? brief(i) : '');
     });
-    if (st.step >= 2) gate();
+    gate(); act();
+    if (moved && !still) {
+      const ease = 'cubic-bezier(.16,1,.3,1)', on = fs.children[st.step];
+      fs.animate([{ height: h0 + 'px', overflow: 'clip' }, { height: fs.offsetHeight + 'px', overflow: 'clip' }], { duration: 560, easing: ease });
+      on.animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: ease });
+    }
   }
-  /* 不能線上登記的時候，在要填資料的地方直接說原因和下一步 */
+  /* 唯一的主要按鈕：寫清楚按了會去哪，還不能走的時候寫缺什麼。電腦放在卡片最下面，手機放在底部金額那一條 */
+  const phone = matchMedia('(max-width:980px)'), dock = document.createElement('div'); dock.className = 'dock';
+  const TO = ['下一步：選方案', '下一步：填資料', '下一步：確認登記'];
+  const lack = () => !$('fn').value.trim() ? '先填姓名' : !$('fi').value.trim() ? '先填學號' : [...$('mates').querySelectorAll('input')].slice(0, st.size === 2 ? FEE.group[0] - 1 : 1).some(x => !x.value.trim()) ? '先填同學的學號' : '';
+  function act() {
+    const home = phone.matches ? $('tk') : $('fs').children[st.step].lastElementChild;
+    if (dock.parentElement !== home) home.append(dock);
+    const q = quote(), miss = st.step === 2 && can() ? lack() : '', shut = st.step === 2 && !can();
+    const h = shut && !S.wait ? App.btn('用 Instagram 私訊', IG)
+      : `<button type="button" class="btn${miss ? ' soft' : ''}" id="go"${shut || busy ? ' disabled' : ''}><span>${shut ? '讀取中…' : busy ? '登記中…' : miss || TO[st.step] || (q.due === 0 ? '登記免繳' : q.due === null ? '登記，再跟財務部聊' : `登記，應繳 ${q.due} 元`)}</span>${miss || shut || busy || st.step > 2 ? '' : IC('arrow_forward')}</button>`;
+    if (dock.dataset.h !== h) { dock.innerHTML = h; dock.dataset.h = h; }
+  }
+  const flip = () => { if ($('fs')) act(); else phone.removeEventListener('change', flip); }; phone.addEventListener('change', flip);
+  dock.onclick = e => {
+    if (!e.target.closest('#go')) return;
+    if (st.step === 3) return send();
+    if (st.step === 2 && !check()) return;
+    steps(st.step + 1); focusStep(st.step);
+  };
+  /* 不能線上登記的時候，在要填資料的地方直接說原因 */
   function gate() {
     let g = $('gate2');
     const why = can() ? '' : S.wait ? '讀取中…' : S.fail ? S.fail : !S.ready || (S.ready && !S.start) ? '線上登記還沒開放。先私訊系學會，會有人幫你登記。' : S.today < S.start ? `${day(S.start)} 開始登記，到時候再回來。` : '這學期的繳費期限過了，下學期開學後四週內再來。';
-    $('b2').parentElement.parentElement.parentElement.classList.toggle('shut', !!why);
     [...$('b2').children].forEach(x => { if (x.id !== 'gate2') x.hidden = !!why || (x.id === 'mates' && !x.childElementCount); });
     if (!g) { $('b2').insertAdjacentHTML('afterbegin', '<div id="gate2"></div>'); g = $('gate2'); }
     g.hidden = !why;
-    g.innerHTML = why ? `<p class="hint">${IC('info')}<span>${why}</span></p><div class="acts" style="margin-top:16px">${App.btn('用 Instagram 私訊', IG)}</div>` : '';
+    g.innerHTML = why ? `<p class="hint">${IC('info')}<span>${why}</span></p>` : '';
   }
   function show() {
     const c = cut();
@@ -110,8 +131,7 @@
     const q = quote(), free = q.due === 0, ask = q.due === null;
     $('b3').innerHTML = `<p class="hint">${IC(free || ask ? 'badge' : 'payments')}<span>${free ? '登記後帶證明到 C103，核對完就完成。' : ask ? '登記後財務部會跟你確認金額。' : '只收現金。登記後帶到 C103 繳，去之前先私訊約時間。'}</span></p>
       <ul class="agree"><li>${IC('verified')}<span data-t>收款後就是社員，權利見<a href="law.html#charter-9">章程第九條</a>。</span></li><li>${IC('currency_exchange')}<span data-t>繳了原則上不退，休學或離校可以依<a href="law.html#fin-15">財務管理辦法第十五、十六條</a>申請。</span></li><li>${IC('forum')}<span data-t>對審核結果有意見，十四天內可以書面申訴，見<a href="law.html#fin-26">第二十六條</a>。</span></li></ul>
-      <p class="fe" id="e3" role="alert"></p><button type="button" class="btn" id="send">${free ? '登記免繳' : ask ? '登記，再跟財務部聊' : `登記，應繳 ${q.due} 元`}</button>`;
-    $('send').onclick = send;
+      <p class="fe" id="e3" role="alert"></p>`;
   }
   const SID = /^[0-9A-Z]{8,12}$/, up = x => x.value.trim().toUpperCase();
   function check() {
@@ -122,30 +142,30 @@
     const i = bad.indexOf(true); if (i >= 0) all[i].focus();
     return !$('e2').textContent;
   }
-  const focusStep = i => { const h = $('fs').children[i].firstElementChild; h.focus({ preventScroll: true }); setTimeout(() => { if (!h.isConnected) return; const r = h.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight * .6) scrollTo({ top: scrollY + r.top - 100, behavior: still ? 'instant' : 'smooth' }); }, still ? 0 : 380); };
+  const go = y => scrollTo({ top: scrollY + y - 96, behavior: still ? 'instant' : 'smooth' });
+  /* 捲到做完的幾行加上這一步都看得到的位置，焦點放在這一步的標題 */
+  const focusStep = i => { $('fs').children[i].querySelector('h2').focus({ preventScroll: true }); go($('fs').getBoundingClientRect().top); };
   $('fs').onclick = e => {
-    const h = e.target.closest('.fh'), n = e.target.closest('[data-next]'), c = e.target.closest('[data-c]'), p = e.target.closest('[data-p]');
+    const h = e.target.closest('.fh'), c = e.target.closest('[data-c]'), p = e.target.closest('[data-p]');
     if (c) { if (!st.cut) st.was = st.size; st.cut = st.cut === c.dataset.c ? '' : c.dataset.c; if (!st.cut) st.size = st.was; show(); }
     else if (p) { st.plan = p.dataset.p; show(); $('plans').querySelector(`[data-p=${st.plan}]`).focus({ preventScroll: true }); }
-    else if (n) { if (st.step === 2 && !check()) return; steps(st.step + 1); focusStep(st.step); }
-    else if (h) { const i = +h.dataset.s; if (i === 3 && st.step === 2 && !check()) return; if (i !== st.step) { steps(i); focusStep(i); } }
+    else if (h) { steps(+h.dataset.s); focusStep(st.step); }
   };
-  $('b2').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('e2').textContent = ''; });
-  $('b2').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); $('b2').querySelector('[data-next]').click(); } });
+  $('b2').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('e2').textContent = ''; act(); });
+  $('b2').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); $('go')?.click(); } });
   seg($('who'), App.WHO, st.who, v => { st.who = v; App.who.set(v); show(); });
   const setPpl = (() => { const set = seg($('ppl'), PPL, '0', v => { st.size = +v; show(); }); let cur = '0'; return v => { if (v !== cur || $('ppl').querySelector('[aria-pressed=true]')?.dataset.v !== v) set(v, true); cur = v; }; })();
 
   async function send() {
     if (busy) return;
-    if (!can()) { steps(2); return; }
-    if (!check()) { steps(2); return; }
-    busy = true; const b = $('send'), t = b.textContent; b.disabled = true; b.textContent = '登記中…'; $('e3').textContent = '';
+    if (!can() || !check()) { steps(2); focusStep(2); return; }
+    busy = true; act(); $('e3').textContent = '';
     try {
       const r = await api({ op: 'join', key: sendKey, who: st.who, plan: st.plan, size: st.size, off: off(), due: quote().due, name: $('fn').value, sid: up($('fi')), mates: [...$('mates').querySelectorAll('input')].map(up).filter(Boolean), web: $('web').value });
       sendKey = crypto.randomUUID?.() || String(Math.random()).slice(2) + Date.now() + 'xxxxxxxx';
       if (!$('done')) { keep(r.order); return; }
       card(r, true);
-    } catch (e) { if ($('e3')) { $('e3').textContent = e.message; b.disabled = false; b.textContent = t; } }
+    } catch (e) { busy = false; if ($('e3')) { act(); $('e3').textContent = e.message; $('e3').scrollIntoView({ block: 'center', behavior: still ? 'instant' : 'smooth' }); } }
     busy = false;
   }
 
@@ -173,7 +193,7 @@
     const me = { sid: o.sid, code: o.code };
     if ($('drop')) { let sure = false; $('drop').onclick = e => { if (!sure) { sure = true; e.target.textContent = '再按一次確定取消'; return; } act(() => api({ op: 'drop', ...me }), e.target); }; }
     if ($('prt')) $('prt').onclick = () => print();
-    $('more').onclick = () => { el.hidden = true; el.innerHTML = ''; $('pay').hidden = false; $('fn').value = $('fi').value = ''; $('mates').querySelectorAll('input').forEach(x => x.value = ''); st.far = 0; steps(0); pay(); tear(); focusStep(0); };
+    $('more').onclick = () => { el.hidden = true; el.innerHTML = ''; $('pay').hidden = false; $('fn').value = $('fi').value = ''; $('mates').querySelectorAll('input').forEach(x => x.value = ''); st.step = st.far = 0; steps(); pay(); tear(); focusStep(0); };
   }
   $('find').onsubmit = async e => {
     e.preventDefault(); if (busy) return;

@@ -150,6 +150,7 @@ window.I18N = {
 "南臺科技大學資訊工程系學會。活動報名、繳會費、查畢業門檻、讀法規，都從這裡開始。": "Student Association of Computer Science and Information Engineering at STUST. Sign up for events, pay dues, check graduation requirements and read our regulations here.",
 "看活動": "See events",
 "我不知道從哪開始": "Not sure where to start",
+"收合公告": "Collapse announcements",
 "最新公告": "Latest news",
 "今天想辦什麼事？": "What do you need today?",
 "我要繳會費": "Pay my dues",
@@ -592,7 +593,6 @@ window.I18N = {
 "個別核定": "Case by case",
 "減 {0}%": "{0}% off",
 "都不符合就直接下一步。依據是<1>財務管理辦法第十三條</1>。": "None of these? Just go on. See <1>Article 13 of the Financial Regulations</1>.",
-"下一步": "Next",
 "方案": "Plan",
 "大一可以考慮永久：跟每年繳、繳四年同樣是 {0} 元，但不用每年記得。": "First year? Consider lifetime: it costs NT${0}, the same as four yearly payments, with nothing to remember each year.",
 "還會讀三年以上的話，永久 {0} 元比較划算。": "If you have more than three years left, lifetime at NT${0} is the better deal.",
@@ -725,5 +725,14 @@ window.I18N = {
 "在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Choose a plan on the dues page to see the price. If you qualify for a reduction, select it and the price changes at once.",
 "{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "Same price for {0} to {1} people. With {2}, it's NT${3} each.",
 "第 {0} 位的學號（選填）": "Student ID, person {0} (optional)",
-"減免用在個人方案，一學期、一年、永久都可以選。": "Reductions apply to the individual plan: one semester, one year or lifetime."
+"減免用在個人方案，一學期、一年、永久都可以選。": "Reductions apply to the individual plan: one semester, one year or lifetime.",
+"下一步": "Next",
+"修改": "Edit",
+"第 {0} 步，共 {1} 步": "Step {0} of {1}",
+"下一步：選方案": "Next: choose a plan",
+"下一步：填資料": "Next: your details",
+"下一步：確認登記": "Next: review",
+"先填姓名": "Enter your name first",
+"先填學號": "Enter your student ID first",
+"先填同學的學號": "Enter your classmates’ IDs first"
 };

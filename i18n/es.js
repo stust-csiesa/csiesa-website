@@ -150,6 +150,7 @@ window.I18N = {
 "南臺科技大學資訊工程系學會。活動報名、繳會費、查畢業門檻、讀法規，都從這裡開始。": "Asociación de Estudiantes de Ciencias de la Computación e Ingeniería de la Información de STUST. Inscríbete en actividades, paga la cuota, consulta los requisitos de graduación y lee la normativa desde aquí.",
 "看活動": "Ver actividades",
 "我不知道從哪開始": "No sé por dónde empezar",
+"收合公告": "Contraer avisos",
 "最新公告": "Últimas noticias",
 "今天想辦什麼事？": "¿Qué necesitas hacer hoy?",
 "我要繳會費": "Quiero pagar la cuota",
@@ -592,7 +593,6 @@ window.I18N = {
 "個別核定": "Caso por caso",
 "減 {0}%": "{0}% menos",
 "都不符合就直接下一步。依據是<1>財務管理辦法第十三條</1>。": "¿Ninguna? Sigue adelante. Véase el <1>artículo 13 del Reglamento de Gestión Financiera</1>.",
-"下一步": "Siguiente",
 "方案": "Modalidad",
 "大一可以考慮永久：跟每年繳、繳四年同樣是 {0} 元，但不用每年記得。": "¿Estás en primero? Piensa en la vitalicia: NT${0}, lo mismo que cuatro pagos anuales, sin tener que acordarte cada año.",
 "還會讀三年以上的話，永久 {0} 元比較划算。": "Si te quedan más de tres años, la vitalicia por NT${0} sale mejor.",
@@ -725,5 +725,14 @@ window.I18N = {
 "在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Elige una modalidad en la página de cuotas para ver el importe. Si tienes derecho a reducción, selecciónala y el importe cambia al momento.",
 "{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "De {0} a {1} personas, mismo precio. Con {2}, NT${3} cada una.",
 "第 {0} 位的學號（選填）": "Número de la persona {0} (opcional)",
-"減免用在個人方案，一學期、一年、永久都可以選。": "La reducción vale para la cuota individual: un semestre, un año o vitalicia."
+"減免用在個人方案，一學期、一年、永久都可以選。": "La reducción vale para la cuota individual: un semestre, un año o vitalicia.",
+"下一步": "Siguiente",
+"修改": "Cambiar",
+"第 {0} 步，共 {1} 步": "Paso {0} de {1}",
+"下一步：選方案": "Siguiente: elegir plan",
+"下一步：填資料": "Siguiente: tus datos",
+"下一步：確認登記": "Siguiente: revisar",
+"先填姓名": "Primero, tu nombre",
+"先填學號": "Primero, tu número de estudiante",
+"先填同學的學號": "Primero, los números de tus compañeros"
 };

@@ -150,6 +150,7 @@ window.I18N = {
 "南臺科技大學資訊工程系學會。活動報名、繳會費、查畢業門檻、讀法規，都從這裡開始。": "Himpunan Mahasiswa Ilmu Komputer dan Teknik Informatika STUST. Daftar kegiatan, bayar iuran, cek syarat lulus, dan baca peraturan, semuanya mulai dari sini.",
 "看活動": "Lihat kegiatan",
 "我不知道從哪開始": "Saya bingung mulai dari mana",
+"收合公告": "Ciutkan pengumuman",
 "最新公告": "Berita terbaru",
 "今天想辦什麼事？": "Hari ini perlu apa?",
 "我要繳會費": "Saya mau bayar iuran",
@@ -592,7 +593,6 @@ window.I18N = {
 "個別核定": "Ditinjau khusus",
 "減 {0}%": "Potongan {0}%",
 "都不符合就直接下一步。依據是<1>財務管理辦法第十三條</1>。": "Tidak ada yang sesuai? Lanjut saja. Dasarnya <1>Pasal 13 Peraturan Pengelolaan Keuangan</1>.",
-"下一步": "Lanjut",
 "方案": "Paket",
 "大一可以考慮永久：跟每年繳、繳四年同樣是 {0} 元，但不用每年記得。": "Masih tahun pertama? Pertimbangkan seumur hidup: NT${0}, sama dengan empat kali bayar tahunan, tanpa perlu ingat tiap tahun.",
 "還會讀三年以上的話，永久 {0} 元比較划算。": "Kalau masih kuliah lebih dari tiga tahun, paket seumur hidup NT${0} lebih hemat.",
@@ -725,5 +725,14 @@ window.I18N = {
 "在會費頁選好方案就能看到金額。符合減免資格的同學，選了身分金額會馬上跟著變。": "Pilih paket di halaman iuran untuk melihat jumlahnya. Jika berhak atas keringanan, pilih kategorinya dan jumlahnya langsung berubah.",
 "{0} 到 {1} 人同價，湊滿 {2} 人平均一人 {3} 元。": "{0} sampai {1} orang harganya sama. Kalau {2} orang, NT${3} per orang.",
 "第 {0} 位的學號（選填）": "NIM orang ke-{0} (opsional)",
-"減免用在個人方案，一學期、一年、永久都可以選。": "Keringanan berlaku untuk paket sendiri: satu semester, satu tahun, atau seumur hidup."
+"減免用在個人方案，一學期、一年、永久都可以選。": "Keringanan berlaku untuk paket sendiri: satu semester, satu tahun, atau seumur hidup.",
+"下一步": "Lanjut",
+"修改": "Ubah",
+"第 {0} 步，共 {1} 步": "Langkah {0} dari {1}",
+"下一步：選方案": "Lanjut: pilih paket",
+"下一步：填資料": "Lanjut: isi data",
+"下一步：確認登記": "Lanjut: periksa",
+"先填姓名": "Isi nama dulu",
+"先填學號": "Isi nomor mahasiswa dulu",
+"先填同學的學號": "Isi nomor mahasiswa temanmu dulu"
 };
