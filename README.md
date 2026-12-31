@@ -88,4 +88,4 @@ python3 -m http.server 8000
 
 `assets/fonts/` 是 LINE Seed TW 切片後的版本（SIL Open Font License 1.1，授權文字在同資料夾）。日文、韓文、泰文用同系列的 LINE Seed，越南文用 Be Vietnam Pro，都在 `assets/fonts/i18n/`，只收了翻譯用到的字；之後新增的字會改用裝置內建字型。
 
-小物頁的圖片是 Blender 渲染的示意圖（`img/shirt-flat.webp`、`img/badge-scene.webp`），有實品照就直接換掉。徽章的 3D 轉動在 `assets/badge3d.js`，模型是 `assets/badge.bin`，點了按鈕才下載；自己寫的 WebGL，沒有用外部函式庫。
+小物頁的圖片是 Blender 渲染的示意圖（`img/shirt-mock.webp`、`img/badge-scene.webp`），有實品照就直接換掉。徽章的 3D 轉動在 `assets/badge3d.js`，模型是 `assets/badge.bin`，點了按鈕才下載；自己寫的 WebGL，沒有用外部函式庫。
