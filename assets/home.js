@@ -74,34 +74,41 @@ void main(){
   s=2.*c+3.; gl_PointSize=s*D; gl_Position=o<.012?vec4(3.,3.,0.,1.):vec4(p/V*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
 }`, `varying float s,c,o; varying vec3 h; void main(){ float d=length(gl_PointCoord-.5)*s, k=o*(1.-smoothstep(c-.5,c+.5,d)); gl_FragColor=vec4(h*k,k); }`);
 let W, H, DPR, cap = 2, N = 0, B0 = [0, 0, 0, 0], B1 = [0, 0, 0, 0], B2 = B1, hero = 0, footY = 1e6;
-/* gap 是圈距：太慢的機器會把它放大，點變少但排列一樣 */
-let gap = 0, slim = 1, key = '';
+let gap = 0, key = '';
 function build() {
-  const r0 = small ? 122 : Math.min(330, W * .25), cy = B0[1], R = Math.hypot(W / 2 / 1.18, Math.max(cy, H - cy + hero * .12) / .86) + 20, k = [small, slim, r0 | 0, R / 60 | 0].join(); if (k === key) return; key = k;
-  gap = (small ? 9.5 : 12.5) * slim; const P = [];
+  const r0 = small ? 122 : Math.min(330, W * .25), cy = B0[1], R = Math.hypot(W / 2 / 1.18, Math.max(cy, H + 90 - cy + hero * .12) / .86) + 20, k = [small, r0 | 0, R / 60 | 0].join(); if (k === key) return; key = k;
+  gap = small ? 9.5 : 12.5; const P = [];
   for (let q = r0, i = 0; q < R; q += gap * (1 + (q - r0) / 2600), i++) { const n = Math.round(Math.PI * 2 * q / (gap * 1.1)), big = Math.min(1, .5 + (q - r0) / (R - r0) * .75) * gap * .3; for (let j = 0; j < n; j++) P.push(q, j / n * Math.PI * 2 + i * .13, .05 * (i % 2 ? 1 : .6), big); }
   N = P.length / 4; S.buf('a', 4, new Float32Array(P));
 }
 const cbox = box.querySelector('.c'), now = box.querySelector('.now'), gd = box.querySelector('.gd'), qh = box.querySelector('.qh'), go2 = box.querySelector('.go2'), row = box.querySelector('.qr');
 const doc = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + scrollY + r.height / 2, r.width / 2, r.height / 2]; };
 function size() {
-  small = mq.matches; W = cv.clientWidth; H = cv.clientHeight; DPR = Math.min(devicePixelRatio || 1, cap);
-  cv.width = W * DPR; cv.height = H * DPR; S?.g.viewport(0, 0, cv.width, cv.height);
+  small = mq.matches; const w = cv.clientWidth, h = cv.clientHeight; DPR = Math.min(devicePixelRatio || 1, cap);
+  /* 手機往下滑時網址列收放只會改高度：高度只增不減，畫布就不會一直重設（重設會清空，看起來就是消失一下） */
+  H = small && w === W ? Math.max(H, h) : h; W = w; cv.style.height = small ? H + 'px' : '';
+  const cw = Math.round(W * DPR), ch = Math.round(H * DPR), re = cv.width !== cw || cv.height !== ch;
+  if (re) { cv.width = cw; cv.height = ch; S?.g.viewport(0, 0, cw, ch); }
   hero = box.offsetHeight; B0 = doc(cbox); B0[1] = box.offsetTop + cbox.offsetTop; B0[2] = small ? Math.min(W * .27, 120) : B0[2] * .55; B0[3] *= .6;
   B1 = doc($('evt').parentNode); B1[3] *= .5;
   B2 = doc($('strip')); B2[1] += B2[3] - 34; B2[2] = 120; B2[3] = 26;
   const ft = document.querySelector('.ft'); footY = ft ? ft.getBoundingClientRect().top + scrollY : 1e6;
   if (S) build();
+  if (re && T > 4) draw(performance.now()); /* 同一格內補畫，不留空白 */
 }
 /* 離開首頁就把繪圖資源還回去 */
 const bye = () => { S?.g.getExtension('WEBGL_lose_context')?.loseContext(); };
-let mx = 0, my = 0, tx = 0, ty = 0, px = -999, py = -999, raf = 0, T = 4, last = 0, rush = 0, jy = scrollY, slow = 0, cnt = 0;
+let mx = 0, my = 0, tx = 0, ty = 0, px = -999, py = -999, raf = 0, T = 4, last = 0, half = false, rush = 0, jy = scrollY, slow = 0, cnt = 0;
 function frame(n) {
-  raf = 0; if (!cv.isConnected) { bye(); return; } const ms = n - last, dt = Math.min(.05, ms / 1000 || 0); last = n; T += dt;
-  /* 連續 40 格平均太慢：先降解析度，再把圈距放大 */
-  if (ms < 200) { slow += ms; if (++cnt === 40) { if (slow / 40 > 24) { if (cap > 1) { cap = 1; size(); } else if (slim < 2) { slim *= 1.25; build(); } } slow = cnt = 0; } }
-  mx += (tx - mx) * .05; my += (ty - my) * .05;
-  jy = still ? scrollY : jy + (scrollY - jy) * Math.min(1, dt * 8);
+  raf = 0; if (!cv.isConnected) { bye(); return; } const ms = n - last;
+  if (half && ms < 24) { raf = requestAnimationFrame(frame); return; }
+  last = n; const dt = Math.min(.05, ms / 1000 || 0); T += dt;
+  /* 連續 40 格平均太慢：先降解析度（當場重畫），還是慢就隔格畫。不改點的數量和位置，才不會跳 */
+  if (ms < 200) { slow += ms; if (++cnt === 40) { const a = slow / 40; slow = cnt = 0; if (a > 24 && !half) { if (cap > 1.25) { cap = Math.max(1.25, Math.min(cap, devicePixelRatio) - .4); size(); } else half = true; } } }
+  jy = still ? scrollY : jy + (scrollY - jy) * Math.min(1, dt * 8); mx += (tx - mx) * .05; my += (ty - my) * .05;
+  const e = draw(n); if (!document.hidden && !still && e > 0) raf = requestAnimationFrame(frame);
+}
+function draw(n) {
   const ea = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, e0 = Math.max(200, B1[1] - 110), e1 = Math.max(e0 + 120, Math.min(footY - H * .55, document.documentElement.scrollHeight - H));
   const { g, U } = S, y = scrollY, k = rush ? Math.min(1, (n - rush) / 260) ** 2 : 0, cy = B0[1] - y * .12, e = Math.max(0, Math.min(1, (footY - y - H * .45) / (H * .5)));
   g.uniform2f(U('V'), W, H); g.uniform2f(U('C'), W / 2, cy); g.uniform2f(U('P'), px, py); g.uniform2f(U('M'), mx, my);
@@ -110,7 +117,7 @@ function frame(n) {
   g.uniform1f(U('T'), T); g.uniform1f(U('D'), DPR); g.uniform1f(U('K'), k); g.uniform1f(U('A'), e * (1 - .1 * Math.min(1, y / hero)));
   g.uniform4fv(U('B'), [B0[0], B0[1] - y, B0[2], B0[3], B1[0], B1[1] - y, B1[2], B1[3], B2[0], B2[1] - y, B2[2], B2[3]]);
   g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.POINTS, 0, N);
-  if (!document.hidden && !still && e > 0) raf = requestAnimationFrame(frame);
+  return e;
 }
 const wake = () => { if (S && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
@@ -221,7 +228,7 @@ let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) 
    海報沿著一道圓弧排開，橫跨整個螢幕；張數不夠就接著重複 ── */
 { const lv = EVENTS.filter(e => App.state(e).k !== 'end'), list = [...lv.sort((a, b) => a.start.localeCompare(b.start)), ...EVENTS.filter(e => App.state(e).k === 'end')].slice(0, 9), rn = list.length, n = rn * Math.ceil(9 / rn), st = $('strip');
   if (lv.length) $('evt').textContent = '近期活動';
-  st.innerHTML = Array.from({ length: n }, (_, i) => { const e = list[i % rn], s = App.state(e); return `<a href="events.html#${e.id}" data-i="${i}" draggable="false"${i < rn ? '' : ' tabindex="-1" aria-hidden="true"'}><span class="ph"><img src="${e.poster}" alt="${esc(e.title)}海報" loading="lazy" draggable="false"></span><b>${esc(e.title)}</b><small>${App.when(e)}　${s.t}</small></a>`; }).join('');
+  st.innerHTML = Array.from({ length: n }, (_, i) => { const e = list[i % rn], s = App.state(e); return `<a href="events.html#${e.id}" data-i="${i}" draggable="false"${i < rn ? '' : ' tabindex="-1" aria-hidden="true"'}><span class="ph"><img src="${e.poster}" alt="${esc(e.title)}海報" loading="lazy" decoding="async" draggable="false"></span><b>${esc(e.title)}</b><small>${App.when(e)}　${s.t}</small></a>`; }).join('');
   $('evn').innerHTML = `<button type="button" aria-label="上一個活動">${IC('arrow_forward')}</button><span aria-hidden="true">${'<i></i>'.repeat(rn)}</span><button type="button" aria-label="下一個活動">${IC('arrow_forward')}</button>`;
   const card = [...st.children], pt = [...$('evn').children[1].children]; let x = 0, v = 0, to = 0, drag = null, r = 0, lt = 0, cw = 0, on = -1;
   const wrap = d => { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; };
