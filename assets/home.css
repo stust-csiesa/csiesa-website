@@ -39,11 +39,9 @@
 @media (hover:hover){a:hover .go2 .ar{transform:translateX(6px)}}
 .qs a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;background:var(--paper);font-size:15px;line-height:1.35;white-space:nowrap;box-shadow:0 8px 24px -14px rgba(120,62,24,.5);transition:background .3s,transform .6s var(--spring)}
 .qs a.on{background:var(--peach)}.qs a:active{transform:scale(.95)}
-/* 換到哪一句，對應的問句卡和主選單就柔柔亮一下 */
+/* 換到哪一句，對應的問句卡就柔柔亮一下；主選單不亮 */
 .qs a.lit{animation:fl 7s calc(var(--n)*-1.3s) ease-in-out infinite alternate,lit 1.4s ease-in-out}
-.nt.lit:not(.on){animation:litn 1.4s ease-in-out}
 @keyframes lit{50%{background:#FBE3D5;box-shadow:0 8px 24px -14px rgba(120,62,24,.3),0 0 26px 2px rgba(250,206,178,.5)}}
-@keyframes litn{50%{background:#F9DCCB;box-shadow:0 0 22px 4px rgba(250,200,168,.65)}}
 @media (min-width:761px){
   .hm .qs a{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;animation:fl 7s calc(var(--n)*-1.3s) ease-in-out infinite alternate}
 }

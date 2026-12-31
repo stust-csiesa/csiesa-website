@@ -123,7 +123,6 @@ if (matchMedia('(hover:hover)').matches) { document.addEventListener('pointermov
 /* ── 換一句 ── */
 const BEAT = 2000; let cur = -1, hold = 0;
 const all = [...box.querySelectorAll('.qr [data-q]')];
-const tabs = Q.map(q => { const f = q[1].split(/[?#]/)[0]; return [...document.querySelectorAll('.ng')].find(g => [...g.querySelectorAll('a')].some(a => a.getAttribute('href').split('#')[0] === f))?.querySelector('.nt'); });
 const glow = el => { if (!el || still) return; el.classList.remove('lit'); void el.offsetWidth; el.classList.add('lit'); };
 function pick(i) {
   i = (i + Q.length) % Q.length; if (i === cur) return;
@@ -141,7 +140,7 @@ function pick(i) {
     qh.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 290, delay: 60, easing: E, fill: 'backwards' });
   }
   const dy = y0 - (go2.offsetTop - cbox.offsetHeight / 2); if (dy && !still) go2.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.22,.8,.24,1)' });
-  all.forEach(a => { if (+a.dataset.q === i) glow(a); else a.classList.remove('lit'); }); tabs.forEach(x => x?.classList.remove('lit')); glow(tabs[i]);
+  all.forEach(a => { if (+a.dataset.q === i) glow(a); else a.classList.remove('lit'); });
 }
 /* 每兩秒換一句（BEAT）；滑鼠停在問句上、手指按著的時候不換 */
 let due = performance.now() + 2600, press = false, opening = false;
@@ -304,11 +303,11 @@ async function opens() {
       x.globalAlpha = a[5] + (1 - a[5]) * c; x.fillStyle = `rgb(${a[2] + (63 - a[2]) * c | 0},${a[3] + (53 - a[3]) * c | 0},${a[4] + (32 - a[4]) * c | 0})`; x.fillRect(X + (s - z) / 2, Y + (s - z) / 2, z + .4 * (1 - arc), z + .4 * (1 - arc));
     }
   };
-  const DRAW = 850, SLIDE = 1000, GO = 2350, FLY = 1150;
+  const DRAW = 1500, SLIDE = 1750, GO = 3800, FLY = 1450;
   const slide = () => {
-    const E = 'cubic-bezier(.5,0,.12,1)'; lg.style.transform = 'none'; lg.animate([{ transform: alone }, { transform: 'none' }], { duration: 820, easing: E }); txt.style.opacity = 1;
+    const E = 'cubic-bezier(.5,0,.12,1)'; lg.style.transform = 'none'; lg.animate([{ transform: alone }, { transform: 'none' }], { duration: 1200, easing: E }); txt.style.opacity = 1;
     /* 每一行躲在自己的左緣後面，一行接一行滑出來 */
-    [...txt.children].forEach((r, i) => { const w = r.getBBox().width; r.querySelectorAll('.lg').forEach(g => g.animate([{ transform: `translateX(${-w - 6}px)`, opacity: 0 }, { opacity: 1, offset: .45 }, { transform: 'none', opacity: 1 }], { duration: 880, delay: 120 + i * 70, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' })); });
+    [...txt.children].forEach((r, i) => { const w = r.getBBox().width; r.querySelectorAll('.lg').forEach(g => g.animate([{ transform: `translateX(${-w - 6}px)`, opacity: 0 }, { opacity: 1, offset: .45 }, { transform: 'none', opacity: 1 }], { duration: 1300, delay: 180 + i * 100, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' })); });
   };
   const marks = [...lg.children].filter(n => n.tagName === 'g' && n !== txt); let t0 = 0, st = 0, slid = false;
   const step = t => {
@@ -318,9 +317,9 @@ async function opens() {
       if (!st) { st = 1; txt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' }); marks.forEach(m => m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' })); }
       paint(cl((k - GO) / FLY));
     } else if (k >= GO) return finish(true);
-    if (k > GO + 150) { const p = cl((k - GO - 150) / 1700); reveal = 1 - (1 - p) ** 2.6; wake(); }
-    if (k > GO + 620) { parts(0); el.style.pointerEvents = 'none'; }
-    if (k >= GO + FLY && st === 1) { st = 2; const keep = reveal; finish(false); const t1 = t; const f = n => { const p = cl((n - t0 - GO - 150) / 1700); reveal = Math.max(keep, 1 - (1 - p) ** 2.6); wake(); if (p < 1 && t1) requestAnimationFrame(f); }; requestAnimationFrame(f); return; }
+    if (k > GO + 150) { const p = cl((k - GO - 150) / 2100); reveal = 1 - (1 - p) ** 2.6; wake(); }
+    if (k > GO + 800) { parts(0); el.style.pointerEvents = 'none'; }
+    if (k >= GO + FLY && st === 1) { st = 2; const keep = reveal; finish(false); const t1 = t; const f = n => { const p = cl((n - t0 - GO - 150) / 2100); reveal = Math.max(keep, 1 - (1 - p) ** 2.6); wake(); if (p < 1 && t1) requestAnimationFrame(f); }; requestAnimationFrame(f); return; }
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
