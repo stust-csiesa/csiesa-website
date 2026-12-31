@@ -789,8 +789,12 @@ window.I18N = {
 "看會費方案": "Ver los planes de cuota",
 "看畢業還差多少": "Ver qué te falta para graduarte",
 "專業選修學程": "Itinerario de optativas",
-"兩個應用學程選一個，修滿裡面的 18 學分，每一門課都列在時序表裡。": "Elige uno de los dos itinerarios aplicados y completa 18 créditos en él. Sus asignaturas están en el plan de estudios.",
+"兩個應用學程選一個，修滿裡面的 18 學分，每一門課都列在時序表裡。": "Elige uno de los dos itinerarios aplicados y completa 18 créditos en él. Sus asignaturas figuran en el plan de estudios.",
 "可以選哪兩個": "Los dos itinerarios",
 "人工智慧與多媒體應用學程": "Aplicaciones de inteligencia artificial y multimedia",
-"行動與雲端網路應用學程": "Aplicaciones de redes móviles y en la nube"
+"行動與雲端網路應用學程": "Aplicaciones de redes móviles y en la nube",
+"課業與畢業": "Estudios y graduación",
+"系上生活": "Vida en el departamento",
+"組長": "Responsable",
+"組員": "Miembro"
 };

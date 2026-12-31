@@ -792,5 +792,9 @@ window.I18N = {
 "兩個應用學程選一個，修滿裡面的 18 學分，每一門課都列在時序表裡。": "Pick one of two applied tracks and earn 18 credits from it. Its courses are listed in the curriculum table.",
 "可以選哪兩個": "The two tracks",
 "人工智慧與多媒體應用學程": "AI and Multimedia Applications",
-"行動與雲端網路應用學程": "Mobile and Cloud Networking Applications"
+"行動與雲端網路應用學程": "Mobile and Cloud Networking Applications",
+"課業與畢業": "Study and graduation",
+"系上生活": "Campus life",
+"組長": "Lead",
+"組員": "Member"
 };

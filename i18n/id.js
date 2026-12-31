@@ -792,5 +792,9 @@ window.I18N = {
 "兩個應用學程選一個，修滿裡面的 18 學分，每一門課都列在時序表裡。": "Pilih satu dari dua jalur terapan dan selesaikan 18 SKS di dalamnya. Mata kuliahnya tercantum di tabel kurikulum.",
 "可以選哪兩個": "Dua jalur yang tersedia",
 "人工智慧與多媒體應用學程": "Aplikasi Kecerdasan Buatan dan Multimedia",
-"行動與雲端網路應用學程": "Aplikasi Jaringan Seluler dan Cloud"
+"行動與雲端網路應用學程": "Aplikasi Jaringan Seluler dan Cloud",
+"課業與畢業": "Kuliah dan kelulusan",
+"系上生活": "Kehidupan kampus",
+"組長": "Ketua tim",
+"組員": "Anggota"
 };

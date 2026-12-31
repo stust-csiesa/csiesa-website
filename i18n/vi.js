@@ -792,5 +792,9 @@ window.I18N = {
 "兩個應用學程選一個，修滿裡面的 18 學分，每一門課都列在時序表裡。": "Chọn một trong hai nhóm ứng dụng và học đủ 18 tín chỉ trong nhóm đó. Các môn được liệt kê trong bảng chương trình học.",
 "可以選哪兩個": "Hai nhóm có thể chọn",
 "人工智慧與多媒體應用學程": "Ứng dụng trí tuệ nhân tạo và đa phương tiện",
-"行動與雲端網路應用學程": "Ứng dụng mạng di động và đám mây"
+"行動與雲端網路應用學程": "Ứng dụng mạng di động và đám mây",
+"課業與畢業": "Học tập và tốt nghiệp",
+"系上生活": "Đời sống sinh viên",
+"組長": "Trưởng nhóm",
+"組員": "Thành viên"
 };

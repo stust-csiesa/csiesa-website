@@ -43,7 +43,7 @@ https://csiesa-website.vercel.app/admin 用系學會的 Google 帳號登入，�
 | 系上改證照清單 | `data/certs.js` |
 | 老師或實驗室異動 | `data/labs.js` |
 | 每月更新財報 | `data/finance.js` |
-| 換屆改幹部名單、開放招募表單 | `data/about.js` |
+| 換屆改部門與幹部名單、開放招募表單 | `data/about.js` |
 | 新增球隊 | `data/teams.js` |
 | 畢業規定變動 | `data/grad.js`，各入學年度的門檻都在裡面 |
 | 更新法規全文 | `data/laws.js` |
