@@ -69,14 +69,14 @@
   const pick = v => Array.isArray(v) || typeof v === "string" ? v : v[w];
   const pts = () => own.reduce((a, c) => a + c[3], 0);
   const ok = x => x.type === "credit" ? +(my.credit[w] || 0) >= GRAD.need[w] : x.type === "cert" ? (w === "uni" ? pts() >= 2 : own.length > 0) : !!my.done[w + x.k];
-  const url = s => s[1] === "rule" ? SITE.grad[w].rule : s[1];
+  const url = s => s[1] === "rule" ? SITE.grad[w].rule : s[1] === "course" ? SITE.grad[w].years[my.year] || SITE.grad[w].course : s[1];
   function row(x) {
     const on = ok(x), s = pick(x.src), n = +(my.credit[w] || 0), need = GRAD.need[w];
     const side = x.type === "credit" ? `<label class="cr"><input id="cr" type="number" inputmode="numeric" min="0" max="300" value="${n || ""}" placeholder="0" aria-label="已修學分"><span>／${need}</span></label>` : x.type === "cert" ? `<strong>${w === "uni" ? `${pts()}<small>／2 點</small>` : `${own.length}<small>／1 張</small>`}</strong>` : "";
     const code = x.k === "code" && own.find(c => c[4]);
     const name = `<i>${tick}</i><b>${IC(x.icon)}${x.t}</b>`;
     return `<li data-k="${w + x.k}" class="${on ? "ok" : ""}"><div class="gh">${x.type === "check" ? `<button type="button" class="gt" data-c="${x.k}" aria-pressed="${on}">${name}</button>` : `<div class="gt">${name}</div>`}${side}</div>
-      <p>${pick(x.d)}</p>${x.type === "credit" ? `<div class="mt2" style="--v:${Math.min(1, n / need)}"><i></i></div>` : ""}${code ? `<p class="tip">${IC("info")}<span>你勾的證照裡有一張可以抵免這一項，請向系上申請。</span></p>` : ""}
+      <p>${x.by?.[w + my.year] || pick(x.d)}</p>${x.type === "credit" ? `<div class="mt2" style="--v:${Math.min(1, n / need)}"><i></i></div><ul class="cs">${(GRAD.part[w][my.year] || GRAD.part[w][0]).map(([a, b]) => `<li><b>${b}</b><span>${a}</span></li>`).join("")}</ul>` : ""}${code ? `<p class="tip">${IC("info")}<span>你勾的證照裡有一張可以抵免這一項，請向系上申請。</span></p>` : ""}
       ${x.more ? `<details class="hist"><summary>${x.more[0]}</summary><ul class="dot">${x.more[1].map(t => `<li>${t}</li>`).join("")}</ul></details>` : ""}
       <div class="ga">${x.go ? `<a class="tl" ${App.attr(x.go[1])}>${x.go[0]}</a>` : ""}<a class="sr2" ${App.attr(url(s))}>${IC("description")}<span>${s[0]}</span></a></div></li>`;
   }
@@ -91,7 +91,7 @@
   function draw() {
     own = mineCert();
     App.swap($("gl"), () => $("gl").innerHTML = list().map(row).join(""));
-    App.say($("nt"), w === "uni" && +my.year < 112 ? "程式設計能力檢定從 112 學年度入學開始，你這一屆不用。校外實習是選修，不算門檻。" : "校外實習是選修，不算門檻。109 學年度以前入學的規定不同，請問系辦公室。");
+    App.say($("nt"), "校外實習是選修，不算門檻。109 學年度以前入學的規定不同，請問系辦公室。");
     tally();
   }
   const fresh = k => { const li = $("gl").querySelector(`[data-k="${w + k}"]:not(.gone)`), x = GRAD.items.find(i => i.k === k), o = ok(x); li.classList.toggle("ok", o); li.querySelector(".gt").setAttribute?.("aria-pressed", o); };

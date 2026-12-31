@@ -11,6 +11,7 @@
 window.EVENTS = [
 {
   id: "breeze", title: "七茶的微風", start: "2026-10-14", time: "13:00–22:00", place: "M 棟集賢廳 4 樓",
+  photos: ["img/breeze_p1.webp", "img/breeze_p2.webp", "img/breeze_p4.webp", "img/breeze_p3.webp", "img/breeze_p5.webp"],
   poster: "img/breeze.webp", form: "https://forms.gle/UFPvty2RX5LLM4Rf7", host: "七系聯合",
   text: "七個系，一場茶會。資管、行流、電機、工管資、電子、資工、高福一起為新生辦的跨系交流。"
 },
@@ -21,7 +22,7 @@ window.EVENTS = [
 },
 {
   id: "tassel", title: "撥穗典禮", start: "2026-06-13", time: "13:00–15:00", place: "C105", poster: "img/grad2.webp", host: "系學會主辦",
-  photos: ["img/grad_p1.webp", "img/grad_p3.webp"],
+  photos: ["img/grad_p6.webp", "img/grad_p1.webp", "img/grad_p5.webp", "img/grad_p4.webp", "img/grad_p3.webp"],
   text: "青春、撥穗、畢業，三張連作。替學長姐辦一場有儀式感的告別。"
 },
 {

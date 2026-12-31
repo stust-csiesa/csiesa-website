@@ -734,5 +734,21 @@ window.I18N = {
 "下一步：確認登記": "Lanjut: periksa",
 "先填姓名": "Isi nama dulu",
 "先填學號": "Isi nomor mahasiswa dulu",
-"先填同學的學號": "Isi nomor mahasiswa temanmu dulu"
+"先填同學的學號": "Isi nomor mahasiswa temanmu dulu",
+"寄信給我們": "Kirim email",
+"複製信箱": "Salin alamat email",
+"他系、廠商或同學都可以寄信、用 Instagram 私訊，或到 C 棟 C103 找我們。": "Jurusan lain, perusahaan, dan mahasiswa bisa mengirim email, pesan lewat Instagram, atau datang ke ruang C103, Gedung C.",
+"寄信或用 Instagram 私訊財務部，寫清楚想問哪個月、哪一筆。": "Kirim email atau pesan Instagram ke Bidang Keuangan, sebutkan bulan dan pos yang ditanyakan.",
+"寄信或用 Instagram 私訊，中文、英文都可以。": "Kirim email atau pesan Instagram dalam bahasa Mandarin atau Inggris.",
+"跨領域學分學程": "Program lintas bidang",
+"完成一個跨領域學分學程，或選修兩門以上外系課程。": "Selesaikan satu program SKS lintas bidang, atau ambil minimal dua mata kuliah dari jurusan lain.",
+"通識必修": "Umum wajib",
+"專業必修": "Wajib jurusan",
+"院專業必修": "Wajib fakultas",
+"系專業必修": "Wajib program studi",
+"專業選修": "Pilihan jurusan",
+"教務處課程時序表": "Tabel kurikulum bagian akademik",
+"四技最低 128 學分，外系選修最多承認 15 學分。": "Minimal 128 SKS. Mata kuliah pilihan dari jurusan lain diakui maksimal 15 SKS.",
+"五專最低 220 學分，外系選修最多承認 15 學分。": "Minimal 220 SKS. Mata kuliah pilihan dari jurusan lain diakui maksimal 15 SKS.",
+"五專最低 220 學分，外系選修最多承認 12 學分。": "Minimal 220 SKS. Mata kuliah pilihan dari jurusan lain diakui maksimal 12 SKS."
 };

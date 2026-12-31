@@ -734,5 +734,21 @@ window.I18N = {
 "下一步：確認登記": "Siguiente: revisar",
 "先填姓名": "Primero, tu nombre",
 "先填學號": "Primero, tu número de estudiante",
-"先填同學的學號": "Primero, los números de tus compañeros"
+"先填同學的學號": "Primero, los números de tus compañeros",
+"寄信給我們": "Envíanos un correo",
+"複製信箱": "Copiar el correo",
+"他系、廠商或同學都可以寄信、用 Instagram 私訊，或到 C 棟 C103 找我們。": "Otros departamentos, empresas y estudiantes pueden enviarnos un correo, escribirnos por Instagram o venir a la sala C103, edificio C.",
+"寄信或用 Instagram 私訊財務部，寫清楚想問哪個月、哪一筆。": "Escribe a Finanzas por correo o Instagram e indica el mes y el concepto.",
+"寄信或用 Instagram 私訊，中文、英文都可以。": "Escríbenos por correo o Instagram en chino o en inglés.",
+"跨領域學分學程": "Programa interdisciplinario",
+"完成一個跨領域學分學程，或選修兩門以上外系課程。": "Completa un programa interdisciplinario o cursa al menos dos asignaturas de otros departamentos.",
+"通識必修": "Generales obligatorios",
+"專業必修": "Obligatorios de carrera",
+"院專業必修": "Obligatorios de facultad",
+"系專業必修": "Obligatorios del departamento",
+"專業選修": "Optativos de carrera",
+"教務處課程時序表": "Plan de estudios de Asuntos Académicos",
+"四技最低 128 學分，外系選修最多承認 15 學分。": "Al menos 128 créditos. Se reconocen hasta 15 créditos optativos de otros departamentos.",
+"五專最低 220 學分，外系選修最多承認 15 學分。": "Al menos 220 créditos. Se reconocen hasta 15 créditos optativos de otros departamentos.",
+"五專最低 220 學分，外系選修最多承認 12 學分。": "Al menos 220 créditos. Se reconocen hasta 12 créditos optativos de otros departamentos."
 };

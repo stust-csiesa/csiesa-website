@@ -38,7 +38,7 @@
 <script>
 { const $ = id => document.getElementById(id), { esc } = App, wait = "整理中";
   $("l").innerHTML = TEAMS.map((t, i) => `<li class="rv" id="${t.id}" style="--i:${i}">${t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.name)}">` : ""}<h2>${IC(t.icon)}<span>${t.name}</span></h2><dl class="fac">${[["schedule", "練球時間", t.time], ["location_on", "地點", t.place], ["forum", "聯絡", t.contact && t.url ? `<a class="tl" ${App.attr(t.url)}>${esc(t.contact)}</a>` : esc(t.contact)]].map(([k, n, v]) => `<dt>${IC(k)}${n}</dt><dd${v ? "" : " class=\"wt\""}>${v || wait}</dd>`).join("")}</dl></li>`).join("");
-  $("ask").innerHTML = App.btn("用 Instagram 私訊", SITE.social[0].url);
+  $("ask").innerHTML = App.btn("用 Instagram 私訊", SITE.social[0].url) + (App.mail?.() ?? "");
 }
 </script>
 </body>

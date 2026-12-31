@@ -734,5 +734,21 @@ window.I18N = {
 "下一步：確認登記": "Next: review",
 "先填姓名": "Enter your name first",
 "先填學號": "Enter your student ID first",
-"先填同學的學號": "Enter your classmates’ IDs first"
+"先填同學的學號": "Enter your classmates’ IDs first",
+"寄信給我們": "Email us",
+"複製信箱": "Copy email address",
+"他系、廠商或同學都可以寄信、用 Instagram 私訊，或到 C 棟 C103 找我們。": "Other departments, companies and students can email us, message us on Instagram or visit room C103, Building C.",
+"寄信或用 Instagram 私訊財務部，寫清楚想問哪個月、哪一筆。": "Email the Finance Department or message them on Instagram, and say which month and which entry.",
+"寄信或用 Instagram 私訊，中文、英文都可以。": "Email us or message us on Instagram in Chinese or English.",
+"跨領域學分學程": "Interdisciplinary program",
+"完成一個跨領域學分學程，或選修兩門以上外系課程。": "Complete one interdisciplinary credit program, or take at least two courses from other departments.",
+"通識必修": "General required",
+"專業必修": "Major required",
+"院專業必修": "College required",
+"系專業必修": "Department required",
+"專業選修": "Major elective",
+"教務處課程時序表": "Academic Affairs curriculum table",
+"四技最低 128 學分，外系選修最多承認 15 學分。": "At least 128 credits. Up to 15 elective credits from other departments count.",
+"五專最低 220 學分，外系選修最多承認 15 學分。": "At least 220 credits. Up to 15 elective credits from other departments count.",
+"五專最低 220 學分，外系選修最多承認 12 學分。": "At least 220 credits. Up to 12 elective credits from other departments count."
 };

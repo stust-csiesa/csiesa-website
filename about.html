@@ -38,7 +38,7 @@
   <div class="rv" style="--i:1"><h2><i class="ic" data-ic="how_to_reg"></i>只想當社員</h2><p data-t>系上在學的同學辦完入社手續就是社員，能投票、優先參加活動。資格寫在<a href="law.html#charter-5">章程第五條</a>，入社從<a href="fee.html">繳會費</a>開始。</p></div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h rv"><h2>一年怎麼過</h2></div><ol class="yr" id="yr"></ol></div></section>
-<section class="band"><div class="wrap"><h2>想合作或有話想說？</h2><div><p>他系、廠商或同學都可以用 Instagram 私訊，也可以到 C 棟 C103 找我們。</p><div class="acts" id="ask"></div></div></div></section>
+<section class="band"><div class="wrap"><h2>想合作或有話想說？</h2><div><p>他系、廠商或同學都可以寄信、用 Instagram 私訊，或到 C 棟 C103 找我們。</p><div class="acts" id="ask"></div></div></div></section>
 </main>
 <script src="data/about.js"></script>
 <script>
@@ -47,7 +47,7 @@
   $("tm").innerHTML = A.team.length ? `<ul class="mem">${A.team.map(([r, n]) => `<li><small>${esc(r)}</small><b>${esc(n)}</b></li>`).join("")}</ul>` : App.soon("這一屆的名單整理中，確認後會放上來。");
   $("jn").innerHTML = A.join.form ? App.btn("填報名表", A.join.form) : App.btn("到 Instagram 看招募消息", ig);
   $("yr").innerHTML = A.year.map(([m, t, d], i) => `<li class="rv" style="--i:${i}"><em>${m}</em><b>${t}</b><span>${d}</span></li>`).join("");
-  $("ask").innerHTML = App.btn("私訊系學會", ig);
+  $("ask").innerHTML = App.btn("私訊系學會", ig) + (App.mail?.() ?? "");
 }
 </script>
 </body>

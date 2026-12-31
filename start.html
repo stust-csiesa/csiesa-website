@@ -38,9 +38,9 @@
 <li class="rv"><a href="events.html"><i class="ic" data-ic="event"></i><b>最近有什麼活動？</b><span>報名和歷年回顧</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
 <li class="rv"><a href="graduation.html"><i class="ic" data-ic="school"></i><b>我離畢業還差多少？</b><span>看自己還差哪幾項</span><svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a></li>
 </ol></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap two txt"><div class="rv"><h2><i class="ic" data-ic="forum"></i>還是不知道？直接問我們</h2><p>用 Instagram 私訊，中文、英文都可以。</p><p id="ask"></p></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap two txt"><div class="rv"><h2><i class="ic" data-ic="forum"></i>還是不知道？直接問我們</h2><p>寄信或用 Instagram 私訊，中文、英文都可以。</p><div class="acts" id="ask"></div></div></div></section>
 </main>
 <script>if (I18n.temp && I18n.lang === "en") { document.getElementById("keep").innerHTML = `<button class="btn" type="button">Keep the whole site in English</button>`; document.getElementById("keep").onclick = () => I18n.pick("en"); }
-document.getElementById("ask").innerHTML = App.btn("用 Instagram 私訊", SITE.social[0].url);</script>
+document.getElementById("ask").innerHTML = App.btn("用 Instagram 私訊", SITE.social[0].url) + (App.mail?.() ?? "");</script>
 </body>
 </html>

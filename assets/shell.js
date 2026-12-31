@@ -11,6 +11,8 @@ const ext = '<svg class="ar ext" viewBox="0 -960 960 960" aria-hidden="true"><pa
 const isExt = u => /^https?:/.test(u);
 const attr = u => `href="${esc(isExt(u) ? encodeURI(decodeURI(u)) : u)}"${isExt(u) ? ' target="_blank" rel="noopener"' : ''}`;
 const btn = (t, u, c = '') => `<a class="btn ${c} ${isExt(u) ? 'ext' : ''}" ${attr(u)}>${esc(t)}${isExt(u) ? ext : ar}</a>`;
+/* 寄信給系學會 */
+const mail = c => `<a class="btn ${c ?? 'soft'}" href="mailto:${esc(S.mail)}" title="${esc(S.mail)}">${IC('mail')}寄信給我們</a>`;
 /* 複製鈕：data-copy 是要複製的字，沒寫就複製旁邊那段 */
 const cpb = t => `<button class="cp" type="button" aria-label="${esc(I18n.t(t))}" title="${esc(I18n.t(t))}">${IC('content_copy')}</button>`;
 document.addEventListener('click', async e => {
@@ -222,7 +224,7 @@ const NK = 'csiesa-news-seen';
 const unread = () => { let a = []; try { a = JSON.parse(localStorage.getItem(NK)) || []; } catch {} return window.NEWS.some(x => !a.includes(x.id)); };
 const seenNews = () => { try { localStorage.setItem(NK, JSON.stringify(window.NEWS.map(x => x.id))); } catch {} };
 
-window.App = { unread, seenNews, today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip: u => visit(u, 'zoom') };
+window.App = { mail, unread, seenNews, today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip: u => visit(u, 'zoom') };
 
 /* 每一頁的內容放上去之後要補的：圖示、同類連結、標題後面的大標誌 */
 let seen = true;
@@ -254,7 +256,16 @@ async function load(path) {
   return { doc, list: await Promise.all(list.map(async ([src, code]) => [src, src ? (ran.has(src) && !src.startsWith('assets/') ? '' : await once(files, src)) : code])) };
 }
 const ours = u => u.origin === location.origin && /(\/|\.html)$/.test(u.pathname) && !u.search, inner = a => a && !a.target && !a.hasAttribute('download') && ours(a);
-const warm = e => { const a = e.target.closest?.('a[href]'); if (inner(a) && key(a) !== key(location)) load(key(a)).catch(() => {}); };
+/* 網站更新了，但這個分頁還開著舊的樣式和程式：下一次換頁就改成完整載入，免得新內容配到舊樣式。
+   只問檔頭、最多 20 秒一次；滑到連結或切回分頁時先問好，點下去不用等 */
+const CORE = ['assets/style.css', 'assets/home.css', 'assets/shell.js', 'assets/home.js', 'data/site.js', 'data/news.js', 'data/events.js', ...(I18n.lang === 'zh' ? [] : [`i18n/${I18n.lang}.js`])];
+let mark = null, old = false, asked = 0, asking = null;
+const fresh = () => {
+  if (old || Date.now() - asked < 20000) return asking; asked = Date.now();
+  return asking = Promise.all(CORE.map(f => fetch(f, { method: 'HEAD', cache: 'no-cache' }).then(r => r.ok ? r.headers.get('etag')?.replace(/^W\//, '') || r.headers.get('last-modified') : null))).then(v => { if (v.includes(null)) return; const s = v.join(); if (mark && s !== mark) old = true; mark ??= s; }).catch(() => {});
+};
+addEventListener('load', () => setTimeout(fresh, 300)); document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); });
+const warm = e => { const a = e.target.closest?.('a[href]'); if (inner(a) && key(a) !== key(location)) { fresh(); load(key(a)).catch(() => {}); } };
 for (const ev of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(ev, warm, { passive: true });
 addEventListener('load', () => { if (!navigator.connection?.saveData) setTimeout(() => (window.requestIdleCallback || setTimeout)(async () => { for (const [u] of NAV.flatMap(g => g[2].map(x => [x[1]]))) await load(key(new URL(u, location))).catch(() => {}); }), 1200); });
 
@@ -275,6 +286,8 @@ let kt; addEventListener('scroll', () => { clearTimeout(kt); kt = setTimeout(kee
 async function visit(href, kind = '', back = false) {
   const u = new URL(href, location), path = key(u), n = ++turn;
   if (!ours(u) || I18n.temp) { location.href = href; return; }
+  await Promise.race([fresh(), new Promise(r => setTimeout(r, 350))]);
+  if (old) { location.href = href; return; }
   let pg; try { pg = await load(path); } catch { location.href = href; return; }
   if (n !== turn) return;
   if (!back) { clearTimeout(kt); keep(); }
@@ -323,6 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <footer class="ft"><div class="wrap">
   <div class="ft-t">${Logo.build('lockup', 'mono')}<p class="ft-s">${S.social.map(x => `<a ${attr(x.url)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.icon}"/></svg>${esc(x.name)}</a>`).join('')}</p></div>
   <address><span>${IC('location_on')}${esc(S.address)}　${esc(S.office)}</span>${cpb('複製地址')}<a href="${esc(S.map)}" target="_blank" rel="noopener">在地圖上看</a></address>
+  <p class="ml">${IC('mail')}<a href="mailto:${esc(S.mail)}" translate="no">${esc(S.mail)}</a>${cpb('複製信箱')}</p>
   <div class="fine"><p class="col" translate="no">@Southern Taiwan University of Science and Technology. CSIE Student Association <span>${S.social.map((x, i) => `<a ${attr(x.url)}>${'①②③④⑤'[i]}${esc(x.name)}</a>`).join(" ")}</span></p><p>校務規定以學校公告為準｜網站內容更新到 ${upd}</p></div>
 </div></footer>`);
   dress();

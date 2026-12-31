@@ -522,13 +522,13 @@ html:not([lang^=zh]) .pts li{grid-template-columns:14em minmax(0,1fr)}
 @media (hover:hover){.left a:hover{background:var(--paper)}}
 .gl>li{position:relative;padding:20px 0 22px;border-bottom:1px solid var(--hair)}.gl>li:first-child{padding-top:4px}
 .gl>li.hit::before{content:"";position:absolute;inset:4px -16px;border-radius:16px;background:var(--peach);opacity:0;animation:hit 2s var(--io);pointer-events:none;z-index:-1}.gl{isolation:isolate}
-.gh{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:16px}.gh>.gt{min-width:0}.gh>strong,.gh>label{flex:none}
 .gt{display:flex;align-items:center;gap:14px;text-align:left;min-height:44px}.gt b{display:flex;align-items:center;gap:9px;font-size:18px;line-height:1.4}.gt b .ic{width:22px;height:22px}
 .gt>i{flex:none;width:28px;height:28px;border-radius:50%;border:1.8px solid rgba(63,53,32,.38);display:grid;place-items:center;transition:background .25s,border-color .25s,transform .5s var(--spring)}div.gt>i{border-style:dashed}
 .gt>i svg{width:19px;height:19px;fill:none;stroke:var(--cream);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s var(--out)}
 .ok .gt>i{background:var(--ink);border:1.8px solid var(--ink);transform:scale(1.06)}.ok .gt>i svg{stroke-dashoffset:0}
 @media (hover:hover){button.gt:hover>i{border-color:var(--ink);transform:scale(1.08)}}
-.gl p,.gl .hist,.ga,.mt2{margin-left:42px}.gl p{color:var(--ink2);max-width:40em}
+.gl p,.gl .hist,.ga,.mt2,.cs{margin-left:42px}.gl p{color:var(--ink2);max-width:40em}
 .gl .hist{margin-top:2px}.dot li{display:block!important;position:relative;padding-left:18px;line-height:1.85}.dot li::before{content:"";position:absolute;left:3px;top:.8em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
 .gl .tip{display:flex;gap:8px;margin-top:8px;color:var(--ink);font-weight:700;font-size:15px}.gl .tip .ic{margin-top:.28em;width:1.1em;height:1.1em}
 .ga{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:15px}.sr2{display:inline-flex;align-items:center;gap:6px;font-weight:700}.sr2 .ic{width:17px;height:17px}
@@ -536,7 +536,7 @@ html:not([lang^=zh]) .pts li{grid-template-columns:14em minmax(0,1fr)}
 .cr{display:flex;align-items:baseline;gap:2px;white-space:nowrap}.cr input{width:4.2em;height:44px;text-align:right;border:1.5px solid var(--hair);border-radius:13px;background:var(--paper);padding:0 10px;font-size:18px;appearance:textfield;-moz-appearance:textfield}.cr input::-webkit-inner-spin-button{display:none}.cr input:focus{outline:none;border-color:var(--ink)}.cr span{color:var(--ink2);font-size:15px}
 .mt2{height:8px;border-radius:9px;background:rgba(63,53,32,.1);overflow:hidden;margin-top:12px;max-width:40em}.mt2 i{display:block;height:100%;border-radius:9px;background:var(--ink);width:100%;transform-origin:0 50%;transform:scaleX(var(--v));transition:transform .7s var(--out)}
 @media (max-width:980px){#left{display:none}}
-@media (max-width:520px){.gl p,.gl .hist,.ga,.mt2{margin-left:0}.gt{gap:11px}}
+@media (max-width:520px){.gl p,.gl .hist,.ga,.mt2,.cs{margin-left:0}.gt{gap:11px}}
 @media (max-width:520px){.sib{margin-left:-10px;gap:2px}.sib a{padding:4px 10px;min-height:36px}.sib .ic{display:none}}
 
 /* 頁尾：標誌與社群一排，最底一行襯字；分類連結都在主選單 */
@@ -576,3 +576,10 @@ html:not([lang^=zh]) .pts li{grid-template-columns:14em minmax(0,1fr)}
 .tms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}.tms li{background:var(--paper);border-radius:28px;padding:clamp(22px,2.8vw,40px);scroll-margin-top:100px}
 .tms h2{display:flex;align-items:center;gap:14px;margin-bottom:20px}.tms h2 .ic{width:1.15em;height:1.15em}.tms .fac{margin:0;padding:20px 0 0;border-bottom:0}.tms .wt{font-weight:400;color:var(--ink2)}.tms img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin-bottom:22px}
 @media (max-width:760px){.tms{grid-template-columns:minmax(0,1fr)}}
+.cs{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:16px}.cs li{display:flex!important;flex-direction:column;line-height:1.35}.cs b{font-size:20px;font-variant-numeric:tabular-nums}.cs span{font-size:13px;color:var(--ink2)}
+
+/* 頁尾的信箱 */
+.ft .ml{display:flex;align-items:center;gap:8px;margin-top:2px;color:#DDD2C1}.ft .ml .ic{width:16px;height:16px;flex:none;opacity:.75}.ft .ml a{font-weight:700;color:var(--cream);padding:5px 0;overflow-wrap:anywhere}.ft .ml .cp{margin:-4px 0 -4px -2px}
+/* 可以橫滑的切換鈕：不要壓縮，字才不會疊到隔壁 */
+.scr .seg{max-width:none}html .scr .seg button[type]{flex:none;white-space:nowrap}
+html:not([lang^=zh]) .yr em{white-space:normal;font-size:18px;line-height:1.3}

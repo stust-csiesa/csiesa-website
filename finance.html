@@ -42,7 +42,7 @@
   <li><b><i class="ic" data-ic="campaign"></i>大型活動</b><span>先公告預支多少，辦完再公告花到哪裡。</span></li>
   <li><b><i class="ic" data-ic="calendar_month"></i>每學期結束</b><span data-t>公告會費應收、實收、退還和結餘。依據是<a class="tl" href="law.html#fin-25">財務管理辦法第二十五條</a>。</span></li>
 </ul></div></section>
-<section class="band"><div class="wrap"><h2>對帳目有疑問？</h2><div><p>用 Instagram 私訊財務部，寫清楚想問哪個月、哪一筆。</p><div class="acts" id="ask"></div></div></div></section>
+<section class="band"><div class="wrap"><h2>對帳目有疑問？</h2><div><p>寄信或用 Instagram 私訊財務部，寫清楚想問哪個月、哪一筆。</p><div class="acts" id="ask"></div></div></div></section>
 </main>
 <script src="data/finance.js"></script>
 <script>
@@ -53,7 +53,7 @@
   $("tbl").innerHTML = [...B].reverse().map(([m, v]) => `<li><span>${ym(m)}</span><span>${fmt(v)}</span></li>`).join("");
   const bars = (id, L) => { const m = Math.max(...F.income.concat(F.spend).map(x => x[1])); $(id).innerHTML = L.map(([k, v], i) => `<li style="--w:${v / m};--i:${i}"><span>${k}</span><i></i><b>${fmt(v)}</b></li>`).join(""); };
   bars("inc", F.income); bars("exp", F.spend);
-  $("ask").innerHTML = App.btn("私訊系學會", SITE.social[0].url);
+  $("ask").innerHTML = App.btn("私訊系學會", SITE.social[0].url) + (App.mail?.() ?? "");
   /* 折線圖 */
   const box = $("bal"), tip = $("tip"); let W = 0, x, y, at = -1, first = true;
   const H = 260, L = 8, R = 14, T = 22, D = 34;

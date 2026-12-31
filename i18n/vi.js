@@ -734,5 +734,21 @@ window.I18N = {
 "下一步：確認登記": "Tiếp: xem lại",
 "先填姓名": "Điền họ tên trước",
 "先填學號": "Điền mã số sinh viên trước",
-"先填同學的學號": "Điền mã số của bạn cùng đóng trước"
+"先填同學的學號": "Điền mã số của bạn cùng đóng trước",
+"寄信給我們": "Gửi email",
+"複製信箱": "Sao chép địa chỉ email",
+"他系、廠商或同學都可以寄信、用 Instagram 私訊，或到 C 棟 C103 找我們。": "Khoa khác, doanh nghiệp hay sinh viên đều có thể gửi email, nhắn Instagram hoặc đến phòng C103, tòa C.",
+"寄信或用 Instagram 私訊財務部，寫清楚想問哪個月、哪一筆。": "Gửi email hoặc nhắn Ban Tài chính qua Instagram, ghi rõ tháng nào và khoản nào.",
+"寄信或用 Instagram 私訊，中文、英文都可以。": "Gửi email hoặc nhắn Instagram bằng tiếng Trung hoặc tiếng Anh đều được.",
+"跨領域學分學程": "Chương trình liên ngành",
+"完成一個跨領域學分學程，或選修兩門以上外系課程。": "Hoàn thành một chương trình tín chỉ liên ngành, hoặc học ít nhất hai môn của khoa khác.",
+"通識必修": "Đại cương bắt buộc",
+"專業必修": "Chuyên ngành bắt buộc",
+"院專業必修": "Bắt buộc của viện",
+"系專業必修": "Bắt buộc của khoa",
+"專業選修": "Chuyên ngành tự chọn",
+"教務處課程時序表": "Bảng chương trình học của phòng đào tạo",
+"四技最低 128 學分，外系選修最多承認 15 學分。": "Tối thiểu 128 tín chỉ. Môn tự chọn của khoa khác được tính tối đa 15 tín chỉ.",
+"五專最低 220 學分，外系選修最多承認 15 學分。": "Tối thiểu 220 tín chỉ. Môn tự chọn của khoa khác được tính tối đa 15 tín chỉ.",
+"五專最低 220 學分，外系選修最多承認 12 學分。": "Tối thiểu 220 tín chỉ. Môn tự chọn của khoa khác được tính tối đa 12 tín chỉ."
 };
