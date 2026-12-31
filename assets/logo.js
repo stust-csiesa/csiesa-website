@@ -56,5 +56,5 @@ function draw(svg, { dur = 1500, delay = 0 } = {}) {
   };
   svg._raf = requestAnimationFrame(tick);
 }
-window.Logo = { build, draw, setPen };
+window.Logo = { build, draw, setPen, ease };
 })();

@@ -266,9 +266,10 @@ async function opens() {
   opening = true; reveal = 0;
   const el = document.createElement('div'); el.className = 'itr'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = Logo.build('lockup') + '<canvas></canvas>'; document.body.append(el);
   const lg = el.firstChild, cv2 = el.lastChild, x = cv2.getContext('2d'), lw = lg.getBoundingClientRect().width, u = lw / 278;
-  /* 標誌放在圖示和問句的中間，左右置中 */
-  const gr = gd.firstElementChild.getBoundingClientRect(), lx = (W - lw) / 2, ly = gr.top + gr.height * .5 - 28 * u + (small ? 20 : 30);
+  /* 標誌單獨在畫面正中間畫出來，再往左讓位，文字從它旁邊滑出來 */
+  const gr = gd.firstElementChild.getBoundingClientRect(), lx = (W - lw) / 2, ly = innerHeight / 2 - 28.4 * u, alone = `translateX(${91.8 * u}px) scale(1.5)`;
   lg.style.left = lx + 'px'; lg.style.top = ly + 'px'; Logo.setPen(lg, 0);
+  const txt = lg.querySelector('.ltxt'); txt.style.opacity = 0; lg.style.transformOrigin = '16.98% 50.7%'; lg.style.transform = alone;
   let done = false; const ends = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'];
   const finish = quick => {
     if (done) return; done = true; ends.forEach(k => removeEventListener(k, skip)); opening = false; due = performance.now() + 2400;
@@ -303,10 +304,16 @@ async function opens() {
       x.globalAlpha = a[5] + (1 - a[5]) * c; x.fillStyle = `rgb(${a[2] + (63 - a[2]) * c | 0},${a[3] + (53 - a[3]) * c | 0},${a[4] + (32 - a[4]) * c | 0})`; x.fillRect(X + (s - z) / 2, Y + (s - z) / 2, z + .4 * (1 - arc), z + .4 * (1 - arc));
     }
   };
-  const DRAW = 950, GO = 1620, FLY = 1150; Logo.draw(lg, { dur: DRAW });
-  const txt = lg.querySelector('.ltxt'), marks = [...lg.children].filter(n => n.tagName === 'g' && n !== txt); let t0 = 0, st = 0;
+  const DRAW = 850, SLIDE = 1000, GO = 2350, FLY = 1150;
+  const slide = () => {
+    const E = 'cubic-bezier(.5,0,.12,1)'; lg.style.transform = 'none'; lg.animate([{ transform: alone }, { transform: 'none' }], { duration: 820, easing: E }); txt.style.opacity = 1;
+    /* 每一行躲在自己的左緣後面，一行接一行滑出來 */
+    [...txt.children].forEach((r, i) => { const w = r.getBBox().width; r.querySelectorAll('.lg').forEach(g => g.animate([{ transform: `translateX(${-w - 6}px)`, opacity: 0 }, { opacity: 1, offset: .45 }, { transform: 'none', opacity: 1 }], { duration: 880, delay: 120 + i * 70, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' })); });
+  };
+  const marks = [...lg.children].filter(n => n.tagName === 'g' && n !== txt); let t0 = 0, st = 0, slid = false;
   const step = t => {
     if (done) return; t0 ||= t; const k = t - t0;
+    if (!slid) Logo.setPen(lg, Logo.ease(cl(k / DRAW))); if (k >= SLIDE && !slid) { slid = true; slide(); }
     if (k >= GO && cells) {
       if (!st) { st = 1; txt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' }); marks.forEach(m => m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' })); }
       paint(cl((k - GO) / FLY));
