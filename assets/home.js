@@ -32,12 +32,12 @@ const fit = () => {
 };
 const ar = '<svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg>';
 const mq = matchMedia('(max-width:760px)'); let small = mq.matches;
-/* 電腦版問句散在四周：[x%, y%]；手機是一排，自己慢慢往前走 */
+/* 電腦版問句散在四周：[x%, y%]；手機是兩列兩顆，全部看得到 */
 const POS = [[19, 25], [80, 21], [17, 58], [81, 70]];
-const pill = (q, i, c) => `<a href="${q[1]}" data-q="${i}" style="--x:${POS[i][0]}%;--y:${POS[i][1]}%;--n:${i}"${c ? ' class="cp2" tabindex="-1" aria-hidden="true"' : ''}>${esc(q[0])}</a>`;
+const pill = (q, i) => `<a href="${q[1]}" data-q="${i}" style="--x:${POS[i][0]}%;--y:${POS[i][1]}%;--n:${i}">${esc(q[0])}</a>`;
 
 box.className = 'hm';
-box.innerHTML = `<h1 class="sr">南臺資工系學會</h1><div class="c"><a href="${Q[0][1]}" data-q="0" class="now" draggable="false"><span class="gd" aria-hidden="true"></span><span class="qh" translate="no"></span><span class="go2">帶我去${ar}</span></a></div><div class="pg" aria-hidden="true">${'<i></i>'.repeat(Q.length)}</div><div class="qs"><div class="qr">${Q.map((q, i) => pill(q, i)).join('')}${Q.map((q, i) => pill(q, i, 1)).join('').repeat(2)}</div></div>`;
+box.innerHTML = `<h1 class="sr">南臺資工系學會</h1><div class="c"><a href="${Q[0][1]}" data-q="0" class="now" draggable="false"><span class="gd" aria-hidden="true"></span><span class="qh" translate="no"></span><span class="go2">帶我去${ar}</span></a></div><div class="qs"><div class="qr">${Q.map((q, i) => pill(q, i)).join('')}</div></div>`;
 
 /* ── WebGL 小工具 ── */
 function gl(cv, vs, fs) {
@@ -77,7 +77,7 @@ function build() {
   for (let q = r0, i = 0; q < R; q += gap * (1 + (q - r0) / 2600), i++) { const n = Math.round(Math.PI * 2 * q / (gap * 1.1)), big = Math.min(1, .5 + (q - r0) / (R - r0) * .75) * gap * .3; for (let j = 0; j < n; j++) P.push(q, j / n * Math.PI * 2 + i * .13, .05 * (i % 2 ? 1 : .6), big); }
   N = P.length / 4; S.buf('a', 4, new Float32Array(P));
 }
-const cbox = box.querySelector('.c'), now = box.querySelector('.now'), gd = box.querySelector('.gd'), qh = box.querySelector('.qh'), go2 = box.querySelector('.go2'), row = box.querySelector('.qr');
+const cbox = box.querySelector('.c'), now = box.querySelector('.now'), gd = box.querySelector('.gd'), qh = box.querySelector('.qh'), go2 = box.querySelector('.go2');
 const doc = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + scrollY + r.height / 2, r.width / 2, r.height / 2]; };
 function size() {
   small = mq.matches; const w = cv.clientWidth, h = cv.clientHeight; DPR = Math.min(devicePixelRatio || 1, cap);
@@ -121,7 +121,7 @@ if (matchMedia('(hover:hover)').matches) { document.addEventListener('pointermov
 
 /* ── 換一句 ── */
 const BEAT = 2000; let cur = -1, hold = 0;
-const all = [...box.querySelectorAll('.qr [data-q]')], pg = [...box.querySelector('.pg').children];
+const all = [...box.querySelectorAll('.qr [data-q]')];
 const tabs = Q.map(q => { const f = q[1].split(/[?#]/)[0]; return [...document.querySelectorAll('.ng')].find(g => [...g.querySelectorAll('a')].some(a => a.getAttribute('href').split('#')[0] === f))?.querySelector('.nt'); });
 const glow = el => { if (!el || still) return; el.classList.remove('lit'); void el.offsetWidth; el.classList.add('lit'); };
 function pick(i) {
@@ -130,7 +130,7 @@ function pick(i) {
   cbox.querySelectorAll('.hgh').forEach(x => x.remove());
   const old = first || still ? [] : [gd, qh].map((x, k) => { const c = x.cloneNode(true); c.classList.add('hgh'); if (!k) c.t = x.getAnimations({ subtree: true })[0]?.currentTime; c.style.top = `calc(50% + ${k ? oy : og}px)`; return c; });
   cur = i; now.href = Q[i][1]; now.dataset.q = i; gd.innerHTML = icon(Q[i][2]); qh.innerHTML = ask(i);
-  all.forEach(a => a.classList.toggle('on', +a.dataset.q === i)); pg.forEach((x, j) => x.classList.toggle('on', j === i));
+  all.forEach(a => a.classList.toggle('on', +a.dataset.q === i));
   due = performance.now() + (first ? 2600 : BEAT); if (first) return;
   /* 圖示轉一下交棒，舊句往上退、新句從下面上來 */
   if (old.length) {
@@ -141,18 +141,6 @@ function pick(i) {
   }
   const dy = y0 - (go2.offsetTop - cbox.offsetHeight / 2); if (dy && !still) go2.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.22,.8,.24,1)' });
   all.forEach(a => { if (+a.dataset.q === i) glow(a); else a.classList.remove('lit'); }); tabs.forEach(x => x?.classList.remove('lit')); glow(tabs[i]);
-  slide();
-}
-/* 手機那一排：慢慢移到現在這一句，走到底接回開頭 */
-let rx = 0, rgo = 0, rraf = 0;
-function slide(snap) {
-  if (!small) { row.style.transform = ''; return; }
-  const n = Q.length, half = all[n].offsetLeft - all[0].offsetLeft, mid = a => W / 2 - a.offsetLeft - a.offsetWidth / 2;
-  const c = [mid(all[cur]), mid(all[cur + n]), mid(all[cur]) + half]; while (rx < -half * 1.5) rx += half;
-  rgo = c.reduce((a, b) => Math.abs(b - rx) < Math.abs(a - rx) ? b : a); if (snap || still) rx = rgo;
-  /* 前後各要有字可看：一律停在中間那段 */
-  if (rgo > -half * .5) { rgo -= half; rx -= half; } if (rgo < -half * 1.5) { rgo += half; rx += half; }
-  cancelAnimationFrame(rraf); let rt = performance.now() - 16; const f = () => { const n = performance.now(); rx += (rgo - rx) * (1 - Math.exp(-6.5 * Math.min(.05, (n - rt) / 1000))); rt = n; row.style.transform = `translate3d(${rx.toFixed(2)}px,0,0)`; if (Math.abs(rgo - rx) > .2) rraf = requestAnimationFrame(f); }; f();
 }
 /* 每兩秒換一句（BEAT）；滑鼠停在問句上、手指按著的時候不換 */
 let due = performance.now() + 2600, press = false;
@@ -181,30 +169,32 @@ addEventListener('pageshow', e => { if (e.persisted) rush = 0; });
 /* ── 最新公告：固定在畫面左下角，同一塊在「公告條／小鈕／卡片」之間變形。
    只有兩個進度值：fp 是收合（0 整條、1 小鈕），手機上直接綁捲動位置；kp 是展開成卡片。
    大小每一格自己算，不用 CSS transition：tilt.js 會改 transition-property，手機一動就會讓過場消失 ── */
-const dotn = App.unread() ? '<i class="nd" role="img" aria-label="有新公告"></i>' : '', top2 = App.news().slice(0, 2), nw = $('nw'), FK = 'csiesa-news-fold', nid = top2[0]?.id || '';
-nw.innerHTML = `<button class="nb" type="button" aria-expanded="false" aria-label="最新公告">${IC('campaign')}<b>${esc(top2[0]?.title || '最新公告')}</b>${dotn}</button><div class="nc"><header><h2>最新公告${dotn}</h2><a class="tl" href="news.html">全部公告</a><button class="nf" type="button" aria-label="收合公告">${IC('chevron_left')}</button></header><ul>${top2.map(x => `<li><a href="news.html#${esc(x.id)}"><time datetime="${x.date}">${dot(x.date)}</time><b>${esc(x.title)}</b></a></li>`).join('')}</ul></div>`;
-/* 手動收合會記住，直到有新的一則公告 */
-const nb = nw.firstElementChild, nc = nw.lastElementChild; let fold = false, nopen = false; try { fold = localStorage.getItem(FK) === nid; } catch {}
-const keep = v => { fold = v; try { v ? localStorage.setItem(FK, nid) : localStorage.removeItem(FK); } catch {} };
-const REACH = 220; let fp = 0, fv = 0, kp = 0, kv = 0, nraf = 0, nl = 0, idle = 0, rest = null, finger = false, intro = small && scrollY > 0, bw = 0, ch = 0;
+const dotn = App.unread() ? '<i class="nd" role="img" aria-label="有新公告"></i>' : '', top2 = App.news().slice(0, 2), nw = $('nw'), nid = top2[0]?.id || '';
+nw.innerHTML = `<button class="nb" type="button" aria-expanded="false" aria-label="最新公告">${IC('campaign')}<span class="nlb"><small><i>最新公告</i>${top2[0] ? `<time datetime="${top2[0].date}">${dot(top2[0].date)}</time>` : ''}</small><b>${esc(top2[0]?.title || '')}</b></span>${dotn}</button><div class="nc"><header><h2>最新公告${dotn}</h2><a class="tl" href="news.html">全部公告</a><button class="nf" type="button" aria-label="收合公告">${IC('chevron_left')}</button></header><ul>${top2.map(x => `<li><a href="news.html#${esc(x.id)}"><time datetime="${x.date}">${dot(x.date)}</time><b>${esc(x.title)}</b></a></li>`).join('')}</ul></div>`;
+/* 手動收合只算這一次瀏覽（記在 App 上，換頁還在）；重新進站或有新公告就再展開 */
+const nb = nw.firstElementChild, nc = nw.lastElementChild; let fold = App.nfold === nid, nopen = false; try { localStorage.removeItem('csiesa-news-fold'); } catch {}
+const keep = v => { fold = v; App.nfold = v ? nid : null; };
+/* 手機：第一屏內整條展開，捲到活動區才開始收，再捲 REACH 收完 */
+const part = () => Math.min(1, Math.max(0, (scrollY - hero * .55) / REACH));
+const REACH = 180; let fp = 0, fv = 0, kp = 0, kv = 0, nraf = 0, nl = 0, idle = 0, rest = null, finger = false, bw = 0, ch = 0;
 const nmeas = () => { bw = W - 2 * nw.offsetLeft; const cw = small ? bw : Math.min(330, bw); nw.style.setProperty('--nw', cw + 'px'); ch = nc.offsetHeight; bw = cw; };
 /* 頁尾不能被擋：每次都看頁尾現在的實際位置，停在它上面；上面放不下整張卡就先收成小鈕 */
 let tight = false, ftEl = null; /* 頁尾比這支程式晚放上去，用到時才找 */
 const dock = () => { if (!ftEl && (ftEl = document.querySelector('.ft'))) { const fo = new ResizeObserver(() => nw.isConnected ? refit() : fo.disconnect()); fo.observe(ftEl); fo.observe(document.body); } const up = ftEl ? Math.max(0, innerHeight - ftEl.getBoundingClientRect().top) : 0, b = parseFloat(getComputedStyle(nw).bottom) || 28, v = `0 ${-up.toFixed(1)}px`; if (nw.style.translate !== v) nw.style.translate = v; const t = up > 0 && innerHeight - b - up - ch < 84; if (t !== tight) { tight = t; if (t) nopen = false; return true; } };
 const card = () => !tight && (nopen || (!small && !fold));
 /* 收合的目標：手機看捲了多少（停住放手後靠到近的一端），手動收過就一直是小鈕 */
-const aim = () => !small || (fold && !intro) ? 1 : intro ? 0 : rest ?? Math.min(1, Math.max(0, scrollY / REACH));
+const aim = () => !small || fold ? 1 : rest ?? part();
 const ndraw = () => {
-  const e = 1 - (1 - fp) ** 1.5, k = kp, w = bw + (52 - bw) * e, S = nw.style, c = v => Math.max(0, Math.min(1, v)).toFixed(3);
-  S.width = (w + (bw - w) * k).toFixed(1) + 'px'; S.height = (52 + (ch - 52) * k).toFixed(1) + 'px'; S.borderRadius = (26 - 2 * k).toFixed(1) + 'px';
+  const e = 1 - (1 - fp) ** 1.5, k = kp, w = bw + (52 - bw) * e, hb = small ? 68 - 16 * e : 52, S = nw.style, c = v => Math.max(0, Math.min(1, v)).toFixed(3);
+  S.width = (w + (bw - w) * k).toFixed(1) + 'px'; S.height = (hb + (ch - hb) * k).toFixed(1) + 'px'; S.borderRadius = (26 - 2 * k).toFixed(1) + 'px';
   nb.style.opacity = c(1 - k * 2.2); nc.style.opacity = c(k * 1.8 - .8); nb.children[1].style.opacity = c(1 - fp * 1.7);
-  const d = nb.querySelector('.nd'); if (d) { d.style.right = (18 - 7 * e).toFixed(1) + 'px'; d.style.top = (22 - 11 * e).toFixed(1) + 'px'; }
+  const d = nb.querySelector('.nd'); if (d) { d.style.right = (18 - 7 * e).toFixed(1) + 'px'; d.style.top = (hb / 2 - 4 - 11 * e).toFixed(1) + 'px'; }
 };
 /* 臨界阻尼：跟得上手指，也不會過頭 */
 const ease = (x, v, to, w, dt) => { const z = x - to, b = v + w * z, e = Math.exp(-w * dt); return [to + (z + b * dt) * e, (v - w * b * dt) * e]; };
 const nstep = t => {
   nraf = 0; if (!nw.isConnected) return; const dt = Math.min(.034, Math.max(.001, (t - nl) / 1000)); nl = t;
-  if (small && !finger && rest == null && t - idle > 180) { const p = scrollY / REACH; if (p > 0 && p < 1) rest = Math.round(p); }
+  if (small && !finger && rest == null && t - idle > 180) { const p = part(); if (p > 0 && p < 1) rest = Math.round(p); }
   const a = aim(), b = +card(); [fp, fv] = ease(fp, fv, a, rest == null && small && !fold ? 13 : 7, dt); [kp, kv] = ease(kp, kv, b, 9, dt);
   const done = Math.abs(fp - a) + Math.abs(kp - b) + Math.abs(fv) + Math.abs(kv) < .004; if (done) { fp = a; kp = b; fv = kv = 0; }
   ndraw(); if (!done || (small && rest == null && a > 0 && a < 1 && !finger)) nraf = requestAnimationFrame(nstep);
@@ -257,9 +247,9 @@ let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) 
   lay(); const so = new ResizeObserver(() => st.isConnected ? lay() : so.disconnect()); so.observe(st);
 }
 
-size(); fit(); size(); slide(true); scr(); refit(); if (!small) fp = 1; if (card()) kp = 1; ndraw(); setTimeout(() => { intro = false; if (nw.isConnected) shape(); }, 900);
-const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } fit(); size(); slide(true); scr(); refit(); wake(); }); ro.observe(cv); ro.observe($('main'));
+size(); fit(); size(); scr(); refit(); fp = aim(); if (card()) kp = 1; ndraw();
+const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } fit(); size(); scr(); refit(); wake(); }); ro.observe(cv); ro.observe($('main'));
 setTimeout(() => { if (cv.isConnected) { size(); scr(); } }, 0);
-document.fonts?.ready.then(() => { if (!cv.isConnected) return; fw = 0; fit(); size(); slide(true); refit(); });
+document.fonts?.ready.then(() => { if (!cv.isConnected) return; fw = 0; fit(); size(); refit(); });
 wake();
 })();
