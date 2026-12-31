@@ -28,37 +28,17 @@ const CAT = { 全部: 'apps', 系務: 'campaign', 會費: 'payments', 活動: 'e
 const cat = c => `<span class="cat">${IC(CAT[c])}${esc(c)}</span>`;
 
 /* 主選單：[分類, 圖示, [[名稱, 網址, 圖示, 一句說明], …]]。只有一頁的分類直接連過去，不展開 */
-/* 主選單：[名稱, 圖示, [[頁名, 網址, 圖示, 說明], …]]。只有一頁的直接連過去，多頁的會展開。前四個跟首頁四張卡片同名 */
 const NAV = [
-  ['會費', 'payments', [['會費', 'fee.html', 'payments', '選方案、看金額']]],
-  ['活動', 'event', [['活動', 'events.html', 'event', '報名和歷年回顧']]],
-  ['畢業門檻', 'school', [['畢業門檻', 'graduation.html', 'school', '看自己還差哪幾項']]],
-  ['加入我們', 'person_add', [['加入我們', 'about.html#join', 'person_add', '什麼時候招募、怎麼報名']]],
-  ['更多', 'apps', [
-    ['關於我們', 'about.html', 'diversity_3', '在做什麼、怎麼分工'], ['公告', 'news.html', 'campaign', '系學會的最新消息'],
-    ['法規', 'law.html', 'gavel', '章程、組織法、財務辦法'], ['財務', 'finance.html', 'monitoring', '錢從哪來、花去哪'],
-    ['專題與實驗室', 'labs.html', 'science', '找專題老師'], ['比賽', 'contests.html', 'trophy', '專題要有參賽證明'],
-    ['證照', 'certs.html', 'workspace_premium', '哪些算數、幾點'], ['系上球隊', 'teams.html', 'sports_basketball', '練球時間和聯絡方式'],
-    ['系學會小物', 'goods.html', 'local_mall', '系服和周邊'], ['常用連結', 'links.html', 'link', '選課、請假、報修的入口'],
-    ['從這裡開始', 'start.html', 'explore', '第一次來先看這頁']]]
+  ['公開資訊', 'folder_open', [['法規', 'law.html', 'gavel', '章程、組織法、財務辦法'], ['財報', 'finance.html', 'monitoring', '錢從哪來、花去哪']]],
+  ['關於我們', 'diversity_3', [['認識系學會', 'about.html', 'waving_hand', '在做什麼、怎麼分工'], ['團隊名單', 'about.html#team', 'badge', '這一屆的幹部'], ['加入我們', 'about.html#join', 'person_add', '什麼時候招募、怎麼報名'], ['常用連結', 'links.html', 'link', '選課、請假、報修的入口']]],
+  ['活動資訊', 'event', [['活動', 'events.html', 'event', '報名和歷年回顧'], ['公告', 'news.html', 'campaign', '系學會的最新消息']]],
+  ['系上球隊', 'sports_basketball', [['籃球', 'teams.html#basketball', 'sports_basketball', '練球時間和聯絡方式'], ['排球', 'teams.html#volleyball', 'sports_volleyball', '練球時間和聯絡方式']]],
+  ['畢業門檻', 'school', [['畢業盤點', 'graduation.html', 'checklist', '看自己還差哪幾項'], ['證照', 'certs.html', 'workspace_premium', '哪些算數、幾點'], ['實驗室', 'labs.html', 'science', '找專題老師'], ['比賽', 'contests.html', 'trophy', '專題要有參賽證明']]],
+  ['支持我們', 'favorite', [['繳會費', 'fee.html', 'payments', '選方案、看金額'], ['系學會小物', 'goods.html', 'local_mall', '系服和周邊']]]
 ];
-/* 每一頁上方的小選單：同一類的頁面互相切換 */
-const SIB = [
-  ['公開資訊', [['法規', 'law.html', 'gavel'], ['財報', 'finance.html', 'monitoring']]],
-  ['關於我們', [['認識系學會', 'about.html', 'waving_hand'], ['常用連結', 'links.html', 'link']]],
-  ['活動資訊', [['活動', 'events.html', 'event'], ['公告', 'news.html', 'campaign']]],
-  ['畢業門檻', [['畢業盤點', 'graduation.html', 'checklist'], ['證照', 'certs.html', 'workspace_premium'], ['實驗室', 'labs.html', 'science'], ['比賽', 'contests.html', 'trophy']]],
-  ['支持我們', [['繳會費', 'fee.html', 'payments'], ['系學會小物', 'goods.html', 'local_mall']]]
-];
-/* 每一頁最下面只有一個下一步：[文字, 網址]。活動頁有開放報名的就變成報名 */
-const NEXT = {
-  fee: ['看繳費方式', 'news.html#fee'], events: ['看 Instagram', SITE.social[0].url], graduation: ['看哪些證照算數', 'certs.html'], certs: ['回畢業盤點', 'graduation.html'],
-  labs: ['看有什麼比賽', 'contests.html'], contests: ['找專題老師', 'labs.html'], teams: ['加入我們', 'about.html#join'], news: ['看最近的活動', 'events.html'], law: ['看錢花去哪', 'finance.html'],
-  finance: ['看會費方案', 'fee.html'], about: ['到 Instagram 看招募消息', SITE.social[0].url], goods: ['看會費方案', 'fee.html'], links: ['看畢業還差多少', 'graduation.html'], start: ['加入我們', 'about.html#join']
-};
 let here, mine;
 const is = u => u === here || u === here + '.html', cur = u => is(u) ? ' aria-current="page"' : '';
-const locate = () => { here = location.pathname.split('/').pop() || 'index.html'; const f = here.replace('.html', '') + location.hash; mine = NAV.find(g => g[2].some(x => x[1].includes('#') && x[1].replace('.html', '') === f)) || NAV.find(g => g[2].some(x => is(x[1]))); };
+const locate = () => { here = location.pathname.split('/').pop() || 'index.html'; mine = NAV.find(g => g[2].some(x => is(x[1].split('#')[0]))); };
 locate();
 
 document.currentScript.insertAdjacentHTML('beforebegin', `
@@ -66,7 +46,7 @@ document.currentScript.insertAdjacentHTML('beforebegin', `
 <header class="hd"><div class="wrap">
   <a class="brand" href="index.html" aria-label="南臺資工系學會首頁">${Logo.build('lockup')}</a>
   <button class="mbtn" aria-expanded="false" aria-controls="nav" aria-label="選單"><i></i><i></i></button>
-  <nav class="nav" id="nav" aria-label="主選單">${NAV.map((g, i) => { const [t, ic, L] = g, one = L.length === 1, in1 = `${IC(ic, 'ni')}<span>${t}</span>`, c = g === mine ? ` aria-current="${one ? 'page' : 'true'}"` : ''; return `<div class="ng" style="--i:${i}">${one ? `<a class="nt" href="${L[0][1]}"${c}>${in1}</a>` : `<button class="nt" type="button" aria-expanded="false"${c}>${in1}${IC('keyboard_arrow_down', 'nd2')}</button><div class="sub mega"><ul>${L.map(([n, u, k, d], j) => `<li style="--j:${j >> 1}"><a href="${u}"${cur(u)}>${IC(k)}<span><b>${n}</b><small>${d}</small></span></a></li>`).join('')}</ul></div>`}</div>`; }).join('')}</nav>
+  <nav class="nav" id="nav" aria-label="主選單">${NAV.map((g, i) => { const [t, ic, L] = g, one = L.length === 1; return `<div class="ng" style="--i:${i}"><a class="nt" href="${L[0][1].split('#')[0]}"${g === mine ? ` aria-current="${one ? 'page' : 'true'}"` : ''}>${IC(ic, 'ni')}<span>${t}</span></a>${one ? '' : `<button class="nx" type="button" aria-expanded="false" aria-label="展開${t}">${IC('keyboard_arrow_down')}</button><div class="sub"><ul>${L.map(([n, u, k, d], j) => `<li style="--j:${j}"><a href="${u}"${cur(u)}>${IC(k)}<span><b>${n}</b><small>${d}</small></span></a></li>`).join('')}</ul></div>`}</div>`; }).join('')}</nav>
   <div class="lang"><button class="lgb" type="button" aria-expanded="false" aria-controls="lgm">${IC('language')}<span class="sr">語言</span></button>
     <div class="lgm" id="lgm"><ul>${I18n.LANGS.map(([k, n, en, code], i) => `<li style="--i:${i}"><button type="button" data-l="${k}"${k === I18n.lang ? ' aria-current="true"' : ''}><b lang="${code || k}">${n}</b>${n === en ? '' : `<small>${en}</small>`}${IC('check')}</button></li>`).join('')}</ul>
       <p>內容以中文原文為準。<br>The Chinese text prevails.</p></div></div>
@@ -80,7 +60,7 @@ mb.onclick = () => menu(!root.classList.contains('open'));
 const nav = document.getElementById('nav');
 { const G = [...nav.children], wide = matchMedia('(min-width:981px)');
   const lit = g => G.forEach(x => x.firstElementChild.classList.toggle('on', x === g));
-  const open = g => G.forEach(x => { x.classList.toggle('op', x === g); x.querySelector('button.nt')?.setAttribute('aria-expanded', x === g); });
+  const open = g => G.forEach(x => { x.classList.toggle('op', x === g); x.querySelector('.nx')?.setAttribute('aria-expanded', x === g); });
   const home = () => { lit(nav.querySelector('.nt[aria-current]')?.parentElement); if (wide.matches) open(null); };
   const of = e => e.target.closest('.ng');
   let t;
@@ -90,17 +70,17 @@ const nav = document.getElementById('nav');
   nav.addEventListener('focusin', e => { if (wide.matches && e.target.matches(':focus-visible')) { lit(of(e)); if (!of(e).matches('.op')) open(null); } });
   nav.addEventListener('focusout', e => { if (wide.matches && !nav.contains(e.relatedTarget) && !nav.matches(':hover')) home(); });
   nav.addEventListener('click', e => {
-    const g = of(e), top = e.target.closest('button.nt'); if (!g) return;
-    /* 「更多」按了只展開。滑鼠已經滑開了就留著 */
-    if (top) { lit(g); open(g.matches('.op') && !(wide.matches && e.pointerType === 'mouse') ? null : g); return; }
+    const g = of(e), x = e.target.closest('.nx'), top = e.target.closest('.nt'); if (!g) return;
+    /* 手機：整列都是展開鈕。平板大螢幕用手指點：第一下先展開 */
+    if (x || (top && g.querySelector('.sub') && (!wide.matches || (e.pointerType === 'touch' && !g.matches('.op'))))) { e.preventDefault(); lit(g); open(g.matches('.op') ? null : g); return; }
     if (e.target.closest('a') && !e.metaKey && !e.ctrlKey && !e.shiftKey) { lit(g); menu(false); if (wide.matches) open(null); }
   });
   document.addEventListener('pointerdown', e => { if (wide.matches && !nav.contains(e.target)) home(); });
-  nav.addEventListener('keydown', e => { const g = of(e); if (e.key === 'Escape' && g?.matches('.op') && wide.matches) { open(null); g.querySelector('button.nt').focus(); } });
+  nav.addEventListener('keydown', e => { const g = of(e); if (e.key === 'Escape' && g?.matches('.op') && wide.matches) { open(null); g.querySelector('.nx').focus(); } });
   wide.addEventListener('change', () => open(null));
   addEventListener('pageshow', e => { if (e.persisted) home(); });
-  /* 手機選單打開時，「更多」先展開 */
-  mb.addEventListener('click', () => { if (root.classList.contains('open')) open(G.at(-1)); });
+  /* 手機選單打開時，先展開目前所在的分類 */
+  mb.addEventListener('click', () => { if (root.classList.contains('open')) open(nav.querySelector('.nt[aria-current]')?.parentElement); });
 }
 /* 按下去的當下圖示就動：法槌敲、燒瓶搖、獎盃跳、學士帽拋起來，其他的彈一下 */
 const POP = [{ transform: 'none' }, { transform: 'scale(.62) rotate(-14deg)', offset: .22 }, { transform: 'scale(1.32) rotate(9deg)', offset: .55 }, { transform: 'scale(.95) rotate(-3deg)', offset: .78 }, { transform: 'none' }];
@@ -310,11 +290,9 @@ window.App = { mail, unread, seenNews, today, soon, cpb, esc, ar, ext, btn, attr
 /* 每一頁的內容放上去之後要補的：圖示、同類連結、上方的顆粒 */
 function dress() {
   document.querySelectorAll('i[data-ic]').forEach(x => { x.outerHTML = IC(x.dataset.ic, x.className.replace(/\bic\b/, '')); });
-  const sg = SIB.find(g => g[1].some(x => is(x[1]))), sib = sg?.[1];
-  if (sib) document.querySelector('.top .wrap')?.insertAdjacentHTML('afterbegin', `<nav class="sib" aria-label="${sg[0]}">${sib.map(([n, u, k]) => `<a href="${u}"${cur(u)}>${IC(k)}<span>${n}</span></a>`).join('')}</nav>`);
+  const sib = mine?.[2].filter(x => !x[1].includes('#'));
+  if (sib?.length > 1) document.querySelector('.top .wrap')?.insertAdjacentHTML('afterbegin', `<nav class="sib" aria-label="${mine[0]}">${sib.map(([n, u, k]) => `<a href="${u}"${cur(u)}>${IC(k)}<span>${n}</span></a>`).join('')}</nav>`);
   const sb = document.querySelector('.sib'), sn = sb?.querySelector('[aria-current]'); if (sn) sb.scrollLeft = sn.offsetLeft - (sb.clientWidth - sn.offsetWidth) / 2;
-  const ev = here.startsWith('events') && window.EVENTS?.find(e => state(e).t === '報名中'), nx = ev ? ['報名最近的活動', 'events.html#' + ev.id] : NEXT[here.replace('.html', '')];
-  if (nx && document.querySelector('#main > .top')) document.getElementById('main').insertAdjacentHTML('beforeend', `<nav class="nxt" aria-label="下一步"><div class="wrap"><small>下一步</small>${btn(...nx)}</div></nav>`);
   window.Field?.enter();
 }
 
@@ -356,9 +334,6 @@ const track = () => {
 };
 const untrack = () => { window.addEventListener = own.add; delete document.addEventListener; window.setInterval = own.int; };
 
-/* 主選單標出目前這一頁 */
-const markNav = () => { nav.querySelectorAll('[aria-current]').forEach(x => x.removeAttribute('aria-current')); if (mine) { nav.children[NAV.indexOf(mine)].querySelector('.nt').setAttribute('aria-current', mine[2].length === 1 ? 'page' : 'true'); nav.querySelectorAll('.sub a').forEach(x => { if (is(x.getAttribute('href')) && mine[2].length > 1) x.setAttribute('aria-current', 'page'); }); } };
-addEventListener('hashchange', () => { locate(); markNav(); nav.home(); });
 let turn = 0, at = key(location);
 history.scrollRestoration = 'manual';
 const keep = () => { try { history.replaceState({ ...history.state, y: scrollY }, ''); } catch {} };
@@ -378,7 +353,8 @@ async function visit(href, kind = '', back = false) {
     at = path; locate();
     document.title = pg.doc.title;
     const d = document.querySelector('meta[name=description]'), d2 = pg.doc.querySelector('meta[name=description]'); if (d && d2) d.content = d2.content;
-    markNav();
+    nav.querySelectorAll('[aria-current]').forEach(x => x.removeAttribute('aria-current'));
+    if (mine) { nav.children[NAV.indexOf(mine)].firstElementChild.setAttribute('aria-current', mine[2].length === 1 ? 'page' : 'true'); nav.querySelectorAll('.sub a').forEach(x => { if (is(x.getAttribute('href'))) x.setAttribute('aria-current', 'page'); }); }
     menu(false); nav.home();
     main.replaceChildren(...pg.doc.getElementById('main').childNodes);
     track();

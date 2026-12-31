@@ -1,39 +1,43 @@
-/* 首頁：一句話介紹、四個主入口、最新公告、其他問題、活動。後面是漩渦橘點。
-   E 是四個主入口：[選單上的名稱, 問句, 一行說明, 網址, 圖示]，名稱要跟主選單一樣 */
+/* 首頁：漩渦橘點＋輪流出現的問句＋固定的公告卡＋全景的活動海報。
+   Q 是問句清單：[問句, 網址, 圖示] */
 (() => {
 const $ = id => document.getElementById(id), box = $('home'), { still, esc, dot } = App;
-const E = [
-  ['會費', '會費一定要繳嗎？', '選方案、看金額', 'fee.html#must', 'payments'],
-  ['活動', '最近有什麼活動？', '報名和歷年回顧', 'events.html', 'event'],
-  ['畢業門檻', '我離畢業還差多少？', '看自己還差哪幾項', 'graduation.html', 'school'],
-  ['加入我們', '我想加入系學會', '什麼時候招募、怎麼報名', 'about.html#join', 'waving_hand']
+const Q = [
+  ['會費一定要繳嗎？', 'fee.html#must', 'payments'], ['最近有什麼活動？', 'events.html', 'event'],
+  ['我離畢業還差多少？', 'graduation.html', 'school'], ['我想加入系學會', 'about.html#join', 'waving_hand']
 ];
-/* 其他問題：[問句, 網址] */
-const O = [['系學會在幹嘛？', 'about.html'], ['專題要找哪個老師？', 'labs.html'], ['有什麼比賽可以打？', 'contests.html'], ['我這張證照算不算？', 'certs.html'], ['會費都花去哪？', 'finance.html'], ['系學會的規定在哪看？', 'law.html'], ['系上有哪些球隊？', 'teams.html']];
-/* 四個問句的重點字。順序跟 E 一樣，要是譯文裡真的有的字 */
+/* 每一句的重點：這幾個字用粗體標出。順序跟 Q 一樣，要是譯文裡真的有的字 */
 const KEY = {
   zh: ['會費', '活動', '畢業', '加入'], en: ['dues', 'events', 'graduating', 'join'], ja: ['会費', 'イベント', '卒業', '入りたい'], ko: ['회비', '행사', '졸업', '들어가고'],
   vi: ['hội phí', 'hoạt động', 'tốt nghiệp', 'tham gia'], th: ['ค่าสมาชิก', 'กิจกรรม', 'จบ', 'เข้าร่วม'], id: ['iuran', 'kegiatan', 'kelulusan', 'gabung'], es: ['cuota', 'eventos', 'graduarme', 'unirme']
 }[I18n.lang] || [];
+/* 日文沒有空格，這裡標出可以換行的地方 */
+const CUT = I18n.lang === 'ja' ? /(会費は|学生会って|近いうちの|卒業まで|卒業制作は|どの先生に|出られる|大会は|この|資格は|対象に|何に|何を|学生会の|ルールは|あと|必ず|学生会に)/g : null;
+const wb = t => CUT ? esc(t).replace(CUT, '$1<wbr>') : esc(t);
 /* 像素風：圖示全部語言都用，大字只有中文用（字是外框，旁邊留一份真的文字給螢幕閱讀器和搜尋）。要換回來改 assets/pixel.js 的 on */
 const PX = window.PIXEL?.on ? PIXEL : null, pz = PX && I18n.lang === 'zh';
-const gly = t => [...t].map(c => PX.glyph[c] ? `<svg viewBox="0 -880 ${PX.glyph[c][0]} 1000" style="width:${PX.glyph[c][0] / 1000}em"><path d="${PX.glyph[c][1]}"/></svg>` : esc(c)).join('');
-const icon = n => PX?.icon[n] ? `<svg class="pxi" viewBox="0 0 32 32" aria-hidden="true">${PX.icon[n].map((d, i) => `<path${i ? ` class="f" style="--k:${i - 1}"` : ''} d="${d}"/>`).join('')}</svg>` : MARK.svg(n);
-const ask = i => {
-  const t = pz ? E[i][1] : I18n.t(E[i][1]), k = KEY[i], p = k ? t.indexOf(k) : -1, f = pz ? gly : esc, h = p < 0 ? f(t) : `${f(t.slice(0, p))}<b class="kw">${f(k)}</b>${f(t.slice(p + k.length))}`;
-  return pz ? `<span class="sr">${esc(t)}</span><span class="pxt" aria-hidden="true">${h}</span>` : `<span>${h}</span>`;
+const gly = t => [...t].map(c => c === ' ' ? '<i class="ps2"></i>' : PX.glyph[c] ? `<svg viewBox="0 -880 ${PX.glyph[c][0]} 1000" style="width:${PX.glyph[c][0] / 1000}em"><path d="${PX.glyph[c][1]}"/></svg>` : esc(c)).join('');
+const pask = i => { const t = Q[i][0], k = KEY[i], p = t.indexOf(k), w = t.includes(' ') ? s => s.split(/(?<= )/).map(x => `<span class="nb2">${gly(x)}</span>`).join('') : gly; return `<span class="sr">${esc(t)}</span><span class="pxt" aria-hidden="true">${w(t.slice(0, p))}<b class="kw">${gly(k)}</b>${w(t.slice(p + k.length))}</span>`; };
+const icon = n => PX?.icon[n] ? `<svg class="pxi" viewBox="0 0 32 32">${PX.icon[n].map((d, i) => `<path${i ? ` class="f" style="--k:${i - 1}"` : ''} d="${d}"/>`).join('')}</svg>` : MARK.svg(n);
+const ask = i => { if (pz) return pask(i); const t = I18n.t(Q[i][0]), k = KEY[i], p = k ? t.indexOf(k) : -1; if (p < 0) return `<b class="kw">${esc(t)}</b>`; const z = t.slice(p + k.length), n = CUT && z.match(/^(は|って|の|まで)/)?.[0] || ''; return `<span>${wb(t.slice(0, p))}</span>${CUT && p ? '<wbr>' : ''}<b class="kw">${esc(k)}</b><span>${n}${n ? '<wbr>' : ''}${wb(z.slice(n.length))}</span>`; };
+/* 手機大字：四句共用一個字級。全部放得進一行就一行，不行才讓長的分成差不多長的兩行 */
+let fw = 0, fc;
+const fit = () => {
+  if (!small) { if (fw) qh.style.fontSize = ''; fw = 0; return; } if (fw === W) return; fw = W;
+  fc = document.createElement('div'); fc.className = 'fc'; fc.setAttribute('aria-hidden', 'true'); fc.innerHTML = Q.map((q, i) => `<span class="qh" translate="no">${ask(i)}</span>`).join(''); cbox.append(fc);
+  const a = [...fc.children], set = v => a.forEach(x => { x.style.fontSize = v + 'px'; }), av = qh.clientWidth - 2; let v = 38;
+  fc.classList.add('one'); set(40); v = Math.min(38, Math.floor(av / Math.max(...a.map(x => x.offsetWidth)) * 80) / 2);
+  if (v < 27) { fc.classList.remove('one'); for (v = 36; v > 22; v--) { set(v); if (a.every(x => x.offsetHeight < v * 2.7 && x.scrollWidth <= av + 2)) break; } }
+  fc.remove(); qh.style.fontSize = v + 'px';
 };
 const ar = '<svg class="ar" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg>';
 const mq = matchMedia('(max-width:760px)'); let small = mq.matches;
-const nl2 = App.news().slice(0, 2), ndot = App.unread() ? '<i class="nd" role="img" aria-label="有新公告"></i>' : '';
+/* 電腦版問句散在四周：[x%, y%]；手機是一排，自己慢慢往前走 */
+const POS = [[19, 25], [80, 21], [17, 58], [81, 70]];
+const pill = (q, i, c) => `<a href="${q[1]}" data-q="${i}" style="--x:${POS[i][0]}%;--y:${POS[i][1]}%;--n:${i}"${c ? ' class="cp2" tabindex="-1" aria-hidden="true"' : ''}>${esc(q[0])}</a>`;
 
 box.className = 'hm';
-box.innerHTML = `<div class="wrap">
-  <h1 class="hi"><b>南臺資工系學會</b><span>會費、活動、畢業門檻，還有怎麼加入我們，都在這裡。</span></h1>
-  <div class="ent">${E.map(([n, , d, u, ic], i) => `<a href="${u}" class="${i === 3 ? 'join' : ''}" draggable="false"><span class="gd" aria-hidden="true">${icon(ic)}</span><span class="tx"><small class="tag">${n}</small><strong class="qh" translate="no">${ask(i)}</strong><span class="ds">${d}</span></span><span class="go2">帶我去${ar}</span></a>`).join('')}</div>
-  <section class="hn" aria-labelledby="hnh"><header><h2 id="hnh">最新公告${ndot}</h2><a class="tl" href="news.html">全部公告</a></header><ul>${nl2.map(x => `<li><a href="news.html#${esc(x.id)}"><time datetime="${x.date}">${dot(x.date)}</time><b>${esc(x.title)}</b>${ar}</a></li>`).join('')}</ul></section>
-  <section class="oth" aria-labelledby="oth"><h2 id="oth">其他問題</h2><div class="qs">${O.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</div></section>
-</div>`;
+box.innerHTML = `<h1 class="sr">南臺資工系學會</h1><div class="c"><a href="${Q[0][1]}" data-q="0" class="now" draggable="false"><span class="gd" aria-hidden="true"></span><span class="qh" translate="no"></span><span class="go2">帶我去${ar}</span></a></div><div class="pg" aria-hidden="true">${'<i></i>'.repeat(Q.length)}</div><div class="qs"><div class="qr">${Q.map((q, i) => pill(q, i)).join('')}${Q.map((q, i) => pill(q, i, 1)).join('').repeat(2)}</div></div>`;
 
 /* ── WebGL 小工具 ── */
 function gl(cv, vs, fs) {
@@ -51,7 +55,7 @@ function gl(cv, vs, fs) {
 const cv = document.createElement('canvas'); cv.className = 'sw'; cv.setAttribute('aria-hidden', 'true'); box.before(cv);
 const S = gl(cv, `
 attribute vec4 a; /* 圈的半徑、角度、這一圈的轉速、點的大小 */
-uniform vec2 V,C,P,M; uniform vec2 J; uniform float T,D,K,A,Z; uniform vec4 B[5];
+uniform vec2 V,C,P,M; uniform vec2 J; uniform float T,D,K,A,Z; uniform vec4 B[3];
 varying float s,c,o; varying vec3 h;
 void main(){
   /* J 是捲動進度：x 從問句到活動，整片轉開、散開、放平，點變大變淡；y 從活動到頁尾，再慢慢收攏、變細變深 */
@@ -60,19 +64,20 @@ void main(){
   vec2 p=C+vec2(cos(th)*1.18,sin(th)*(.86-.16*J.x+.08*J.y))*q+M*a.x*.03;
   vec2 d=p-P; float l=length(d); if(l<150.&&l>0.) p+=d/l*sin(l/150.*3.1416)*7.;
   float f=.45+.55*smoothstep(40.,150.,p.y);
-  for(int i=0;i<5;i++){ vec2 k=max(abs(p-B[i].xy)-B[i].zw,0.); float s0=smoothstep(-10.,Z,length(k)); f*=s0*s0; }
+  for(int i=0;i<3;i++){ vec2 k=max(abs(p-B[i].xy)-B[i].zw,0.); float s0=smoothstep(-10.,Z,length(k)); f*=s0*s0; }
   c=a.w*(.42+.58*w*w)*(1.+.75*J.x-.85*J.y); o=f*A*min(1.,c/.6)*(1.-.12*J.x+.12*J.y); c=max(c,.6);
   h=mix(vec3(.965,.686,.416),vec3(.937,.518,.329),clamp((p.x/V.x+p.y/V.y)*.5,0.,1.));
   s=2.*c+3.; gl_PointSize=s*D; gl_Position=o<.012?vec4(3.,3.,0.,1.):vec4(p/V*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
 }`, `varying float s,c,o; varying vec3 h; void main(){ float d=length(gl_PointCoord-.5)*s, k=o*(1.-smoothstep(c-.5,c+.5,d)); gl_FragColor=vec4(h*k,k); }`);
-let W, H, DPR, cap = 2, N = 0, B = [], cy0 = 0, hero = 0, footY = 1e6;
+let W, H, DPR, cap = 2, N = 0, B0 = [0, 0, 0, 0], B1 = [0, 0, 0, 0], B2 = B1, hero = 0, footY = 1e6;
 let gap = 0, key = '';
 function build() {
-  const r0 = small ? 40 : 90, cy = cy0, R = Math.hypot(W / 2 / 1.18, Math.max(cy, H + 90 - cy + hero * .12) / .86) + 20, k = [small, r0 | 0, R / 60 | 0].join(); if (k === key) return; key = k;
+  const r0 = small ? 122 : Math.min(330, W * .25), cy = B0[1], R = Math.hypot(W / 2 / 1.18, Math.max(cy, H + 90 - cy + hero * .12) / .86) + 20, k = [small, r0 | 0, R / 60 | 0].join(); if (k === key) return; key = k;
   gap = small ? 9.5 : 12.5; const P = [];
   for (let q = r0, i = 0; q < R; q += gap * (1 + (q - r0) / 2600), i++) { const n = Math.round(Math.PI * 2 * q / (gap * 1.1)), big = Math.min(1, .5 + (q - r0) / (R - r0) * .75) * gap * .3; for (let j = 0; j < n; j++) P.push(q, j / n * Math.PI * 2 + i * .13, .05 * (i % 2 ? 1 : .6), big); }
   N = P.length / 4; S.buf('a', 4, new Float32Array(P));
 }
+const cbox = box.querySelector('.c'), now = box.querySelector('.now'), gd = box.querySelector('.gd'), qh = box.querySelector('.qh'), go2 = box.querySelector('.go2'), row = box.querySelector('.qr');
 const doc = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + scrollY + r.height / 2, r.width / 2, r.height / 2]; };
 function size() {
   small = mq.matches; const w = cv.clientWidth, h = cv.clientHeight; DPR = Math.min(devicePixelRatio || 1, cap);
@@ -80,9 +85,9 @@ function size() {
   H = small && w === W ? Math.max(H, h) : h; W = w; cv.style.height = small ? H + 'px' : '';
   const cw = Math.round(W * DPR), ch = Math.round(H * DPR), re = cv.width !== cw || cv.height !== ch;
   if (re) { cv.width = cw; cv.height = ch; S?.g.viewport(0, 0, cw, ch); }
-  /* 沒有卡片蓋住的字，周圍的點要讓開 */
-  const c4 = doc(box.querySelector('.ent')); hero = c4[1] + c4[3]; cy0 = c4[1];
-  B = [box.querySelector('.hi'), box.querySelector('.oth'), $('evh'), $('evno').hidden ? $('evh') : $('evno')].map(x => { const q = doc(x); return [q[0], q[1], q[2] * .96, q[3] * .8]; }); const st = $('strip'); if (st.offsetHeight) { const q = doc(st); B.push([q[0], q[1] + q[3] - 34, 120, 26]); } else { const q = doc($('evl')); B.push([q[0], q[1] + q[3] - 28, q[2], 30]); }
+  hero = box.offsetHeight; B0 = doc(cbox); B0[1] = box.offsetTop + cbox.offsetTop; B0[2] = small ? Math.min(W * .27, 120) : B0[2] * .55; B0[3] *= .6;
+  B1 = doc($('evt').parentNode); B1[3] *= .5;
+  B2 = doc($('strip')); B2[1] += B2[3] - 34; B2[2] = 120; B2[3] = 26;
   const ft = document.querySelector('.ft'); footY = ft ? ft.getBoundingClientRect().top + scrollY : 1e6;
   if (S) build();
   if (re && T > 4) draw(performance.now()); /* 同一格內補畫，不留空白 */
@@ -100,13 +105,13 @@ function frame(n) {
   const e = draw(n); if (!document.hidden && !still && e > 0) raf = requestAnimationFrame(frame);
 }
 function draw(n) {
-  const ea = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, e0 = Math.max(200, B[2][1] - 110), e1 = Math.max(e0 + 120, Math.min(footY - H * .55, document.documentElement.scrollHeight - H));
-  const { g, U } = S, y = scrollY, k = rush ? Math.min(1, (n - rush) / 260) ** 2 : 0, cy = cy0 - y * .12, e = Math.max(0, Math.min(1, (footY - y - H * .45) / (H * .5)));
+  const ea = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, e0 = Math.max(200, B1[1] - 110), e1 = Math.max(e0 + 120, Math.min(footY - H * .55, document.documentElement.scrollHeight - H));
+  const { g, U } = S, y = scrollY, k = rush ? Math.min(1, (n - rush) / 260) ** 2 : 0, cy = B0[1] - y * .12, e = Math.max(0, Math.min(1, (footY - y - H * .45) / (H * .5)));
   g.uniform2f(U('V'), W, H); g.uniform2f(U('C'), W / 2, cy); g.uniform2f(U('P'), px, py); g.uniform2f(U('M'), mx, my);
   g.uniform2f(U('J'), ea(jy / e0), ea((jy - e0) / (e1 - e0)));
-  g.uniform1f(U('Z'), small ? 46 : 90);
-  g.uniform1f(U('T'), T); g.uniform1f(U('D'), DPR); g.uniform1f(U('K'), k); g.uniform1f(U('A'), e * .62);
-  g.uniform4fv(U('B'), B.flatMap(b => [b[0], b[1] - y, b[2], b[3]]));
+  g.uniform1f(U('Z'), small ? 90 : 150);
+  g.uniform1f(U('T'), T); g.uniform1f(U('D'), DPR); g.uniform1f(U('K'), k); g.uniform1f(U('A'), e * (1 - .1 * Math.min(1, y / hero)));
+  g.uniform4fv(U('B'), [B0[0], B0[1] - y, B0[2], B0[3], B1[0], B1[1] - y, B1[2], B1[3], B2[0], B2[1] - y, B2[2], B2[3]]);
   g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.POINTS, 0, N);
   return e;
 }
@@ -114,14 +119,66 @@ const wake = () => { if (S && !raf) { last = performance.now(); raf = requestAni
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 if (matchMedia('(hover:hover)').matches) { document.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; tx = px / W * 2 - 1; ty = py / H * 2 - 1; }, { passive: true }); document.addEventListener('pointerleave', () => { px = py = -999; tx = ty = 0; }); }
 
-/* 點四個主入口：橘點先衝出去，鏡頭跟著掃到那一頁 */
-box.querySelector('.ent').addEventListener('click', e => {
-  const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-  e.preventDefault(); rush = performance.now(); wake(); setTimeout(() => App.whip(a.href), still ? 0 : 150);
+/* ── 換一句 ── */
+const BEAT = 2000; let cur = -1, hold = 0;
+const all = [...box.querySelectorAll('.qr [data-q]')], pg = [...box.querySelector('.pg').children];
+const tabs = Q.map(q => { const f = q[1].split(/[?#]/)[0]; return [...document.querySelectorAll('.ng')].find(g => [...g.querySelectorAll('a')].some(a => a.getAttribute('href').split('#')[0] === f))?.querySelector('.nt'); });
+const glow = el => { if (!el || still) return; el.classList.remove('lit'); void el.offsetWidth; el.classList.add('lit'); };
+function pick(i) {
+  i = (i + Q.length) % Q.length; if (i === cur) return;
+  const first = cur < 0, y0 = go2.offsetTop - cbox.offsetHeight / 2, oy = qh.offsetTop - cbox.offsetHeight / 2, og = gd.offsetTop - cbox.offsetHeight / 2;
+  cbox.querySelectorAll('.hgh').forEach(x => x.remove());
+  const old = first || still ? [] : [gd, qh].map((x, k) => { const c = x.cloneNode(true); c.classList.add('hgh'); if (!k) c.t = x.getAnimations({ subtree: true })[0]?.currentTime; c.style.top = `calc(50% + ${k ? oy : og}px)`; return c; });
+  cur = i; now.href = Q[i][1]; now.dataset.q = i; gd.innerHTML = icon(Q[i][2]); qh.innerHTML = ask(i);
+  all.forEach(a => a.classList.toggle('on', +a.dataset.q === i)); pg.forEach((x, j) => x.classList.toggle('on', j === i));
+  due = performance.now() + (first ? 2600 : BEAT); if (first) return;
+  /* 圖示轉一下交棒，舊句往上退、新句從下面上來 */
+  if (old.length) {
+    cbox.append(...old); /* 退場的圖示停在剛剛的姿勢，不跳回起點 */ if (old[0].t) old[0].getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = old[0].t; }); const E = 'cubic-bezier(.16,1,.3,1)', out = (x, k, d) => { x.animate(k, { duration: d, easing: 'ease-in', fill: 'forwards' }).onfinish = () => x.remove(); };
+    out(old[0], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: PX ? 'translateY(-8px)' : 'rotate(10deg) scale(.88)' }], 140); out(old[1], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }], 120);
+    gd.animate([{ opacity: 0, transform: PX ? 'translateY(10px)' : 'rotate(-10deg) scale(.88)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 50, easing: E, fill: 'backwards' });
+    qh.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 290, delay: 60, easing: E, fill: 'backwards' });
+  }
+  const dy = y0 - (go2.offsetTop - cbox.offsetHeight / 2); if (dy && !still) go2.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.22,.8,.24,1)' });
+  all.forEach(a => { if (+a.dataset.q === i) glow(a); else a.classList.remove('lit'); }); tabs.forEach(x => x?.classList.remove('lit')); glow(tabs[i]);
+  slide();
+}
+/* 手機那一排：慢慢移到現在這一句，走到底接回開頭 */
+let rx = 0, rgo = 0, rraf = 0;
+function slide(snap) {
+  if (!small) { row.style.transform = ''; return; }
+  const n = Q.length, half = all[n].offsetLeft - all[0].offsetLeft, mid = a => W / 2 - a.offsetLeft - a.offsetWidth / 2;
+  const c = [mid(all[cur]), mid(all[cur + n]), mid(all[cur]) + half]; while (rx < -half * 1.5) rx += half;
+  rgo = c.reduce((a, b) => Math.abs(b - rx) < Math.abs(a - rx) ? b : a); if (snap || still) rx = rgo;
+  /* 前後各要有字可看：一律停在中間那段 */
+  if (rgo > -half * .5) { rgo -= half; rx -= half; } if (rgo < -half * 1.5) { rgo += half; rx += half; }
+  cancelAnimationFrame(rraf); let rt = performance.now() - 16; const f = () => { const n = performance.now(); rx += (rgo - rx) * (1 - Math.exp(-6.5 * Math.min(.05, (n - rt) / 1000))); rt = n; row.style.transform = `translate3d(${rx.toFixed(2)}px,0,0)`; if (Math.abs(rgo - rx) > .2) rraf = requestAnimationFrame(f); }; f();
+}
+/* 每兩秒換一句（BEAT）；滑鼠停在問句上、手指按著的時候不換 */
+let due = performance.now() + 2600, press = false;
+const auto = () => { const n = performance.now(); if (box.querySelector('[data-q]:hover') && !small) hold = n + 2500; if (n > due && !press && !document.hidden && n > hold && scrollY < innerHeight * .6 && !document.documentElement.classList.contains('open')) pick(cur + 1); };
+pick(0);
+document.fonts?.load(`700 40px ${getComputedStyle(qh).fontFamily}`, Q.map(q => q[0]).join('')).catch(() => {});
+if (!still) setInterval(auto, 100);
+box.addEventListener('pointerover', e => { const a = e.target.closest('[data-q]'); if (!a || e.pointerType !== 'mouse') return; hold = performance.now() + 4000; pick(+a.dataset.q); });
+box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && e.target.closest('[data-q]')) hold = performance.now() + 4000; }, { passive: true });
+box.addEventListener('focusin', e => { const a = e.target.closest('[data-q]'); if (a && a.matches(':focus-visible')) { hold = performance.now() + 9000; pick(+a.dataset.q); } });
+/* 手指左右滑：換上一句、下一句 */
+{ let x0 = null, y0, moved = false;
+  box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; moved = false; press = true; }, { passive: true });
+  box.addEventListener('touchmove', e => { if (x0 == null) return; const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0; if (!moved && Math.abs(dy) > Math.abs(dx)) { if (Math.abs(dy) > 10) x0 = null; return; } if (Math.abs(dx) > 10) moved = true; now.style.transform = `translateX(${dx * .35}px)`; }, { passive: true });
+  const end = e => { press = false; hold = performance.now() + 6000; const dx = x0 == null ? 0 : e.changedTouches[0].clientX - x0; x0 = null; if (now.style.transform) { const f = now.style.transform; now.style.transform = ''; now.animate([{ transform: f }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.22,.8,.24,1)' }); } if (Math.abs(dx) > 44) { pick(cur + (dx < 0 ? 1 : -1)); } };
+  box.addEventListener('touchend', end); box.addEventListener('touchcancel', end);
+}
+/* 點下去：橘點先衝出去，鏡頭跟著掃到那一頁 */
+box.addEventListener('click', e => {
+  const a = e.target.closest('[data-q]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault(); pick(+a.dataset.q); rush = performance.now(); wake();
+  setTimeout(() => App.whip(a.href), still ? 0 : 150);
 });
 addEventListener('pageshow', e => { if (e.persisted) rush = 0; });
 
-/* ── 最新公告：手機固定在畫面左下角，同一塊在「公告條／小鈕／卡片」之間變形；電腦不放，直接看頁面中間那一區。
+/* ── 最新公告：固定在畫面左下角，同一塊在「公告條／小鈕／卡片」之間變形。
    只有兩個進度值：fp 是收合（0 整條、1 小鈕），手機上直接綁捲動位置；kp 是展開成卡片。
    大小每一格自己算，不用 CSS transition：tilt.js 會改 transition-property，手機一動就會讓過場消失 ── */
 const dotn = App.unread() ? '<i class="nd" role="img" aria-label="有新公告"></i>' : '', top2 = App.news().slice(0, 2), nw = $('nw'), FK = 'csiesa-news-fold', nid = top2[0]?.id || '';
@@ -163,21 +220,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') nshut(); });
 /* 手指往左撥也能收 */
 { let x0 = 0, y0 = 0; nw.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; delete nw.dataset.s; }, { passive: true });
   nw.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (dx < -36 && Math.abs(e.changedTouches[0].clientY - y0) < 40 && nw.dataset.m !== 'btn') { nw.dataset.s = 1; setTimeout(() => delete nw.dataset.s, 400); nopen = false; keep(true); shape(); } }); }
-/* 會碰到第四張卡片的時候整塊讓開，過了就不用再出現，下面就有完整的公告 */
-const e4 = box.querySelector('.ent a:last-child'), clear = () => { const f = small && e4.getBoundingClientRect().top < innerHeight - 84; if (f !== nw.classList.contains('off')) { nw.classList.toggle('off', f); nw.inert = f; if (f) nopen = false; } };
-const scr = () => { clear(); const c = dock(); if (c && !small) shape(); if (small) { idle = performance.now(); rest = null; shape(); } wake(); };
+const scr = () => { const c = dock(); if (c && !small) shape(); if (small) { idle = performance.now(); rest = null; shape(); } wake(); };
 let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) > 60) { nshut(); sy = scrollY; } scr(); }, { passive: true });
 
-/* ── 活動：有還沒結束的就只放那些；沒有就說一聲，下面放辦過的。日期跟今天比，不用手動改 ── */
-const live = EVENTS.filter(e => App.state(e).k !== 'end').sort((a, b) => a.start.localeCompare(b.start));
-if (live.length) {
-  $('evt').textContent = '接下來的活動'; $('evw').hidden = true; $('evl').hidden = false;
-  $('evl').innerHTML = live.map(e => { const s = App.state(e); return `<li><a href="events.html#${e.id}"><span class="ph"><img src="${e.poster}" alt="${esc(e.title)}海報" loading="lazy" decoding="async" draggable="false"></span><b>${esc(e.title)}</b><small>${App.when(e)}　${s.t}</small></a></li>`; }).join('');
-} else { $('evno').hidden = false; $('evno').innerHTML = `<p>目前沒有即將舉辦的活動，最新消息看 IG</p>${App.btn('看 Instagram', SITE.social[0].url)}`; }
-
-/* ── 辦過的活動：拖曳、點旁邊那張、按箭頭都會換；平順滑過去、慢慢停下，不過頭也不回彈，隨時可以打斷。
+/* ── 活動卡：拖曳、點旁邊那張、按箭頭都會換；平順滑過去、慢慢停下，不過頭也不回彈，隨時可以打斷。
    海報沿著一道圓弧排開，橫跨整個螢幕；張數不夠就接著重複 ── */
-if (!live.length) { const list = EVENTS.slice(0, 9), rn = list.length, n = rn * Math.ceil(9 / rn), st = $('strip');
+{ const lv = EVENTS.filter(e => App.state(e).k !== 'end'), list = [...lv.sort((a, b) => a.start.localeCompare(b.start)), ...EVENTS.filter(e => App.state(e).k === 'end')].slice(0, 9), rn = list.length, n = rn * Math.ceil(9 / rn), st = $('strip');
+  if (lv.length) $('evt').textContent = '近期活動';
   st.innerHTML = Array.from({ length: n }, (_, i) => { const e = list[i % rn], s = App.state(e); return `<a href="events.html#${e.id}" data-i="${i}" draggable="false"${i < rn ? '' : ' tabindex="-1" aria-hidden="true"'}><span class="ph"><img src="${e.poster}" alt="${esc(e.title)}海報" loading="lazy" decoding="async" draggable="false"></span><b>${esc(e.title)}</b><small>${App.when(e)}　${s.t}</small></a>`; }).join('');
   $('evn').innerHTML = `<button type="button" aria-label="上一個活動">${IC('arrow_forward')}</button><span aria-hidden="true">${'<i></i>'.repeat(rn)}</span><button type="button" aria-label="下一個活動">${IC('arrow_forward')}</button>`;
   const card = [...st.children], pt = [...$('evn').children[1].children]; let x = 0, v = 0, to = 0, drag = null, r = 0, lt = 0, cw = 0, on = -1;
@@ -208,9 +257,9 @@ if (!live.length) { const list = EVENTS.slice(0, 9), rn = list.length, n = rn * 
   lay(); const so = new ResizeObserver(() => st.isConnected ? lay() : so.disconnect()); so.observe(st);
 }
 
-size(); scr(); refit(); if (!small) fp = 1; if (card()) kp = 1; ndraw(); setTimeout(() => { intro = false; if (nw.isConnected) shape(); }, 900);
-const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } size(); scr(); refit(); wake(); }); ro.observe(cv); ro.observe($('main'));
+size(); fit(); size(); slide(true); scr(); refit(); if (!small) fp = 1; if (card()) kp = 1; ndraw(); setTimeout(() => { intro = false; if (nw.isConnected) shape(); }, 900);
+const ro = new ResizeObserver(() => { if (!cv.isConnected) { ro.disconnect(); wake(); return; } fit(); size(); slide(true); scr(); refit(); wake(); }); ro.observe(cv); ro.observe($('main'));
 setTimeout(() => { if (cv.isConnected) { size(); scr(); } }, 0);
-document.fonts?.ready.then(() => { if (cv.isConnected) { size(); refit(); } });
+document.fonts?.ready.then(() => { if (!cv.isConnected) return; fw = 0; fit(); size(); slide(true); refit(); });
 wake();
 })();
