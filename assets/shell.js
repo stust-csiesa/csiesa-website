@@ -49,7 +49,7 @@ document.currentScript.insertAdjacentHTML('beforebegin', `
   <nav class="nav" id="nav" aria-label="主選單">${NAV.map((g, i) => { const [t, ic, L] = g, one = L.length === 1; return `<div class="ng" style="--i:${i}"><a class="nt" href="${L[0][1].split('#')[0]}"${g === mine ? ` aria-current="${one ? 'page' : 'true'}"` : ''}>${IC(ic, 'ni')}<span>${t}</span></a>${one ? '' : `<button class="nx" type="button" aria-expanded="false" aria-label="展開${t}">${IC('keyboard_arrow_down')}</button><div class="sub"><ul>${L.map(([n, u, k, d], j) => `<li style="--j:${j}"><a href="${u}"${cur(u)}>${IC(k)}<span><b>${n}</b><small>${d}</small></span></a></li>`).join('')}</ul></div>`}</div>`; }).join('')}</nav>
   <div class="lang"><button class="lgb" type="button" aria-expanded="false" aria-controls="lgm">${IC('language')}<span class="sr">語言</span></button>
     <div class="lgm" id="lgm"><ul>${I18n.LANGS.map(([k, n, en, code], i) => `<li style="--i:${i}"><button type="button" data-l="${k}"${k === I18n.lang ? ' aria-current="true"' : ''}><b lang="${code || k}">${n}</b>${n === en ? '' : `<small>${en}</small>`}${IC('check')}</button></li>`).join('')}</ul>
-      <p>各語言版本由系學會整理，內容以中文原文為準。<br>If versions differ, the Chinese text prevails.</p></div></div>
+      <p>內容以中文原文為準。<br>The Chinese text prevails.</p></div></div>
 </div></header>`);
 
 const mb = document.querySelector('.mbtn');
