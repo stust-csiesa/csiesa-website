@@ -750,5 +750,15 @@ window.I18N = {
 "教務處課程時序表": "Plan de estudios de Asuntos Académicos",
 "四技最低 128 學分，外系選修最多承認 15 學分。": "Al menos 128 créditos. Se reconocen hasta 15 créditos optativos de otros departamentos.",
 "五專最低 220 學分，外系選修最多承認 15 學分。": "Al menos 220 créditos. Se reconocen hasta 15 créditos optativos de otros departamentos.",
-"五專最低 220 學分，外系選修最多承認 12 學分。": "Al menos 220 créditos. Se reconocen hasta 12 créditos optativos de otros departamentos."
+"五專最低 220 學分，外系選修最多承認 12 學分。": "Al menos 220 créditos. Se reconocen hasta 12 créditos optativos de otros departamentos.",
+"秘書處長": "Responsable de Secretaría",
+"活動部長": "Responsable de Actividades",
+"財務部長": "Responsable de Finanzas",
+"公關部長": "Responsable de Relaciones públicas",
+"設計組長": "Responsable de Diseño",
+"設計組員": "Equipo de Diseño",
+"迷因組長": "Responsable de Memes",
+"數位組長": "Responsable de Digital",
+"數位組員": "Equipo Digital",
+"系議員": "Representante en el consejo estudiantil"
 };

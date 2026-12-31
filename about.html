@@ -44,7 +44,7 @@
 <script>
 { const $ = id => document.getElementById(id), { esc } = App, A = ABOUT, ig = SITE.social[0].url;
   $("dep").innerHTML = A.depts.map(([n, ic, d, g], i) => `<li class="rv" style="--i:${i % 3}">${IC(ic)}<b>${n}</b><p>${d}</p>${g.length ? `<small>${g.map(x => `<span>${x}</span>`).join("")}</small>` : ""}</li>`).join("");
-  $("tm").innerHTML = A.team.length ? `<ul class="mem">${A.team.map(([r, n]) => `<li><small>${esc(r)}</small><b>${esc(n)}</b></li>`).join("")}</ul>` : App.soon("這一屆的名單整理中，確認後會放上來。");
+  $("tm").innerHTML = A.team.length ? `<dl class="mem">${A.team.map(([d, L]) => `<div><dt>${IC((A.depts.find(x => x[0] === d) || [])[1] || "badge")}${esc(d)}</dt><dd>${L.map(([r, n]) => `<p><small>${esc(r)}</small><b class="nm" translate="no" lang="zh-Hant">${esc(n)}</b></p>`).join("")}</dd></div>`).join("")}</dl>` : App.soon("這一屆的名單整理中，確認後會放上來。");
   $("jn").innerHTML = A.join.form ? App.btn("填報名表", A.join.form) : App.btn("到 Instagram 看招募消息", ig);
   $("yr").innerHTML = A.year.map(([m, t, d], i) => `<li class="rv" style="--i:${i}"><em>${m}</em><b>${t}</b><span>${d}</span></li>`).join("");
   $("ask").innerHTML = App.btn("私訊系學會", ig) + (App.mail?.() ?? "");

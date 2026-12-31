@@ -750,5 +750,15 @@ window.I18N = {
 "教務處課程時序表": "Tabel kurikulum bagian akademik",
 "四技最低 128 學分，外系選修最多承認 15 學分。": "Minimal 128 SKS. Mata kuliah pilihan dari jurusan lain diakui maksimal 15 SKS.",
 "五專最低 220 學分，外系選修最多承認 15 學分。": "Minimal 220 SKS. Mata kuliah pilihan dari jurusan lain diakui maksimal 15 SKS.",
-"五專最低 220 學分，外系選修最多承認 12 學分。": "Minimal 220 SKS. Mata kuliah pilihan dari jurusan lain diakui maksimal 12 SKS."
+"五專最低 220 學分，外系選修最多承認 12 學分。": "Minimal 220 SKS. Mata kuliah pilihan dari jurusan lain diakui maksimal 12 SKS.",
+"秘書處長": "Kepala Sekretariat",
+"活動部長": "Kepala Bidang Kegiatan",
+"財務部長": "Kepala Bidang Keuangan",
+"公關部長": "Kepala Bidang Humas",
+"設計組長": "Ketua Tim Desain",
+"設計組員": "Anggota Tim Desain",
+"迷因組長": "Ketua Tim Meme",
+"數位組長": "Ketua Tim Digital",
+"數位組員": "Anggota Tim Digital",
+"系議員": "Wakil jurusan di dewan mahasiswa"
 };

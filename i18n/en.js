@@ -750,5 +750,15 @@ window.I18N = {
 "教務處課程時序表": "Academic Affairs curriculum table",
 "四技最低 128 學分，外系選修最多承認 15 學分。": "At least 128 credits. Up to 15 elective credits from other departments count.",
 "五專最低 220 學分，外系選修最多承認 15 學分。": "At least 220 credits. Up to 15 elective credits from other departments count.",
-"五專最低 220 學分，外系選修最多承認 12 學分。": "At least 220 credits. Up to 12 elective credits from other departments count."
+"五專最低 220 學分，外系選修最多承認 12 學分。": "At least 220 credits. Up to 12 elective credits from other departments count.",
+"秘書處長": "Head of Secretariat",
+"活動部長": "Head of Events",
+"財務部長": "Head of Finance",
+"公關部長": "Head of Public Relations",
+"設計組長": "Design lead",
+"設計組員": "Design team",
+"迷因組長": "Memes lead",
+"數位組長": "Digital lead",
+"數位組員": "Digital team",
+"系議員": "Student council representative"
 };

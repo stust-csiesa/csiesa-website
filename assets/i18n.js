@@ -30,7 +30,7 @@ if (lang === 'zh') return;
 root.lang = lang;
 document.write(`<script src="i18n/${lang}.js"><\/script>` + (lang === 'en' || lang === 'id' ? '' : `<link rel="stylesheet" href="assets/fonts/i18n/${lang}.css">`));
 
-const zh = /[\u3400-\u9fff]/, SKIP = 'script,style,.ltx,.gone,.lgm,[data-t],.qh', ATTR = ['placeholder', 'aria-label', 'alt', 'title'];
+const zh = /[\u3400-\u9fff]/, SKIP = 'script,style,.ltx,.gone,.lgm,[data-t],.qh,.nm', ATTR = ['placeholder', 'aria-label', 'alt', 'title'];
 const done = new Set(), cjk = lang === 'ja';
 let dict, pats;
 function init() {

@@ -750,5 +750,15 @@ window.I18N = {
 "教務處課程時序表": "Bảng chương trình học của phòng đào tạo",
 "四技最低 128 學分，外系選修最多承認 15 學分。": "Tối thiểu 128 tín chỉ. Môn tự chọn của khoa khác được tính tối đa 15 tín chỉ.",
 "五專最低 220 學分，外系選修最多承認 15 學分。": "Tối thiểu 220 tín chỉ. Môn tự chọn của khoa khác được tính tối đa 15 tín chỉ.",
-"五專最低 220 學分，外系選修最多承認 12 學分。": "Tối thiểu 220 tín chỉ. Môn tự chọn của khoa khác được tính tối đa 12 tín chỉ."
+"五專最低 220 學分，外系選修最多承認 12 學分。": "Tối thiểu 220 tín chỉ. Môn tự chọn của khoa khác được tính tối đa 12 tín chỉ.",
+"秘書處長": "Trưởng Ban Thư ký",
+"活動部長": "Trưởng Ban Hoạt động",
+"財務部長": "Trưởng Ban Tài chính",
+"公關部長": "Trưởng Ban Đối ngoại",
+"設計組長": "Trưởng nhóm Thiết kế",
+"設計組員": "Thành viên nhóm Thiết kế",
+"迷因組長": "Trưởng nhóm Meme",
+"數位組長": "Trưởng nhóm Kỹ thuật số",
+"數位組員": "Thành viên nhóm Kỹ thuật số",
+"系議員": "Đại biểu của khoa"
 };
