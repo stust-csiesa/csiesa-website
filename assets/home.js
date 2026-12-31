@@ -192,7 +192,10 @@ const nb = nw.firstElementChild, nc = nw.lastElementChild; let fold = false, nop
 const keep = v => { fold = v; try { v ? localStorage.setItem(FK, nid) : localStorage.removeItem(FK); } catch {} };
 const REACH = 220; let fp = 0, fv = 0, kp = 0, kv = 0, nraf = 0, nl = 0, idle = 0, rest = null, finger = false, intro = small && scrollY > 0, bw = 0, ch = 0;
 const nmeas = () => { bw = W - 2 * nw.offsetLeft; const cw = small ? bw : Math.min(330, bw); nw.style.setProperty('--nw', cw + 'px'); ch = nc.offsetHeight; bw = cw; };
-const card = () => nopen || (!small && !fold);
+/* 頁尾不能被擋：每次都看頁尾現在的實際位置，停在它上面；上面放不下整張卡就先收成小鈕 */
+let tight = false, ftEl = null; /* 頁尾比這支程式晚放上去，用到時才找 */
+const dock = () => { if (!ftEl && (ftEl = document.querySelector('.ft'))) { const fo = new ResizeObserver(() => nw.isConnected ? refit() : fo.disconnect()); fo.observe(ftEl); fo.observe(document.body); } const up = ftEl ? Math.max(0, innerHeight - ftEl.getBoundingClientRect().top) : 0, b = parseFloat(getComputedStyle(nw).bottom) || 28, v = `0 ${-up.toFixed(1)}px`; if (nw.style.translate !== v) nw.style.translate = v; const t = up > 0 && innerHeight - b - up - ch < 84; if (t !== tight) { tight = t; if (t) nopen = false; return true; } };
+const card = () => !tight && (nopen || (!small && !fold));
 /* 收合的目標：手機看捲了多少（停住放手後靠到近的一端），手動收過就一直是小鈕 */
 const aim = () => !small || (fold && !intro) ? 1 : intro ? 0 : rest ?? Math.min(1, Math.max(0, scrollY / REACH));
 const ndraw = () => {
@@ -211,9 +214,9 @@ const nstep = t => {
   ndraw(); if (!done || (small && rest == null && a > 0 && a < 1 && !finger)) nraf = requestAnimationFrame(nstep);
 };
 const shape = () => { const c = card(); nw.dataset.m = c ? 'card' : aim() < .5 ? 'bar' : 'btn'; nb.inert = c; nc.inert = !c; nb.setAttribute('aria-expanded', c); if (!nraf) { nl = performance.now(); nraf = requestAnimationFrame(nstep); } };
-const refit = () => { nmeas(); ndraw(); shape(); };
+const refit = () => { nmeas(); dock(); ndraw(); shape(); };
 addEventListener('touchstart', () => { finger = true; }, { passive: true }); for (const k of ['touchend', 'touchcancel']) addEventListener(k, () => { finger = false; idle = performance.now(); if (nw.isConnected) shape(); }, { passive: true });
-nb.onclick = () => { if (nw.dataset.s) return; nopen = small; keep(false); shape(); };
+nb.onclick = () => { if (nw.dataset.s) return; if (tight) { App.whip('news.html'); return; } nopen = small; keep(false); shape(); };
 nc.querySelector('.nf').onclick = () => { nopen = false; keep(true); shape(); };
 const nshut = () => { if (nopen) { nopen = false; shape(); } };
 document.addEventListener('pointerdown', e => { if (!nw.contains(e.target)) nshut(); });
@@ -221,7 +224,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') nshut(); });
 /* 手指往左撥也能收 */
 { let x0 = 0, y0 = 0; nw.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; delete nw.dataset.s; }, { passive: true });
   nw.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (dx < -36 && Math.abs(e.changedTouches[0].clientY - y0) < 40 && nw.dataset.m !== 'btn') { nw.dataset.s = 1; setTimeout(() => delete nw.dataset.s, 400); nopen = false; keep(true); shape(); } }); }
-const scr = () => { const y = scrollY; nw.style.translate = `0 ${-Math.max(0, y + innerHeight - footY)}px`; if (small) { idle = performance.now(); rest = null; shape(); } wake(); };
+const scr = () => { const c = dock(); if (c && !small) shape(); if (small) { idle = performance.now(); rest = null; shape(); } wake(); };
 let sy = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - sy) > 60) { nshut(); sy = scrollY; } scr(); }, { passive: true });
 
 /* ── 活動卡：拖曳、點旁邊那張、按箭頭都會換；平順滑過去、慢慢停下，不過頭也不回彈，隨時可以打斷。
