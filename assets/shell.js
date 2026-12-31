@@ -287,19 +287,13 @@ const seenNews = () => { try { localStorage.setItem(NK, JSON.stringify(window.NE
 
 window.App = { mail, unread, seenNews, today, soon, cpb, esc, ar, ext, btn, attr, dot, reveal, seg, pick, swap, say, cat, CAT, who, WHO, state, when, news, newsLi, route, still, whip: u => visit(u, 'zoom') };
 
-/* 每一頁的內容放上去之後要補的：圖示、同類連結、標題後面的大標誌 */
-let seen = true;
-try { seen = !!sessionStorage.getItem('csiesa-in'); sessionStorage.setItem('csiesa-in', '1'); } catch {}
+/* 每一頁的內容放上去之後要補的：圖示、同類連結、上方的顆粒 */
 function dress() {
   document.querySelectorAll('i[data-ic]').forEach(x => { x.outerHTML = IC(x.dataset.ic, x.className.replace(/\bic\b/, '')); });
   const sib = mine?.[2].filter(x => !x[1].includes('#'));
   if (sib?.length > 1) document.querySelector('.top .wrap')?.insertAdjacentHTML('afterbegin', `<nav class="sib" aria-label="${mine[0]}">${sib.map(([n, u, k]) => `<a href="${u}"${cur(u)}>${IC(k)}<span>${n}</span></a>`).join('')}</nav>`);
-  document.querySelectorAll('.top .big').forEach(b => {
-    b.innerHTML = Logo.build('mark', 'mono');
-    /* 進站第一次才畫；之後不用遮罩，換頁比較輕 */
-    if (seen) b.querySelectorAll('[mask]').forEach(x => x.removeAttribute('mask')); else Logo.draw(b.firstElementChild, { dur: 1900 });
-  });
-  seen = true;
+  const sb = document.querySelector('.sib'), sn = sb?.querySelector('[aria-current]'); if (sn) sb.scrollLeft = sn.offsetLeft - (sb.clientWidth - sn.offsetWidth) / 2;
+  window.Field?.enter();
 }
 
 /* ── 換頁：只換中間的內容，頁首、頁尾、字型和共用程式都留著，所以點了馬上動 ──
@@ -307,7 +301,7 @@ function dress() {
 const pages = new Map(), files = new Map(), ran = new Set([...document.querySelectorAll('script[src]')].map(x => x.getAttribute('src')));
 const text = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.text(); });
 const once = (m, k) => { if (!m.has(k)) { const p = text(k); m.set(k, p); p.catch(() => m.delete(k)); } return m.get(k); };
-const SHARED = /assets\/(i18n|icons|logo|tilt|shell)\.js|data\/site\.js/;
+const SHARED = /assets\/(i18n|icons|logo|tilt|field|shell)\.js|data\/site\.js/;
 const key = u => u.pathname.replace(/\/(index\.html)?$/, '/index.html');
 /* 先把網頁和它要的資料抓好 */
 async function load(path) {
@@ -319,7 +313,7 @@ async function load(path) {
 const ours = u => u.origin === location.origin && /(\/|\.html)$/.test(u.pathname) && !u.search, inner = a => a && !a.target && !a.hasAttribute('download') && ours(a);
 /* 網站更新了，但這個分頁還開著舊的樣式和程式：下一次換頁就改成完整載入，免得新內容配到舊樣式。
    只問檔頭、最多 20 秒一次；滑到連結或切回分頁時先問好，點下去不用等 */
-const CORE = ['assets/style.css', 'assets/home.css', 'assets/shell.js', 'assets/home.js', 'data/site.js', 'data/news.js', 'data/events.js', ...(I18n.lang === 'zh' ? [] : [`i18n/${I18n.lang}.js`])];
+const CORE = ['assets/style.css', 'assets/home.css', 'assets/shell.js', 'assets/field.js', 'assets/home.js', 'data/site.js', 'data/news.js', 'data/events.js', ...(I18n.lang === 'zh' ? [] : [`i18n/${I18n.lang}.js`])];
 let mark = null, old = false, asked = 0, asking = null;
 const fresh = () => {
   if (old || Date.now() - asked < 20000) return asking; asked = Date.now();
