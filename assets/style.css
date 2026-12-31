@@ -49,7 +49,7 @@ h3{font-weight:700;font-size:17px;line-height:1.5}
 
 /* 頁首 */
 .hd{position:sticky;top:0;z-index:20;view-transition-name:hd;--hh:76px;height:var(--hh);margin-bottom:calc(var(--hh)*-1)}
-.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);opacity:0;transition:opacity .35s}
+.hd::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;pointer-events:none;background:linear-gradient(var(--cream) calc(100% - 34px),rgba(252,244,241,0));opacity:0;transition:opacity .35s}
 .hd.sc::before,.hd:has(.op)::before,.open .hd::before{opacity:1}.open .hd::before{background:var(--cream)}
 main:not(:has(>.top:not([hidden]),>.hm,>.sw)){padding-top:76px}
 .hd .wrap{display:flex;align-items:center;gap:24px;height:76px}

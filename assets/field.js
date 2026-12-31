@@ -7,39 +7,44 @@ const box = document.createElement('div'), cv = document.createElement('canvas')
 box.className = 'fd'; box.setAttribute('aria-hidden', 'true'); box.append(cv); document.getElementById('main').before(box);
 const g = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
 const TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos, hyp = Math.hypot, floor = Math.floor, sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-let N = 0, W = 0, H = 0, DPR = 1, small = false, u, buf, arr, cur, from, to = '', T = 3, t0 = -9, raf = 0, last = 0, top = null, rect = [], cx = 0, cy = 0, sc = 1, asp = 1.6, jy = 0, cap = 2, slow = 0, cnt = 0, half = false;
+let N = 0, W = 0, H = 0, DPR = 1, small = false, u, buf, arr, cur, from, to = '', T = 3, t0 = -9, raf = 0, last = 0, top = null, rect = [], cx = 0, cy = 0, sc = 1, asp = 1.6, jy = 0, cap = 2, slow = 0, cnt = 0, half = false, lost = false;
 /* 小工具：把 i 排成 c 欄的方陣；波的深淺 */
 const wv = x => .5 + .5 * sin(x);
 const rings = (i, n, r0, dr, k) => { /* 同心圓：第 k 圈放 k 比例的點 */ let a = 0, q = 0; for (;; q++) { const m = Math.round(TAU * (r0 + q * dr) / k); if (i < a + m) return [r0 + q * dr, (i - a) / m * TAU, q]; a += m; } };
+/* 會流動的排列走到盡頭要接回起點：fl 取 0～1 的位置，en 在兩頭淡出，看不到接縫 */
+const fl = x => x - floor(x), en = (p, w = .07) => sm(0, w, p) * sm(0, w, 1 - p);
+/* 會流動的要整排整排走：最後湊不滿的那一排不畫，不然會看到缺口跟著跑 */
+const full = (r, c) => r < floor(N / c) ? 1 : 0;
+/* 每一種都要有自己的循環：停著不滑，一秒內就要看得出在動，但不能急 */
 const F = {
-  /* 畢業：一階一階往上的樓梯，亮的那道往上爬 */
-  graduation(i, t) { const s = 7, c = i % 44, r = floor(i / 44), x = c / 43, k = floor(x * s) / (s - 1), h = .16 + k * .8, y = r / (N / 44); const p = y * h; return [(x - .5) * asp * .96, .5 - p, .5 + .5 * wv(x * 6 + y * 1.5 - t * 1.3) * (y > .86 ? 1.25 : .8), y > .86 ? 1 : .5]; },
-  /* 證照：好幾枚圓章，一圈一圈，慢慢各轉各的 */
-  certs(i, t) { const m = 3, j = i % m, [q, a, k] = rings(floor(i / m), 0, .035, .034, .034), X = [-.62, 0, .62][j] * asp / 1.7, d = j % 2 ? -1 : 1; const w = 1 + .05 * cos(a * 12 + 0) * (q > .3 ? 1 : 0); return [X * 1.05 + cos(a + t * .08 * d * (k % 2 ? 1 : .6)) * q * w, [.08, -.12, .08][j] + sin(a + t * .08 * d * (k % 2 ? 1 : .6)) * q * w, .45 + .6 * wv(q * 22 - t * 1.4 + j * 2), q > .4 ? 0 : .95 - q]; },
-  /* 比賽：一層層往上推的箭頭 */
-  contests(i, t) { const c = 58, x = (i % c) / (c - 1) - .5, r = floor(i / c), y = r / (N / c), p = Math.abs(x) * .62; return [x * asp, y * 1.25 - .8 + p, .4 + .75 * wv(y * 15 + t * 1.3), .35 + .65 * (1 - Math.abs(x) * 1.6)]; },
-  /* 實驗室：原子，三條軌道繞著核心 */
-  labs(i, t) { if (i < N * .16) { const [q, a] = rings(i, 0, .012, .026, .026); return [cos(a + t * .2) * q, sin(a + t * .2) * q, .8 + .4 * wv(q * 30 - t * 2), 1]; } const m = 3, j = i % m, l = floor(i / m) % 5, n = floor(i / m / 5), a = n / (N * .84 / m / 5) * TAU + t * (.16 + l * .012), b = j * Math.PI / 3 + .3, X = cos(a) * (.6 + l * .022) * Math.min(small ? 1.5 : 1.15, asp * .72), Yy = sin(a) * (.19 + l * .02); return [X * cos(b) - Yy * sin(b), (X * sin(b) + Yy * cos(b)) * .78, .4 + .9 * Math.pow(wv(a - t * .9 + j * 2), 3), .5 + .5 * wv(a - t * .9 + j * 2)]; },
-  /* 活動：一層層的海浪 */
-  events(i, t) { const c = 72, x = (i % c) / (c - 1) - .5, r = floor(i / c), y = r / (N / c) - .5, h = sin(x * 7 + t * .8 + r * .34) * .055 + sin(x * 13 - t * .5 + r * .5) * .018; return [x * asp * 1.05, y * .98 + h, .35 + .9 * wv(x * 7 + t * .8 + r * .34 + 1.2), .55 + .45 * wv(x * 7 + t * .8 + r * .34)]; },
-  /* 會費：一枚大硬幣，圈圈往外泛開 */
-  fee(i, t) { const [q, a, k] = rings(i, 0, .05, small ? .036 : .03, small ? .037 : .031); return [cos(a + t * .05 * (k % 2 ? 1 : -.7)) * q * 1.05, sin(a + t * .05 * (k % 2 ? 1 : -.7)) * q * 1.05, .35 + .95 * wv(q * 17 - t * 1.5), 1 - sm(.55, .95, q) * .7]; },
-  /* 小物：一格一格的織紋，菱形慢慢放大縮小 */
-  goods(i, t) { const c = 56, r = floor(i / c), x = (i % c + (r % 2) * .5) / c - .5, y = r / (N / c) - .5, d = Math.abs(((x * asp * 3.2 + 9) % 1) - .5) + Math.abs(((y * 3.2 + 9.5) % 1) - .5); return [x * asp, y, .3 + 1.05 * wv(d * 11 - t * 1.1), .4 + .6 * wv(d * 11 - t * 1.1)]; },
-  /* 財報：長條圖，每一根自己慢慢長高變矮 */
-  finance(i, t) { const b = 11, w = 5, j = i % b, k = floor(i / b), c = k % w, r = floor(k / w), m = N / b / w, h = .3 + .3 * wv(j * 1.7 + t * .5) + .36 * (j / b), y = r / m; return [((j + (c / (w - 1)) * .66 + .17) / b - .5) * asp, .5 - y * h, y > .9 ? 1.1 : .72, .5 + .5 * y]; },
-  /* 法規：一行一行的條文，有長有短，讀到哪亮到哪 */
-  law(i, t) { const c = 64, r = floor(i / c), n = N / c, x = (i % c) / (c - 1), L = [1, .93, .97, .52, 1, .9, .6, 1, .95, .98, .44][r % 11], y = r / n - .5, e = Math.pow(wv(x * 2.4 + y * 5 - t * .9), 4); return [(x * L - .5) * asp * .94, y * .98 + (r % 11 > 3 ? .012 : 0), .55 + .6 * e, .45 + .55 * e]; },
-  /* 公告：從左下往外擴的廣播 */
-  news(i, t) { const c = 46, a = -Math.PI / 2 * ((i % c) / (c - 1)) * 1.06 + .05, r = floor(i / c), q = .1 + r / (N / c) * 1.18; return [cos(a) * q * asp * .8 - asp * .46, sin(a) * q + .52, .35 + .95 * wv(q * 15 - t * 1.7), 1 - sm(.7, 1.3, q) * .6]; },
-  /* 關於我們：六個部門各一群，繞著中間 */
-  about(i, t) { const j = i % 7, [q, a] = rings(floor(i / 7), 0, .012, .028, .029), b = j * TAU / 6 + t * .07, R = j === 6 ? 0 : 1, k = j === 6 ? 1.15 : .84; return [cos(b) * .5 * R * Math.min(small ? 2.4 : 1.25, asp * .78) + cos(a - t * .12) * q * k, sin(b) * .33 * R + sin(a - t * .12) * q * k, .45 + .8 * wv(q * 26 - t * 1.4 + j), .95 - q * 1.2]; },
-  /* 常用連結：兩個扣在一起的環 */
-  links(i, t) { const j = i % 2, l = floor(i / 2) % 9, n = floor(i / 18), a = n / (N / 18) * TAU + t * .1 * (j ? 1 : -1) + l * .05, r = .24 + l * .024; const S = small ? 1.7 : 1; return [cos(a) * r * 1.35 * S + (j ? .27 : -.27) * S, sin(a) * r + (j ? .08 : -.08), .4 + .85 * wv(a * 3 + l * .5 - t * 1.2 * (j ? 1 : -1)), .55 + .45 * wv(a * 3 - t * (j ? 1.2 : -1.2))]; },
-  /* 從這裡開始：一條往遠處走的路 */
-  start(i, t) { const c = 17, l = (i % c) / (c - 1) - .5, r = floor(i / c), p = r / (N / c), y = Math.pow(p, 1.35), w = .62 - .54 * y, X = sin(p * 5.2 + .4) * .42 * (1 - y * .35); return [X * Math.min(1.3, asp * .8) + l * w, .52 - y * 1.02, (.35 + .8 * wv(p * 20 - t * 1.8)) * (1.15 - y * .6), 1 - y * .35]; },
-  /* 球隊：一道道拋物線，亮點沿著飛過去 */
-  teams(i, t) { const m = 13, j = i % m, n = floor(i / m), x = n / (N / m), h = .34 + j * .055, y = 1 - 4 * (x - .5) * (x - .5), e = Math.pow(wv(x * 6 - t * 1.5 + j * .16), 5); return [(x - .5) * asp * (.62 + j * .03), .5 - y * h * 1.02, .4 + 1.15 * e, .42 + .58 * e]; }
+  /* 畢業：一群點沿著樓梯一階一階往上走 */
+  graduation(i, t) { const s = 7, c = i % 44, r = floor(i / 44), x = fl(c / 44 + t * .035), v = x * s, k = Math.min(s - 1, floor(v) + sm(.72, 1, v - floor(v))) / (s - 1), h = .16 + k * .8, y = r / (N / 44), l = wv(x * 14 - t * 2.4); return [(x - .5) * asp * .98, .5 - y * h - (y > .86 ? .035 * l : 0), .5 + .55 * l * (y > .86 ? 1.3 : .8), (y > .86 ? 1 : .55) * en(x, .05)]; },
+  /* 證照：三枚圓章像齒輪一樣轉，輪流亮起、撐開一點 */
+  certs(i, t) { const m = 3, j = i % m, [q, a, k] = rings(floor(i / m), 0, .035, .034, .034), X = [-.62, 0, .62][j] * asp / 1.7, d = j % 2 ? -1 : 1, A = a + t * .42 * d * (k % 2 ? 1 : .5), b = 1 + .09 * sin(t * 1.7 - j * 2.1), w = b * (1 + .07 * cos((A - t * .5 * d) * 10) * (q > .28 ? 1 : 0)); return [X * 1.05 + cos(A) * q * w, [.06, -.1, .06][j] + sin(A) * q * w, .4 + .75 * wv(q * 20 - t * 2.3 + j * 2), q > .4 ? 0 : .95 - q]; },
+  /* 比賽：一層層箭頭一直往上推 */
+  contests(i, t) { const c = 58, x = (i % c) / (c - 1) - .5, r = floor(i / c), y = fl(r / floor(N / c) - t * .055), p = Math.abs(x) * .62; return [x * asp, y * 1.25 - .8 + p, .4 + .75 * wv(y * 15 + t * 1.2), (.35 + .65 * (1 - Math.abs(x) * 1.6)) * en(y) * full(r, c)]; },
+  /* 實驗室：原子，三條軌道上的點繞著核心跑 */
+  labs(i, t) { if (i < N * .16) { const [q, a] = rings(i, 0, .012, .026, .026), k = 1 + .14 * sin(t * 2); return [cos(a + t * .6) * q * k, sin(a + t * .6) * q * k, .8 + .4 * wv(q * 30 - t * 2.4), 1]; } const m = 3, j = i % m, l = floor(i / m) % 5, n = floor(i / m / 5), a = n / (N * .84 / m / 5) * TAU + t * (.5 + l * .02), b = j * Math.PI / 3 + .3, e = wv(a - t * 1.9 + j * 2), X = cos(a) * (.6 + l * .022) * Math.min(small ? 1.5 : 1.15, asp * .72), Yy = sin(a) * (.19 + l * .02 + .02 * e); return [X * cos(b) - Yy * sin(b), (X * sin(b) + Yy * cos(b)) * .78, .4 + 1.05 * e * e * e, .45 + .55 * e]; },
+  /* 活動：一層層的海浪往前推 */
+  events(i, t) { const c = 72, x = (i % c) / (c - 1) - .5, r = floor(i / c), y = r / (N / c) - .5, a = x * 7 - t * 1.25 + r * .34, h = sin(a) * .068 + sin(x * 13 - t * .8 + r * .5) * .02; return [x * asp * 1.05 + cos(a) * .035, y * .98 + h, .35 + .9 * wv(a + 1.2), .55 + .45 * wv(a)]; },
+  /* 會費：一枚大硬幣，漣漪從中間往外推 */
+  fee(i, t) { const [q, a, k] = rings(i, 0, .05, small ? .036 : .03, small ? .037 : .031), A = a + t * .1 * (k % 2 ? 1 : -.7), v = q * 13 - t * 1.9, w = q + .022 * sin(v) * Math.min(1, q * 5); return [cos(A) * w * 1.05, sin(A) * w * 1.05, .35 + .95 * wv(v), 1 - sm(.55, .95, q) * .7]; },
+  /* 小物：織紋，菱形一圈圈放大，布面跟著起伏 */
+  goods(i, t) { const c = 56, r = floor(i / c), x = (i % c + (r % 2) * .5) / c - .5, y = r / (N / c) - .5, d = Math.abs(((x * asp * 3.2 + 9) % 1) - .5) + Math.abs(((y * 3.2 + 9.5) % 1) - .5), v = wv(d * 11 - t * 1.8); return [x * asp + .016 * cos(x * 9 - t * 1.4), y + .034 * sin(x * 8 + y * 3 - t * 1.5), .3 + 1.05 * v, .4 + .6 * v]; },
+  /* 財報：長條圖，每一根輪流長高變矮 */
+  finance(i, t) { const b = 11, w = 5, j = i % b, k = floor(i / b), c = k % w, r = floor(k / w), m = N / b / w, h = .24 + .4 * wv(j * .62 - t * 1.25) + .32 * (j / b), y = r / m; return [((j + (c / (w - 1)) * .66 + .17) / b - .5) * asp, .5 - y * h, y > .9 ? 1.15 : .72, .5 + .5 * y]; },
+  /* 法規：條文一行行往上走，讀到哪亮到哪 */
+  law(i, t) { const c = 64, r = floor(i / c), n = floor(N / c), x = (i % c) / (c - 1), L = [1, .93, .97, .52, 1, .9, .6, 1, .95, .98, .44][r % 11], y = fl(r / n - t * .035), e = Math.pow(wv(x * 3 + r * .7 - t * 2.1), 4); return [(x * L - .5) * asp * .94, (y - .5) * 1.05 - .02 * e, .5 + .85 * e, (.42 + .58 * e) * en(y, .1) * full(r, c)]; },
+  /* 公告：從左下一圈圈往外送的廣播 */
+  news(i, t) { const c = 46, a = -Math.PI / 2 * ((i % c) / (c - 1)) * 1.06 + .05, r = floor(i / c), z = fl(r / floor(N / c) + t * .045), q = .1 + z * 1.18; return [cos(a) * q * asp * .8 - asp * .46, sin(a) * q + .52, .35 + .95 * wv(q * 15 - t * 2.2), (1 - sm(.7, 1.3, q) * .6) * en(z) * full(r, c)]; },
+  /* 關於我們：六個部門各一群圍著中間，一群接一群起伏 */
+  about(i, t) { const j = i % 7, [q, a] = rings(floor(i / 7), 0, .012, .028, .029), b = j * TAU / 6 + t * .16, R = j === 6 ? 0 : 1, l = sin(t * 1.9 - j * 1.05), k = (j === 6 ? 1.12 : .82) * (1 + .13 * l), A = a - t * .4 * (j % 2 ? 1 : -1); return [cos(b) * .5 * R * Math.min(small ? 2.4 : 1.25, asp * .78) + cos(A) * q * k, sin(b) * .3 * R - .06 * l + sin(A) * q * k, .4 + .9 * wv(q * 24 - t * 2.4 + j), .95 - q * 1.2]; },
+  /* 常用連結：兩個扣在一起的環，各往一邊轉 */
+  links(i, t) { const j = i % 2, d = j ? 1 : -1, l = floor(i / 2) % 9, n = floor(i / 18), a = n / (N / 18) * TAU + t * .22 * d + l * .05, v = a * 3 + l * .5 - t * 2.2 * d, r = .24 + l * .024 + .014 * sin(v), S = small ? 1.7 : 1; return [cos(a) * r * 1.35 * S + d * .27 * S, sin(a) * r + d * .08, .4 + .9 * wv(v), .5 + .5 * wv(v)]; },
+  /* 從這裡開始：路一直往前走 */
+  start(i, t) { const c = 17, l = (i % c) / (c - 1) - .5, r = floor(i / c), p = fl(r / floor(N / c) - t * .03), y = Math.pow(p, 1.35), w = .62 - .54 * y, X = sin(p * 5.2 + .4 + t * .25) * .42 * (1 - y * .35); return [X * Math.min(1.3, asp * .8) + l * w, .52 - y * 1.02, (.35 + .8 * wv(p * 20 + t * .6)) * (1.15 - y * .6), (1 - y * .35) * en(p, .06) * full(r, c)]; },
+  /* 球隊：一道道拋物線，球沿著飛過去 */
+  teams(i, t) { const m = 13, j = i % m, n = floor(i / m), x = fl(n / floor(N / m) + t * .05 + j * .003), h = .34 + j * .055, y = 1 - 4 * (x - .5) * (x - .5), e = Math.pow(wv(x * 6 - t * 1.9 + j * .16), 5); return [(x - .5) * asp * (.62 + j * .03), .5 - y * h * 1.02, .62 + 1.05 * e, (.5 + .5 * e) * en(x, .05) * full(n, m)]; }
 };
 const BAND = new Set(['finance', 'graduation', 'certs', 'about', 'law', 'labs', 'links', 'teams']);
 const page = () => (location.pathname.split('/').pop() || 'index').replace('.html', '');
@@ -77,7 +82,7 @@ function draw() {
   if (from && done) from = null;
   g.uniform2f(u.V, W, H); g.uniform1f(u.D, DPR); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.bufferSubData(g.ARRAY_BUFFER, 0, arr); g.drawArrays(g.POINTS, 0, N);
 }
-const on = () => top?.isConnected && top.offsetHeight > 0 && scrollY < H && !document.hidden;
+const on = () => !lost && top?.isConnected && top.offsetHeight > 0 && scrollY < H && !document.hidden;
 function frame(n) {
   raf = 0; if (!on()) return; const ms = n - last; if (half && ms < 24) { raf = requestAnimationFrame(frame); return; } last = n; T += Math.min(.05, ms / 1000 || 0);
   if (ms < 200) { slow += ms; if (++cnt === 40) { const a = slow / 40; slow = cnt = 0; if (a > 24 && !half) { if (cap > 1.25) { cap = Math.max(1.25, Math.min(cap, devicePixelRatio) - .4); size(); } else half = true; } } }
@@ -97,5 +102,9 @@ const enter = () => {
   document.fonts?.ready.then(marks);
 };
 addEventListener('scroll', wake, { passive: true }); document.addEventListener('visibilitychange', wake);
+/* 手機切到別的程式，系統可能把畫布的資源收走；還回來時重建，不然會停在最後一格或變空白 */
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; lost = true; });
+cv.addEventListener('webglcontextrestored', () => { lost = false; ok = setup(); if (!ok) return; g.viewport(0, 0, cv.width, cv.height); if (N) g.bufferData(g.ARRAY_BUFFER, arr.byteLength, g.DYNAMIC_DRAW); if (N && top) { draw(); wake(); } });
+addEventListener('pageshow', wake); addEventListener('focus', wake);
 window.Field = { enter: () => { enter(); if (still) { from = null; if (N && top) draw(); } } };
 })();
