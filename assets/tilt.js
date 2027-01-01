@@ -2,7 +2,7 @@
    角度依卡片大小自動縮放，大張的只動一點。要加新的卡片，把選擇器寫進 PICK。
    只放有底色的真卡片；用線分隔的列表不要放，線一歪就有鋸齒。 */
 (() => {
-const PICK = '.nw,.board,.evq a.on .ph,.ev .ph,.evd .po:not(.v3),.labs li,.tms li,.gate>a,.yrs a,.calc,.tally,.fcard';
+const PICK = '.nw,.board,.evq a.on .ph,.ev .ph,.evd .po,.labs li,.tms li,.gate>a,.yrs a,.calc,.tally,.fcard';
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 const touch = matchMedia('(hover:none)').matches;
 const live = new Map(); /* 卡片 → {x,y 現在, tx,ty 目標, ax,ay 最大角度} */
