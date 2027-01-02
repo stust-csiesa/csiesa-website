@@ -488,12 +488,6 @@ window.I18N = {
 "你是球隊隊長？": "Bạn là đội trưởng?",
 "把球隊名稱、練球時間地點、聯絡方式和一張照片私訊給系學會，我們幫你放上來。": "Nhắn cho hội tên đội, giờ và nơi tập, cách liên hệ và một tấm ảnh, hội sẽ đăng giúp bạn.",
 "系服和周邊都由系上同學設計。": "Áo khoa và phụ kiện đều do sinh viên trong khoa thiết kế.",
-"橘底金邊": "Cam viền vàng",
-"黑底銀邊": "Đen viền bạc",
-"兩款金屬徽章示意圖": "Hình minh họa hai mẫu huy hiệu kim loại",
-"橘底金邊徽章別在西裝上": "Huy hiệu cam viền vàng cài trên áo vest",
-"黑底銀邊徽章別在西裝上": "Huy hiệu đen viền bạc cài trên áo vest",
-"圖片都是照實品做的示意圖。": "Hình minh họa được dựng theo huy hiệu thật.",
 "第八屆系服示意圖": "Hình minh họa áo khoa khóa 8",
 "第八屆系服": "Áo khoa khóa 8",
 "會員第一件": "Chiếc đầu tiên cho hội viên",
@@ -812,5 +806,14 @@ window.I18N = {
 "加入行事曆": "Thêm vào lịch",
 "分享": "Chia sẻ",
 "已複製連結": "Đã sao chép liên kết",
-"免費": "Miễn phí"
+"免費": "Miễn phí",
+"正在確認最新資訊": "Đang xác nhận thông tin mới nhất",
+"位置和老師抄自系網的「系所空間配置」和「系所成員」，2026 年 12 月 31 日查的，可能跟現況不同。要進實驗室，先跟負責的老師約。": "Vị trí và giảng viên được chép từ bảng bố trí phòng và danh sách giảng viên trên trang web của khoa ngày 31/12/2026, nên có thể đã thay đổi. Trước khi đến phòng lab, hãy hẹn với giảng viên phụ trách.",
+"專長和研究室抄自系網的「系所成員」，正在確認最新資訊。": "Chuyên môn và phòng làm việc được chép từ danh sách giảng viên trên trang web của khoa. Đang xác nhận thông tin mới nhất.",
+"橘底金邊": "Cam viền vàng",
+"黑底銀邊": "Đen viền bạc",
+"兩款金屬徽章示意圖": "Hình minh họa hai mẫu huy hiệu kim loại",
+"橘底金邊徽章別在西裝上": "Huy hiệu cam viền vàng cài trên áo vest",
+"黑底銀邊徽章別在西裝上": "Huy hiệu đen viền bạc cài trên áo vest",
+"圖片都是照實品做的示意圖。": "Hình minh họa được dựng theo huy hiệu thật."
 };

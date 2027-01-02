@@ -488,12 +488,6 @@ window.I18N = {
 "你是球隊隊長？": "Kamu kapten tim?",
 "把球隊名稱、練球時間地點、聯絡方式和一張照片私訊給系學會，我們幫你放上來。": "Kirim nama tim, waktu dan tempat latihan, kontak, dan satu foto ke himpunan. Kami yang memuatnya.",
 "系服和周邊都由系上同學設計。": "Kaus dan merchandise dirancang oleh mahasiswa jurusan sendiri.",
-"橘底金邊": "Oranye emas",
-"黑底銀邊": "Hitam perak",
-"兩款金屬徽章示意圖": "Gambar contoh dua lencana logam",
-"橘底金邊徽章別在西裝上": "Lencana oranye emas di kerah jas",
-"黑底銀邊徽章別在西裝上": "Lencana hitam perak di kerah jas",
-"圖片都是照實品做的示意圖。": "Gambar contoh ini dibuat mengikuti lencana asli.",
 "第八屆系服示意圖": "Gambar contoh kaus jurusan angkatan ke-8",
 "第八屆系服": "Kaus jurusan angkatan ke-8",
 "會員第一件": "Kaus pertama untuk anggota",
@@ -812,5 +806,14 @@ window.I18N = {
 "加入行事曆": "Tambahkan ke kalender",
 "分享": "Bagikan",
 "已複製連結": "Tautan disalin",
-"免費": "Gratis"
+"免費": "Gratis",
+"正在確認最新資訊": "Kami sedang memastikan informasi terbaru",
+"位置和老師抄自系網的「系所空間配置」和「系所成員」，2026 年 12 月 31 日查的，可能跟現況不同。要進實驗室，先跟負責的老師約。": "Letak dan nama dosen disalin dari daftar ruangan dan daftar dosen di situs jurusan per 31 Desember 2026, jadi mungkin sudah berubah. Sebelum datang ke laboratorium, buat janji dengan dosen penanggung jawab.",
+"專長和研究室抄自系網的「系所成員」，正在確認最新資訊。": "Bidang keahlian dan ruang kerja disalin dari daftar dosen di situs jurusan. Kami sedang memastikan informasi terbaru.",
+"橘底金邊": "Oranye emas",
+"黑底銀邊": "Hitam perak",
+"兩款金屬徽章示意圖": "Gambar contoh dua lencana logam",
+"橘底金邊徽章別在西裝上": "Lencana oranye emas di kerah jas",
+"黑底銀邊徽章別在西裝上": "Lencana hitam perak di kerah jas",
+"圖片都是照實品做的示意圖。": "Gambar contoh ini dibuat mengikuti lencana asli."
 };

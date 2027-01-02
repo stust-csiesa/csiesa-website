@@ -488,12 +488,6 @@ window.I18N = {
 "你是球隊隊長？": "¿Eres capitán o capitana?",
 "把球隊名稱、練球時間地點、聯絡方式和一張照片私訊給系學會，我們幫你放上來。": "Envíanos el nombre del equipo, hora y lugar de entrenamiento, un contacto y una foto, y lo publicamos.",
 "系服和周邊都由系上同學設計。": "Las camisetas y artículos los diseñan estudiantes del departamento.",
-"橘底金邊": "Naranja y dorado",
-"黑底銀邊": "Negro y plateado",
-"兩款金屬徽章示意圖": "Imagen de muestra de las dos insignias metálicas",
-"橘底金邊徽章別在西裝上": "Insignia naranja y dorada en la solapa de un traje",
-"黑底銀邊徽章別在西裝上": "Insignia negra y plateada en la solapa de un traje",
-"圖片都是照實品做的示意圖。": "Son imágenes de muestra hechas a partir de las insignias reales.",
 "第八屆系服示意圖": "Imagen de muestra de la 8.ª camiseta del departamento",
 "第八屆系服": "8.ª camiseta del departamento",
 "會員第一件": "Primera camiseta para miembros",
@@ -812,5 +806,14 @@ window.I18N = {
 "加入行事曆": "Añadir al calendario",
 "分享": "Compartir",
 "已複製連結": "Enlace copiado",
-"免費": "Gratis"
+"免費": "Gratis",
+"正在確認最新資訊": "Estamos comprobando los datos más recientes",
+"位置和老師抄自系網的「系所空間配置」和「系所成員」，2026 年 12 月 31 日查的，可能跟現況不同。要進實驗室，先跟負責的老師約。": "Las salas y el profesorado se copiaron de las listas del sitio del departamento el 31 de diciembre de 2026 y pueden haber cambiado. Antes de ir a un laboratorio, pide cita con el responsable.",
+"專長和研究室抄自系網的「系所成員」，正在確認最新資訊。": "Las especialidades y los despachos se copiaron de la lista de profesorado del departamento. Estamos comprobando los datos más recientes.",
+"橘底金邊": "Naranja y dorado",
+"黑底銀邊": "Negro y plateado",
+"兩款金屬徽章示意圖": "Imagen de muestra de las dos insignias metálicas",
+"橘底金邊徽章別在西裝上": "Insignia naranja y dorada en la solapa de un traje",
+"黑底銀邊徽章別在西裝上": "Insignia negra y plateada en la solapa de un traje",
+"圖片都是照實品做的示意圖。": "Son imágenes de muestra hechas a partir de las insignias reales."
 };

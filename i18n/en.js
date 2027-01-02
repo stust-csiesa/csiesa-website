@@ -488,12 +488,6 @@ window.I18N = {
 "你是球隊隊長？": "Are you a team captain?",
 "把球隊名稱、練球時間地點、聯絡方式和一張照片私訊給系學會，我們幫你放上來。": "Message us the team name, practice time and place, a contact and one photo, and we'll add it.",
 "系服和周邊都由系上同學設計。": "The shirts and extras are designed by our own students.",
-"橘底金邊": "Orange and gold",
-"黑底銀邊": "Black and silver",
-"兩款金屬徽章示意圖": "Preview of the two metal badges",
-"橘底金邊徽章別在西裝上": "Orange and gold badge on a suit lapel",
-"黑底銀邊徽章別在西裝上": "Black and silver badge on a suit lapel",
-"圖片都是照實品做的示意圖。": "These are previews modelled on the real badges.",
 "第八屆系服示意圖": "Mock-up of the 8th department shirt",
 "第八屆系服": "8th department shirt",
 "會員第一件": "First shirt for members",
@@ -812,5 +806,14 @@ window.I18N = {
 "加入行事曆": "Add to calendar",
 "分享": "Share",
 "已複製連結": "Link copied",
-"免費": "Free"
+"免費": "Free",
+"正在確認最新資訊": "Checking for the latest details",
+"位置和老師抄自系網的「系所空間配置」和「系所成員」，2026 年 12 月 31 日查的，可能跟現況不同。要進實驗室，先跟負責的老師約。": "Rooms and professors are copied from the room list and faculty list on the department website, as of 31 December 2026, and may be out of date. Before visiting a lab, make an appointment with the professor.",
+"專長和研究室抄自系網的「系所成員」，正在確認最新資訊。": "Research areas and offices are copied from the faculty list on the department website. We are checking for the latest details.",
+"橘底金邊": "Orange and gold",
+"黑底銀邊": "Black and silver",
+"兩款金屬徽章示意圖": "Preview of the two metal badges",
+"橘底金邊徽章別在西裝上": "Orange and gold badge on a suit lapel",
+"黑底銀邊徽章別在西裝上": "Black and silver badge on a suit lapel",
+"圖片都是照實品做的示意圖。": "These are previews modelled on the real badges."
 };
